@@ -78,7 +78,12 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   category: "education",
   manifest: "/manifest.webmanifest",
-  verification: { google: "5FMcHewuF65ACKFBJ9sIPTBOywpjHM8yF3sEtqIxEkA" },
+  verification: {
+    google: "5FMcHewuF65ACKFBJ9sIPTBOywpjHM8yF3sEtqIxEkA",
+    other: {
+      "msvalidate.01": "E5D43F74025D6CE9FB723E5DE5AC5078",
+    },
+  },
   alternates: {
     canonical: "/",
     languages: {
