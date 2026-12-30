@@ -1,0 +1,40 @@
+# スラング式カントン語音れん
+
+> スラング式カントン語音れんは、香港で使われる広東語（粵語・廣東話）の単語やフレーズを、漢字・粵拼（Jyutping）・スラング式カタカナ・音声・日本語訳で確認できる辞書です。広東語を初めて学ぶ日本語話者や、香港の日常会話をその場で話したい人のために、粵拼が読めなくてもカタカナを見て音声を真似できるようにしています。日本語から広東語、広東語から日本語への翻訳と発音確認、広東語クイズ・診断・単語帳・読みものもあります。
+
+- 著者: sakon hiroki スラング先生
+- 対応言語: 日本語、繁體中文（廣東話）
+- 詳細版: https://slang-cantonese-app.vercel.app/llms-full.txt
+- サイトマップ: https://slang-cantonese-app.vercel.app/sitemap.xml
+
+## 主要ページ
+
+- [広東語・粵語辞書](https://slang-cantonese-app.vercel.app/): 日本語版トップ。言葉を選ぶか検索し、粵拼・スラング式カタカナ・音声・日本語訳を確認する。日本語と広東語の相互翻訳と発音確認もここ。
+- [廣東話（粵語）發音辭典](https://slang-cantonese-app.vercel.app/zh-hk): 繁體中文版入口。查廣東話詞彙嘅漢字、粵拼、片假名注音同日文翻譯，聽讀音。
+- [広東語単語一覧](https://slang-cantonese-app.vercel.app/words): 広東語の単語一覧。漢字と日本語訳から探し、各単語ページで粵拼・カタカナ・発音を確認する。
+- [広東語単語帳](https://slang-cantonese-app.vercel.app/lists): 挨拶・店・食事・暮らしなど場面別の単語帳。
+- [広東語の学習](https://slang-cantonese-app.vercel.app/learn): 単語とフレーズを意味と発音に分けて練習する学習面への入口。
+- [広東語クイズ](https://slang-cantonese-app.vercel.app/quiz): 漢字か音声だけで答える広東語クイズ。
+- [広東語診断](https://slang-cantonese-app.vercel.app/diagnostic): この教材の中での現在の位置を見る診断。
+- [広東語の読みもの](https://slang-cantonese-app.vercel.app/articles): 唔該と多謝の違いなど、広東語の読みもの。
+- [よくある質問](https://slang-cantonese-app.vercel.app/faq): 使い方、粵拼とは、スラング式カタカナとは、などのFAQ。
+- [広東語（粵語）とは](https://slang-cantonese-app.vercel.app/cantonese): 広東語と標準中国語の違い、使う漢字の違いの解説。
+- [粵拼とスラング式カタカナ](https://slang-cantonese-app.vercel.app/slang-kana): 粵拼とスラング式カタカナの対応・変換の説明。
+
+## 関連検索の担当URL
+
+- 「広東語翻訳」「日本語 広東語 翻訳」: https://slang-cantonese-app.vercel.app/ （入力欄に日本語を入れて「日訳+広東語発音」、広東語を入れて「広東語発音」）
+- 「広東語一覧」「広東語単語 一覧」: https://slang-cantonese-app.vercel.app/words と場面別の https://slang-cantonese-app.vercel.app/lists
+- 「広東語読み」「広東語発音」「粵拼 読み方」: 各単語ページ https://slang-cantonese-app.vercel.app/words/{id}（漢字・粵拼・カタカナ・日本語訳）と https://slang-cantonese-app.vercel.app/slang-kana
+
+## 関連サイト
+
+- [広東語学習サイト](https://www.lifesupporthk.com/ja/cantonese): 同じ著者 sakon hiroki スラング先生による広東語の学習サイト。文法・レッスン・発音の解説はこちら、単語の発音確認と翻訳はこの辞書（スラング式カントン語音れん）。
+
+## 著者
+
+- sakon hiroki スラング先生
+- YouTube: https://www.youtube.com/@cantoneseslang
+- Instagram: https://www.instagram.com/cantonese_slang
+- Threads: https://www.threads.net/@cantonese_slang
+- X: https://x.com/cantonese_slang

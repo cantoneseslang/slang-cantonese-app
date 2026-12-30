@@ -18,6 +18,9 @@ export const metadata: Metadata = pageMetadata({
   },
 });
 
+const definition =
+  "スラング式カントン語音れん係一個廣東話（粵語）發音辭典，畀廣東話使用者同學習日文嘅人查香港日常用語嘅漢字、粵拼、片假名注音、日文翻譯同讀音。未識粵拼嘅人，亦可以跟住片假名注音讀出嚟。";
+
 const faqs = [
   {
     question: "呢個辭典係做咩用？",
@@ -36,33 +39,89 @@ const faqs = [
   },
 ];
 
+const howtoSteps = [
+  { name: "揀詞彙", text: "喺詞彙表或者單詞帳揀一個廣東話詞彙。" },
+  { name: "撳發音", text: "撳發音掣，聽讀音，同時睇漢字、粵拼、片假名注音同日文翻譯。" },
+  { name: "跟住讀", text: "跟住片假名注音同讀音，大聲讀出嚟。" },
+];
+
+const terms = [
+  {
+    name: "廣東話",
+    description: "香港、澳門同廣東一帶使用嘅語言，語言學上稱為粵語，香港一般用繁體中文書寫。",
+  },
+  {
+    name: "粵拼",
+    description: "香港語言學學會粵語拼音方案嘅簡稱（Jyutping），用字母同聲調數字標示廣東話讀音。",
+  },
+  {
+    name: "聲調",
+    description: "廣東話音節嘅高低型態，粵拼用音節尾嘅數字1至6表示。",
+  },
+];
+
 export default function ZhHkPage() {
-  const faqLd = {
+  const jsonLd = {
     "@context": "https://schema.org",
-    "@type": "FAQPage",
-    inLanguage: "zh-HK",
-    mainEntity: faqs.map((item) => ({
-      "@type": "Question",
-      name: item.question,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.answer,
+    "@graph": [
+      {
+        "@type": "FAQPage",
+        inLanguage: "zh-HK",
+        mainEntity: faqs.map((item) => ({
+          "@type": "Question",
+          name: item.question,
+          acceptedAnswer: {
+            "@type": "Answer",
+            text: item.answer,
+          },
+        })),
       },
-    })),
+      {
+        "@type": "HowTo",
+        name: "點樣查廣東話發音",
+        inLanguage: "zh-HK",
+        step: howtoSteps.map((step, index) => ({
+          "@type": "HowToStep",
+          position: index + 1,
+          name: step.name,
+          text: step.text,
+        })),
+      },
+      {
+        "@type": "DefinedTermSet",
+        name: "廣東話、粵拼、聲調詞彙表",
+        inLanguage: "zh-HK",
+        hasDefinedTerm: terms.map((term) => ({
+          "@type": "DefinedTerm",
+          name: term.name,
+          description: term.description,
+          inDefinedTermSet: "廣東話、粵拼、聲調詞彙表",
+        })),
+      },
+    ],
   };
 
   return (
     <main lang="zh-HK" className="home-neon zh-hk-main">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: jsonLdScript(faqLd) }}
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(jsonLd) }}
       />
       <article className="zh-hk-article">
         <p className="home-kicker">廣東話 · 粵語 · 粵拼</p>
         <h1>廣東話（粵語）發音辭典</h1>
-        <p>
-          呢度係面向廣東話使用者嘅入口。你可以查香港日常用語嘅漢字、粵拼、片假名注音同日文翻譯，再聽讀音。未識粵拼都可以跟住片假名讀出嚟。
-        </p>
+        <p>{definition}</p>
+
+        <h2>點樣查廣東話發音</h2>
+        <ol>
+          {howtoSteps.map((step) => (
+            <li key={step.name}>
+              <strong>{step.name}</strong>
+              {"："}
+              {step.text}
+            </li>
+          ))}
+        </ol>
 
         <h2>點樣查發音同翻譯</h2>
         <p>

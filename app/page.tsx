@@ -33,6 +33,7 @@ import InterpreterDirectionFloat from '../components/interpreter/InterpreterDire
 import SlangAlignedReading, { SlangBookmarkRow } from '../components/SlangAlignedReading';
 import { forgetLineEntry, readRememberedLineEntry, rememberLineEntry, safeLineEntryPath } from '@/lib/line-entry';
 import PhraseAudioButton from '../components/PhraseAudioButton';
+import { GeoHomeDefinition, GeoHomeFaq } from '../components/GeoHome';
 import {
   CONVERSION_CHAR_LIMIT,
   CONVERSION_DAILY_LIMIT,
@@ -6842,6 +6843,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
             <p className="home-badge">勉強なしで、今日から使える <i>ONE TAP</i></p>
             <h1 className="home-hero-title">押すだけ。<br /><span className="hl">すぐ話せる</span><span className="tc">廣東話</span>。</h1>
             <p className="home-lead">覚えなくて大丈夫。言葉を選んで、<strong>赤いボタンを押すだけ</strong>。発音がそのまま聞けて、カタカナを見ながら真似すればもう言えています。粵拼が読めなくても、スマホ片手にその場で使える辞書です。</p>
+            <GeoHomeDefinition />
           </section>
 
           {lineGuestEntry && authChecked && !user && (
@@ -10202,6 +10204,8 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
           )}
 
           <div className="slot-dict home-dict-end" />
+
+          <GeoHomeFaq />
 
         {/* フッター（デザイン踏襲） */}
         <footer className="slot-footer" style={{ padding: isMobile ? '1.5rem' : '2rem', color: '#4b5563', marginTop: '3rem' }}>

@@ -7,6 +7,28 @@ export const SITE_DESCRIPTION =
 
 export const HOME_TITLE = "広東語・粵語辞書｜スラング式カントン語音れん";
 
+export const AUTHOR_NAME = "sakon hiroki スラング先生";
+
+export const AUTHOR_SAME_AS = [
+  "https://www.youtube.com/@cantoneseslang",
+  "https://www.instagram.com/cantonese_slang",
+  "https://www.threads.net/@cantonese_slang",
+  "https://x.com/cantonese_slang",
+];
+
+export const FEATURE_LIST = [
+  "広東語単語・フレーズの辞書検索",
+  "粵拼（Jyutping）表記",
+  "スラング式カタカナ表記",
+  "音声再生",
+  "日本語から広東語への翻訳と発音確認",
+  "広東語から日本語への翻訳と発音確認",
+  "広東語クイズ",
+  "広東語診断",
+  "単語帳",
+  "読みもの",
+];
+
 export function pageMetadata({
   title,
   description,

@@ -1,7 +1,16 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono, IBM_Plex_Mono, Noto_Sans_HK, Noto_Sans_JP, Noto_Sans_TC } from "next/font/google";
 import SiteFooter from "@/components/SiteFooter";
-import { HOME_TITLE, SITE_DESCRIPTION, SITE_NAME, SITE_URL, jsonLdScript } from "@/lib/seo";
+import {
+  AUTHOR_NAME,
+  AUTHOR_SAME_AS,
+  FEATURE_LIST,
+  HOME_TITLE,
+  SITE_DESCRIPTION,
+  SITE_NAME,
+  SITE_URL,
+  jsonLdScript,
+} from "@/lib/seo";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -77,6 +86,9 @@ export const metadata: Metadata = {
       "zh-HK": "/zh-hk",
       "x-default": "/",
     },
+    types: {
+      "text/plain": "/llms.txt",
+    },
   },
   robots: {
     index: true,
@@ -133,7 +145,8 @@ const jsonLd = {
       inLanguage: ["ja", "zh-HK"],
       author: {
         "@type": "Person",
-        name: "sakon hiroki スラング先生",
+        name: AUTHOR_NAME,
+        sameAs: AUTHOR_SAME_AS,
       },
     },
     {
@@ -145,9 +158,11 @@ const jsonLd = {
       inLanguage: ["ja", "zh-HK"],
       applicationCategory: "EducationalApplication",
       operatingSystem: "Web",
+      featureList: FEATURE_LIST,
       author: {
         "@type": "Person",
-        name: "sakon hiroki スラング先生",
+        name: AUTHOR_NAME,
+        sameAs: AUTHOR_SAME_AS,
       },
     },
   ],

@@ -5,6 +5,22 @@ import { useMemo, useState } from "react";
 import { LearnFrame } from "@/components/learn/LearnFrame";
 import { bands, items, plainJapanese } from "@/lib/learn/catalog";
 import type { BandId } from "@/lib/learn/catalog";
+import { jsonLdScript, SITE_URL } from "@/lib/seo";
+
+const initialItems = items.slice(0, 80);
+
+const itemListLd = {
+  "@context": "https://schema.org",
+  "@type": "ItemList",
+  name: "広東語単語一覧",
+  inLanguage: "ja",
+  itemListElement: initialItems.map((item, index) => ({
+    "@type": "ListItem",
+    position: index + 1,
+    name: item.hanzi,
+    url: `${SITE_URL}/words/${item.id}`,
+  })),
+};
 
 export default function WordsPage() {
   const [query, setQuery] = useState("");
@@ -17,6 +33,10 @@ export default function WordsPage() {
 
   return (
     <LearnFrame>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: jsonLdScript(itemListLd) }}
+      />
       <h1>単語</h1>
       <p className="lr-muted">{items.length}語。表示は80件まで。</p>
       <input type="search" value={query} placeholder="広東語か日本語" onChange={(event) => setQuery(event.target.value)} />
