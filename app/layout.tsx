@@ -69,6 +69,7 @@ export const metadata: Metadata = {
   applicationName: SITE_NAME,
   category: "education",
   manifest: "/manifest.webmanifest",
+  verification: { google: "5FMcHewuF65ACKFBJ9sIPTBOywpjHM8yF3sEtqIxEkA" },
   alternates: {
     canonical: "/",
     languages: {
