@@ -12,8 +12,23 @@
  * このファイルを簡易版に戻したり、内容を削除しないでください。
  */
 
+import SubpageFrame from '@/components/SubpageFrame';
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: '広東語辞書の更新情報',
+  description: 'スラング式カントン語音れんの更新情報です。広東語辞書、発音、学習機能の変更点を日付ごとに掲載します。',
+  path: '/updates',
+});
+
 export default function UpdatesPage() {
   const updates = [
+    {
+      date: '2026/11/16',
+      title: 'デザインを一新しました',
+      content: '香港ネオンをテーマにした赤×翡翠の新しいデザインになりました。ボタンが大きく押しやすく、ハンバーガーメニューやダーク／ライト切り替えを追加し、繁体字フォントも見やすくしました。',
+      isNew: true,
+    },
     {
       date: '2025/11/01',
       title: '大型アップデート: Vercel に移行',
@@ -27,30 +42,19 @@ export default function UpdatesPage() {
   ];
 
   return (
-    <div style={{ padding: '2rem', maxWidth: '800px', margin: '0 auto' }}>
+    <SubpageFrame path="/updates">
       <h1>更新情報</h1>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: '2rem', marginTop: '2rem' }}>
-        {updates.map((update, index) => (
-          <div
-            key={index}
-            style={{
-              padding: '1.5rem',
-              border: '1px solid #e5e7eb',
-              borderRadius: '8px',
-              backgroundColor: '#f9fafb'
-            }}
-          >
-            <div style={{ fontSize: '0.875rem', color: '#6b7280', marginBottom: '0.5rem' }}>
-              {update.date}
-            </div>
-            <h2 style={{ fontSize: '1.25rem', fontWeight: 'bold', marginBottom: '0.5rem' }}>
-              {update.title}
-            </h2>
-            <p style={{ color: '#374151' }}>{update.content}</p>
-          </div>
-        ))}
-      </div>
-    </div>
+      {updates.map((update) => (
+        <div className="update-card" key={update.date}>
+          <div className="update-date">{update.date}</div>
+          <h2>
+            {update.title}
+            {update.isNew ? <span className="new-badge">NEW</span> : null}
+          </h2>
+          <p>{update.content}</p>
+        </div>
+      ))}
+    </SubpageFrame>
   );
 }
 

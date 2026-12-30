@@ -67,6 +67,7 @@ interface SearchResult {
   exampleAudioBase64?: string;
   originalText?: string | null;
   translatedText?: string | null;
+  readingText?: string | null;
   japaneseTranslation?: string | null;
 }
 
@@ -503,7 +504,7 @@ export default function Home() {
   const [showNoteSubLeftArrow, setShowNoteSubLeftArrow] = useState(false);
   const [showNoteSubRightArrow, setShowNoteSubRightArrow] = useState(true);
   
-  // 長文の場合の粤ピン・カタカナ表示/非表示
+  // 長文の場合の粵拼・カタカナ表示/非表示
   const [showPronunciationDetails, setShowPronunciationDetails] = useState(true);
   
   // コピー成功メッセージ表示用
@@ -511,10 +512,10 @@ export default function Home() {
   const [isTranslatingAfterImport, setIsTranslatingAfterImport] = useState(false);
   const [postImportMessage, setPostImportMessage] = useState<string | null>(null);
   const cleanedExampleText = result?.exampleCantonese?.trim() ?? '';
-  const shouldShowExampleAudio =
-    cleanedExampleText.length > 0 && cleanedExampleText.length <= 100 && Boolean(result?.exampleAudioBase64);
   const exampleJapaneseText = result?.exampleJapanese?.trim() ?? '';
   const cleanedJapaneseTranslation = result?.japaneseTranslation?.trim() ?? '';
+  const typedJapanese = result?.originalText?.trim() ?? '';
+  const translationLine = typedJapanese || cleanedJapaneseTranslation;
 
   // 総ボタン数（categories.json から動的集計、管理画面と同期）
   const totalButtons = useMemo(() => {
@@ -1268,6 +1269,7 @@ export default function Home() {
 
   // アカウントメニュー表示
   const [showAccountMenu, setShowAccountMenu] = useState(false);
+  const [colorTheme, setColorTheme] = useState<'dark' | 'light'>('dark');
   
   // お気に入りの状態
   const [favorites, setFavorites] = useState<Set<string>>(new Set()); // "categoryId:wordChinese" 形式
@@ -2177,7 +2179,12 @@ export default function Home() {
         }
       };
 
-      translateInterim();
+      if (translateDebounceRef.current) {
+        clearTimeout(translateDebounceRef.current);
+      }
+      translateDebounceRef.current = setTimeout(() => {
+        void translateInterim();
+      }, 700);
       return;
     }
 
@@ -2284,7 +2291,7 @@ export default function Home() {
       }
       
       translateAbortControllerRef.current = null;
-    }, 0);
+    }, 700);
 
     return () => {
       if (translateDebounceRef.current) {
@@ -2847,8 +2854,8 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
       return;
     }
     
-    // 通訳利用可能回数をチェック
-    if (membershipType === 'free' && interpreterUsageCount >= interpreterUsageLimit) {
+    // 通訳利用可能回数をチェック。残量表示と同じ条件で止める
+    if ((membershipType === 'free' || !user) && interpreterUsageCount >= interpreterUsageLimit) {
       alert(`無料プランの通訳利用回数（${interpreterUsageLimit}回）に達しました。\n引き続きご利用の場合はプランをアップグレードしてください。`);
       setShowPricingModal(true);
       return;
@@ -3026,7 +3033,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
     setIsRecording(false);
     
     // 通訳使用回数を記録（バックグラウンドで非同期実行 - レイテンシーに影響しない）
-    if (user) {
+    if (user && (membershipType !== 'free' || interpreterUsageCount < interpreterUsageLimit)) {
       // カウントを即座に更新（UIの応答性を優先）
       setInterpreterUsageCount(prev => prev + 1);
       
@@ -3035,6 +3042,10 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ language: translationLanguage }),
+      }).then((response) => {
+        if (!response.ok) {
+          setInterpreterUsageCount(prev => Math.max(0, prev - 1));
+        }
       }).catch(err => {
         console.error('通訳使用記録エラー:', err);
         // エラー時はカウントをロールバック
@@ -3504,7 +3515,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
       phrase,
       source: bookmarkReplay?.source || 'cantonese',
       query: (bookmarkReplay?.query || phrase).trim(),
-      translation: bookmarkTranslationText(result?.translatedText || result?.japaneseTranslation),
+      translation: bookmarkTranslationText(result?.originalText || result?.japaneseTranslation),
     });
   };
 
@@ -4437,31 +4448,6 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
     setActiveConversionPanel(null);
   }, []);
 
-  const getChineseFontSize = (
-    text: string,
-    isMobileDevice: boolean,
-    options: { mobileBase?: number; desktopBase?: number; mobileMin?: number; desktopMin?: number } = {}
-  ) => {
-    const cleanLength = text.replace(/[\s\n\r]/g, '').length;
-    const mobileBase = options.mobileBase ?? 1.5;
-    const desktopBase = options.desktopBase ?? 1.875;
-    const mobileMin = options.mobileMin ?? Math.max(0.9, mobileBase - 0.7);
-    const desktopMin = options.desktopMin ?? Math.max(1.2, desktopBase - 0.8);
-    const base = isMobileDevice ? mobileBase : desktopBase;
-    const min = isMobileDevice ? mobileMin : desktopMin;
-    const step = isMobileDevice ? 0.18 : 0.24;
-
-    let size = base;
-
-    if (cleanLength >= 10) size -= step * 4;
-    else if (cleanLength >= 8) size -= step * 3;
-    else if (cleanLength >= 6) size -= step * 2;
-    else if (cleanLength >= 5) size -= step;
-
-    if (size < min) size = min;
-
-    return `${size}rem`;
-  };
   const [isMobile, setIsMobile] = useState(false);
   // モバイルでボタンが表示された時と言語切り替え時にヘルプを表示
   useEffect(() => {
@@ -4491,8 +4477,8 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
   const [normalModeAudioVolume, setNormalModeAudioVolume] = useState(1.0);
   const [playbackSpeed, setPlaybackSpeed] = useState('1');
   const [examplePlaybackSpeed, setExamplePlaybackSpeed] = useState('1');
-  const [showHelpCard, setShowHelpCard] = useState(false);
-  const [dontShowHelpAgain, setDontShowHelpAgain] = useState(false);
+  const [showQuota, setShowQuota] = useState(false);
+  const [convertDir, setConvertDir] = useState<'hk' | 'jp'>('jp');
   // 入力欄からの検索結果をノーマルモードでも表示するためのフラグ
   const [forceShowResult, setForceShowResult] = useState(false);
   // インポート状態（PDF/TXT/OCR）
@@ -5111,8 +5097,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
       // PSM 6: 単一の統一されたテキストブロックとして認識（縦書き・横書き混在対応）
       // PSM 11: 可能な限り多くのテキストを検出
       await worker.setParameters({
-        tessedit_pageseg_mode: '6', // 単一テキストブロック
-        tessedit_char_whitelist: '', // 文字制限なし（すべての文字を認識）
+        tessedit_pageseg_mode: '3',
       });
       
       // Fileオブジェクトを直接渡す（arrayBufferではなく）
@@ -5167,6 +5152,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
   
   // カテゴリーバーのスクロール状態
   const categoryScrollRef = useRef<HTMLDivElement>(null);
+  const searchResultRef = useRef<HTMLDivElement>(null);
   const [showLeftArrow, setShowLeftArrow] = useState(false);
   const [showRightArrow, setShowRightArrow] = useState(true);
 
@@ -5208,46 +5194,28 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
   }, []);
 
   useEffect(() => {
-    // localStorageから「ヘルプを表示しない」設定を読み込む
-    // クライアント側でのみ実行
-    if (typeof window !== 'undefined') {
-      const params = new URLSearchParams(window.location.search);
-      const fromLine = params.get('entry') === 'line' && (params.get('q') || '').trim();
-      if (fromLine || readRememberedLineEntry()) {
-        setShowHelpCard(false);
-        return;
-      }
-      const savedDontShowHelp = localStorage.getItem('dontShowHelpAgain');
-      if (savedDontShowHelp === 'true') {
-        // 既に「表示しない」が設定されている場合は表示しない
-        setDontShowHelpAgain(true);
-        setShowHelpCard(false);
-      } else {
-        // 初回表示時のみヘルプカードを表示
-        setShowHelpCard(true);
-      }
-    }
+    const saved = window.localStorage.getItem('home-theme');
+    const next = saved === 'light' ? 'light' : 'dark';
+    setColorTheme(next);
+    document.documentElement.setAttribute('data-theme', next);
   }, []);
 
-  const handleCloseHelpCard = () => {
-    // チェックボックスがオンの場合のみlocalStorageに保存
-    if (dontShowHelpAgain) {
-      localStorage.setItem('dontShowHelpAgain', 'true');
-    }
-    setShowHelpCard(false);
+  const applyColorTheme = (next: 'dark' | 'light') => {
+    setColorTheme(next);
+    document.documentElement.setAttribute('data-theme', next);
+    window.localStorage.setItem('home-theme', next);
   };
 
-  const handleToggleDontShowHelp = (checked: boolean) => {
-    setDontShowHelpAgain(checked);
-    if (checked) {
-      // チェックを入れたら即座にlocalStorageに保存してヘルプカードを閉じる
-      localStorage.setItem('dontShowHelpAgain', 'true');
-      setShowHelpCard(false);
-    } else {
-      // チェックを外したらlocalStorageから削除
-      localStorage.removeItem('dontShowHelpAgain');
-    }
-  };
+  useEffect(() => {
+    if (!showQuota && !showAccountMenu) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key !== 'Escape') return;
+      if (showAccountMenu) setShowAccountMenu(false);
+      else if (showQuota) setShowQuota(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [showQuota, showAccountMenu]);
 
   // デフォルトカテゴリー保存処理
   const handleDefaultCategoryChange = async (newCategoryId: string) => {
@@ -5537,6 +5505,22 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
               category = noteCategory; // Noteカテゴリーを設定
             }
           }
+
+          if (!word) {
+            for (const candidate of categories) {
+              word = candidate.words?.find(w => w.chinese === wordChinese);
+              if (!word && candidate.practiceGroups) {
+                for (const group of candidate.practiceGroups) {
+                  const foundWord = group.words.find(w => w.chinese === wordChinese);
+                  if (foundWord) {
+                    word = foundWord;
+                    break;
+                  }
+                }
+              }
+              if (word) break;
+            }
+          }
           
           // 単語が見つかった場合は追加
           if (word && !favoriteWords.find(w => w.chinese === wordChinese)) {
@@ -5581,6 +5565,12 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
       }
     }
   }, [selectedCategory, selectedNoteCategory, categories, favorites]);
+
+  const scrollCategoryBar = (direction: 1 | -1) => {
+    const el = categoryScrollRef.current;
+    if (!el) return;
+    el.scrollBy({ left: direction * Math.max(180, Math.round(el.clientWidth * 0.72)), behavior: 'smooth' });
+  };
 
   // カテゴリーバーのスクロール状態を更新
   const handleCategoryScroll = () => {
@@ -5824,6 +5814,16 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
     void refreshConversionUsage();
   }, [user]);
 
+  useEffect(() => {
+    const shown = Boolean((result && (isLearningMode || forceShowResult)) || slangReadingText);
+    const el = searchResultRef.current;
+    if (!shown || !el) return;
+    const header = document.querySelector('.home-header');
+    const headerHeight = header instanceof HTMLElement ? header.getBoundingClientRect().height : 0;
+    const top = window.scrollY + el.getBoundingClientRect().top - headerHeight + 16;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  }, [result, slangReadingText, forceShowResult, isLearningMode]);
+
   const reserveConversion = async (direction: ConversionDirection, query: string) => {
     const charCount = query.trim().length;
     if (charCount < 1) return true;
@@ -5943,7 +5943,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
       });
       
       // 翻訳されたテキストがある場合はそれを使用、なければ元のクエリを使用
-      const textForAudio = data.translatedText || query;
+      const textForAudio = data.readingText || data.translatedText || query;
       
       // 単語音声を生成（翻訳された広東語テキストを使用）
       const audioResponse = await fetch('/api/generate-speech', {
@@ -5989,8 +5989,8 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
       }
 
         setResult(resultData);
-        if (alignTranslated) {
-          setSlangReadingText(data.translatedText || query);
+        if (alignTranslated || data.readingText) {
+          setSlangReadingText(data.readingText || data.translatedText || query);
         }
 
         if (lastImportWasOcrRef.current) {
@@ -5998,8 +5998,8 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
           lastImportWasOcrRef.current = false;
         }
       
-      // 長文（50文字超）の場合は粤ピン・カタカナをデフォルトで非表示
-      const textLength = (resultData.translatedText || query).length;
+      // 長文（50文字超）の場合は粵拼・カタカナをデフォルトで非表示
+      const textLength = (resultData.readingText || resultData.translatedText || query).length;
       if (textLength > 50) {
         setShowPronunciationDetails(false);
       } else {
@@ -6012,6 +6012,18 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
       setLoading(false);
     }
   };
+
+  const interpreterOpened = useRef(false);
+  useEffect(() => {
+    if (interpreterOpened.current) return;
+    const params = new URLSearchParams(window.location.search);
+    if (params.get('open') !== 'interpreter') return;
+    interpreterOpened.current = true;
+    enterHiddenMode();
+    params.delete('open');
+    const next = params.toString();
+    router.replace(next ? `/?${next}` : '/', { scroll: false });
+  }, [router]);
 
   const lineEntryStarted = useRef(false);
   const preserveLineEntry = useRef(false);
@@ -6099,11 +6111,6 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
       }
     } catch (err) {
       console.error('ボタン押下トラッキング失敗:', err);
-    }
-    
-    // 学習モードの場合はページトップにスクロール
-    if (isLearningMode) {
-      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
     
     if (isLearningMode) {
@@ -6194,7 +6201,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
 
           setResult(resultData);
           
-          // 長文（50文字超）の場合は粤ピン・カタカナをデフォルトで非表示
+          // 長文（50文字超）の場合は粵拼・カタカナをデフォルトで非表示
           const textLength = word.chinese.length;
           if (textLength > 50) {
             setShowPronunciationDetails(false);
@@ -6323,7 +6330,8 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
     // クリック音
     playClickSound();
 
-    // ボタンを緑色にハイライト（状態更新なしで直接スタイル変更）
+    // 押したボタンだけ見た目を切り替える（音声の流れは変えない）
+    button.classList.add('is-lit');
     button.style.background = 'linear-gradient(145deg, #10b981, #059669)';
     button.style.color = 'white';
 
@@ -6419,8 +6427,9 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
     // クリック音
     playClickSound();
 
-    // 連続発音ボタンを緑色に点灯
+    // 連続発音ボタンを点灯
     if (button) {
+      button.classList.add('is-lit');
       button.style.background = 'linear-gradient(145deg, #10b981, #059669)';
       button.style.color = 'white';
     }
@@ -6504,6 +6513,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
 
         const isActive = !isLearningMode && activeWordId === toneKey;
         if (isActive) {
+          buttonEl.classList.add('is-lit');
           buttonEl.style.background = 'linear-gradient(145deg, #10b981, #059669)';
           buttonEl.style.color = 'white';
         } else {
@@ -6536,12 +6546,26 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
       normalModeAudioGainNodeRef.current.gain.value = normalModeAudioVolume;
     }
   }, [normalModeAudioVolume]);
+
+  const quotaLimited = !user || membershipType === 'free';
+  const quotaRemain = (used: number, limit: number) => (limit > 0 ? Math.max(0, (limit - used) / limit) : 1);
+  const quotaCharRatio = membershipType === 'free' ? Math.max(0, (1000 - searchQuery.length) / 1000) : 1;
+  const quotaOcrRatio = quotaRemain(ocrUsageCount, ocrUsageLimit);
+  const quotaConvRatio = quotaRemain(conversionUsage.daily, CONVERSION_DAILY_LIMIT);
+  const quotaTransRatio = quotaRemain(conversionUsage.chars, CONVERSION_CHAR_LIMIT);
+  const quotaInterpRatio = quotaRemain(interpreterUsageCount, interpreterUsageLimit);
+  const quotaAlert = quotaLimited && [quotaCharRatio, quotaOcrRatio, quotaConvRatio, quotaTransRatio, quotaInterpRatio].some((ratio) => ratio <= 0.2);
+  const quotaBar = (ratio: number) => `${Math.round(Math.max(0, Math.min(1, ratio)) * 100)}%`;
+
   return (
     <div 
+      className={isHiddenMode ? 'interp-screen' : 'home-neon'}
+      data-interp-mode={isHiddenMode ? translationLanguage : undefined}
+      id="top"
       style={{ 
         margin: 0, 
-        padding: isHiddenMode ? 0 : (isMobile ? '1rem' : '3rem'), 
-        backgroundColor: isHiddenMode ? '#f3f4f6' : '#f3f4f6', 
+        padding: 0, 
+        backgroundColor: undefined, 
         minHeight: '100vh',
         position: 'relative',
         transition: 'background-color 0.5s ease-out',
@@ -6592,9 +6616,9 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
       )}
 
       {/* 通常モードコンテンツ */}
-      <div style={{ 
+      <div className="home-shell" style={{ 
         width: '100%', 
-        maxWidth: '1200px',
+        maxWidth: 'none',
         margin: '0 auto',
         position: 'relative',
         zIndex: 1,
@@ -6603,242 +6627,17 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
         pointerEvents: isHiddenMode ? 'none' : 'auto'
       }}>
 
-        {/* フロートヘルプカードのオーバーレイ */}
-        {showHelpCard && (
-          <div
-            onClick={handleCloseHelpCard}
-            onTouchStart={handleCloseHelpCard}
-            style={{
-              position: 'fixed',
-              top: 0,
-              left: 0,
-              right: 0,
-              bottom: 0,
-              backgroundColor: 'rgba(0, 0, 0, 0.3)',
-              zIndex: 9998,
-              pointerEvents: 'auto',
-              touchAction: 'manipulation'
-            }}
-          />
-        )}
-
-        {/* フロートヘルプカード */}
-        {showHelpCard && (
-          <div 
-            onClick={(e) => e.stopPropagation()}
-            style={{
-              position: 'fixed',
-              top: '50%',
-              left: '50%',
-              transform: 'translate(-50%, -50%)',
-              width: isMobile ? '90vw' : '960px',
-              maxWidth: '95vw',
-              maxHeight: '70vh',
-              overflowY: 'auto',
-              background: 'white',
-              padding: isMobile ? '1rem' : '1.5rem',
-              borderRadius: '8px',
-              boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-              zIndex: 9999,
-              fontSize: isMobile ? '0.875rem' : '0.9375rem',
-              lineHeight: '1.75',
-              display: 'block',
-              pointerEvents: 'auto',
-              touchAction: 'manipulation'
-            }}
-          >
-            {/* 閉じるボタン */}
-            <div style={{
-              display: 'flex',
-              justifyContent: 'space-between',
-              alignItems: 'flex-start',
-              marginBottom: '1rem'
-            }}>
-              <h3 style={{
-                fontSize: isMobile ? '1rem' : '1.125rem',
-                fontWeight: 'bold',
-                margin: 0,
-                flex: 1
-              }}>
-                ヘルプ
-              </h3>
-              <button
-                onClick={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  handleCloseHelpCard();
-                }}
-                onTouchStart={(e) => {
-                  e.preventDefault();
-                  e.stopPropagation();
-                  handleCloseHelpCard();
-                }}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  fontSize: isMobile ? '2rem' : '1.75rem',
-                  cursor: 'pointer',
-                  color: '#6b7280',
-                  padding: isMobile ? '0.5rem' : '0.25rem',
-                  marginLeft: '1rem',
-                  lineHeight: 1,
-                  width: isMobile ? '2.5rem' : '2rem',
-                  height: isMobile ? '2.5rem' : '2rem',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  flexShrink: 0,
-                  touchAction: 'manipulation',
-                  pointerEvents: 'auto',
-                  zIndex: 10000,
-                  position: 'relative'
-                }}
-              >
-                ×
-              </button>
-            </div>
-
-            {/* ヘルプ内容 */}
-            <div>
-              <p style={{ fontWeight: '600', marginBottom: '0.5rem' }}>
-                広東語初心の方へ！ようこそスラング式カントン語音れんへ！
-              </p>
-              <p style={{ marginBottom: '0.75rem' }}>
-                スラング先生考案!カントン語音れん☝️(全{totalButtons}単語)収録！
-              </p>
-              <ul style={{ paddingLeft: '1.5rem', marginBottom: '1rem' }}>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  画面中央の広東語ボタンを押すと発音、音声が自動で表示されます
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  広東語を入力して「🇭🇰→🇯🇵」を押すと、日本語の発音と翻訳が出ます
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  日本語を入力して「🇯🇵→🇭🇰」を押すと、広東語の発音と翻訳が出ます
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  ジャンル分け(トータル73ジャンル収録)は横スクロールできるカテゴリーバーから選択してください
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  粤ピンとは香港語言学学会粤語拼音方案、略称粤拼 (えつぴん、Jyutping)
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  近年香港で最も使用されている香港語言学学会（LSHK）によって制定された数字とアルファベットを用いた声調表記法です。
-                </li>
-                <li style={{ marginBottom: '0.5rem' }}>
-                  スラング式カタカナとは広東語未学習者、初心者の日本語話者に容易に発音できる様に制作した独自変換ルールに則った表記法です。
-                </li>
-              </ul>
-              <p style={{ fontSize: isMobile ? '0.625rem' : '0.6875rem', lineHeight: '1.5', marginBottom: '1rem' }}>
-                この文書に記載されている繁体字は、国際標準の『ISO/IEC 10646-1:2000』および『香港補助文字セット – 2001』（Hong Kong Supplementary Character Set – 2001）に含まれる全ての漢字、合計29,145個を含んでいます。
-              </p>
-
-              {/* チェックボックス */}
-              <div style={{
-                paddingTop: '1rem',
-                borderTop: '1px solid #e5e7eb',
-                display: 'flex',
-                alignItems: 'center',
-                justifyContent: 'center',
-                gap: '1rem',
-                pointerEvents: 'auto',
-                position: 'relative',
-                zIndex: 10000
-              }}>
-                <label
-                  htmlFor="dontShowHelpAgain"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    e.stopPropagation();
-                    handleToggleDontShowHelp(!dontShowHelpAgain);
-                  }}
-                  style={{
-                    display: 'flex',
-                    alignItems: 'center',
-                    gap: '1rem',
-                    cursor: 'pointer',
-                    userSelect: 'none',
-                    pointerEvents: 'auto',
-                    touchAction: 'manipulation',
-                    padding: isMobile ? '1rem' : '0.75rem',
-                    borderRadius: '8px',
-                    width: '100%',
-                    justifyContent: 'center',
-                    minHeight: isMobile ? '3.5rem' : 'auto'
-                  }}
-                >
-                  <input
-                    type="checkbox"
-                    id="dontShowHelpAgain"
-                    checked={dontShowHelpAgain}
-                    onChange={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      handleToggleDontShowHelp(e.target.checked);
-                    }}
-                    onClick={(e) => {
-                      e.preventDefault();
-                      e.stopPropagation();
-                      handleToggleDontShowHelp(!dontShowHelpAgain);
-                    }}
-                    style={{
-                      width: isMobile ? '2rem' : '1.75rem',
-                      height: isMobile ? '2rem' : '1.75rem',
-                      cursor: 'pointer',
-                      flexShrink: 0,
-                      pointerEvents: 'auto',
-                      touchAction: 'manipulation',
-                      margin: 0
-                    }}
-                  />
-                  <span style={{
-                    fontSize: isMobile ? '1.125rem' : '1rem',
-                    fontWeight: '500',
-                    pointerEvents: 'none',
-                    flex: 1,
-                    textAlign: 'center'
-                  }}>
-                    ヘルプを表示しない
-                  </span>
-                </label>
-              </div>
-            </div>
-          </div>
-        )}
 
         {/* メインコンテンツエリア */}
-        <div>
-          {/* ヘッダー（中央寄せ・3行構成） */}
-          <div style={{ 
-            marginBottom: isMobile ? '1rem' : '2rem',
-            padding: isMobile ? '0 1rem' : '0 1.5rem',
-            display: 'flex',
-            flexDirection: 'column',
-            alignItems: 'center',
-            textAlign: 'center'
-          }}>
-            {/* 三列: ロゴ / タイトル / サブ見出し */}
-            <div style={{ 
-              marginBottom: '0.25rem',
-              transition: 'transform 0.5s ease-out',
-              transform: isHiddenMode ? `translateY(calc(100vh - ${isMobile ? '3rem' : '5rem'} - ${isMobile ? '48px' : '56px'} - 0.25rem))` : 'translateY(0)'
-            }}>
-              <img 
-                ref={volumeLogoRef}
-                src="/volume-logo-1.svg?v=1" 
-                alt="logo" 
-                draggable="false"
-                style={{ 
-                  width: isMobile ? 56 : 64, 
-                  height: isMobile ? 56 : 64,
-                  cursor: 'pointer',
-                  transition: 'transform 0.5s ease-out',
-                  transform: isHiddenMode ? 'scale(1.5)' : 'scale(1)',
-                  userSelect: 'none',
-                  WebkitUserSelect: 'none',
-                  WebkitTouchCallout: 'none',
-                  borderRadius: '50%'
-                }}
+        <div className="home-flow">
+          <header className="home-header">
+            <div className="home-header-inner">
+              <div className="home-logo">
+            <div>
+              <button
+                type="button"
+                className="home-stamp"
+                aria-label="スラング式カントン語音れん"
                 onContextMenu={(e) => {
                   e.preventDefault();
                   e.stopPropagation();
@@ -6883,28 +6682,170 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                     }, 1000);
                   }
                 }}
-              />
+              >
+                音
+                <img
+                  ref={volumeLogoRef}
+                  className="home-logo-hidden"
+                  src="/volume-logo-1.svg?v=1"
+                  alt=""
+                  aria-hidden="true"
+                  draggable="false"
+                />
+              </button>
             </div>
-            <div style={{ 
-              fontSize: isMobile ? '1.625rem' : '2.25rem', 
-              fontWeight: 800,
-              letterSpacing: '-0.02em',
-              color: '#111827'
-            }}>
-              カントン語音れん！
+                <span>
+                  <b>スラング式カントン語音れん</b>
+                  <span className="home-logo-sub">SLANG CANTONESE · OTO REN</span>
+                </span>
+              </div>
+              <div className="home-tools">
+                <button
+                  type="button"
+                  className="home-tool"
+                  aria-haspopup="dialog"
+                  aria-expanded={showQuota}
+                  onClick={() => setShowQuota((open) => !open)}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden="true"><path d="M4.5 15a8 8 0 1 1 15 0"/><path d="M12 15l4.2-4.2"/><path d="M2.5 15h2"/><path d="M19.5 15h2"/><path d="M12 4.5v2"/></svg>
+                  残量
+                  {quotaAlert && <span className="home-quota-badge" aria-hidden="true">!</span>}
+                </button>
+                <button
+                  type="button"
+                  className="home-burger"
+                  data-account-menu-button
+                  aria-haspopup="dialog"
+                  aria-expanded={showAccountMenu}
+                  aria-label={showAccountMenu ? 'アカウントと設定を閉じる' : 'アカウントと設定を開く'}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    setShowAccountMenu((open) => !open);
+                  }}
+                >
+                  <span className="lines" aria-hidden="true"><i /><i /><i /></span>
+                </button>
+              </div>
+              <nav className="home-nav" aria-label="メインメニュー">
+                <button type="button" onClick={() => router.push('/quiz')}>クイズ</button>
+                <button type="button" onClick={() => document.getElementById('dict')?.scrollIntoView({ behavior: 'smooth' })}>辞書</button>
+                <button type="button" onClick={() => {
+                  playHapticAndSound();
+                  setSelectedCategory('pronunciation');
+                  setSelectedNoteCategory(null);
+                  setShowNoteSubCategories(false);
+                  window.setTimeout(() => document.getElementById('tones')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+                }}>六聲</button>
+                <button type="button" onClick={() => {
+                  playHapticAndSound();
+                  setSelectedCategory('cha_chaan_teng');
+                  setSelectedNoteCategory(null);
+                  setShowNoteSubCategories(false);
+                  document.getElementById('food')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }}>茶餐廳</button>
+                <button type="button" onClick={() => {
+                  playHapticAndSound();
+                  enterHiddenMode();
+                }}>同時通訳</button>
+                <button type="button" onClick={() => {
+                  if (membershipType === 'lifetime') {
+                    setShowAccountMenu(true);
+                    return;
+                  }
+                  const nextPlan = membershipType === 'subscription' ? 'lifetime' : 'subscription';
+                  void handleMembershipChange(nextPlan);
+                }}>料金</button>
+                <button type="button" onClick={() => {
+                  if (user) setShowAccountMenu((open) => !open);
+                  else router.push('/login');
+                }}>ログイン</button>
+              </nav>
             </div>
-            <div style={{
-              marginTop: '0.35rem',
-              fontSize: isMobile ? '0.9rem' : '1rem',
-              color: '#6b7280',
-              fontWeight: 600
-            }}>
-              ボタンを押すだけでスパッと発音！
-            </div>
-          </div>
+            {showQuota && (
+              <>
+                <div className="home-quota-backdrop" onClick={() => setShowQuota(false)} />
+                <div className="home-quota-pop" role="dialog" aria-label="使用枠の残量">
+                  <div className="home-quota-head">
+                    <h3>使用枠の残量</h3>
+                    <button type="button" className="home-quota-close" aria-label="残量を閉じる" onClick={() => setShowQuota(false)}>×</button>
+                  </div>
+                  {[
+                    {
+                      label: '入力可能文字数',
+                      value: membershipType === 'free' ? `${searchQuery.length} / 1,000文字` : '無制限',
+                      ratio: quotaCharRatio,
+                      low: quotaLimited && quotaCharRatio > 0 && quotaCharRatio <= 0.2,
+                      over: quotaLimited && quotaCharRatio <= 0,
+                    },
+                    {
+                      label: 'OCR使用回数',
+                      value: quotaLimited ? `${ocrUsageCount} / ${ocrUsageLimit}回` : '無制限',
+                      ratio: quotaOcrRatio,
+                      low: quotaLimited && quotaOcrRatio > 0 && quotaOcrRatio <= 0.2,
+                      over: quotaLimited && ocrUsageCount >= ocrUsageLimit,
+                    },
+                    {
+                      label: '変換',
+                      value: quotaLimited ? `${conversionUsage.daily} / ${CONVERSION_DAILY_LIMIT}回` : '無制限',
+                      ratio: quotaConvRatio,
+                      low: quotaLimited && quotaConvRatio > 0 && quotaConvRatio <= 0.2,
+                      over: quotaLimited && conversionUsage.daily >= CONVERSION_DAILY_LIMIT,
+                    },
+                    {
+                      label: '翻訳',
+                      value: quotaLimited ? `${conversionUsage.chars.toLocaleString()} / ${CONVERSION_CHAR_LIMIT.toLocaleString()}文字` : '無制限',
+                      ratio: quotaTransRatio,
+                      low: quotaLimited && quotaTransRatio > 0 && quotaTransRatio <= 0.2,
+                      over: quotaLimited && conversionUsage.chars >= CONVERSION_CHAR_LIMIT,
+                    },
+                    {
+                      label: '同時通訳',
+                      value: quotaLimited ? `${interpreterUsageCount} / ${interpreterUsageLimit}回` : '無制限',
+                      ratio: quotaInterpRatio,
+                      low: quotaLimited && quotaInterpRatio > 0 && quotaInterpRatio <= 0.2,
+                      over: quotaLimited && interpreterUsageCount >= interpreterUsageLimit,
+                    },
+                  ].map((row) => (
+                    <div key={row.label} className={row.low || row.over ? 'home-quota-row low' : 'home-quota-row'}>
+                      <div className="qr-top">
+                        <span className="qr-label">{row.label}{(row.low || row.over) && <span className="qr-badge" aria-hidden="true">!</span>}</span>
+                        <span className="qr-val">{row.value}</span>
+                      </div>
+                      <div className="qr-bar"><i style={{ width: quotaLimited ? quotaBar(row.ratio) : '100%' }} /></div>
+                      {row.over && <p className="qr-note">上限に達しています</p>}
+                      {row.low && <p className="qr-note">残りが少なくなっています</p>}
+                    </div>
+                  ))}
+                  <button
+                    type="button"
+                    className="home-quota-plan"
+                    onClick={() => {
+                      setShowQuota(false);
+                      if (membershipType === 'lifetime') {
+                        setShowAccountMenu(true);
+                        return;
+                      }
+                      const nextPlan = membershipType === 'subscription' ? 'lifetime' : 'subscription';
+                      void handleMembershipChange(nextPlan);
+                    }}
+                  >
+                    プランを見る →
+                  </button>
+                </div>
+              </>
+            )}
+          </header>
+
+          <section className="slot-hero" aria-label="はじめに">
+            <p className="home-kicker" lang="zh-Hant">廣東話 · 聽得明 · 講得出</p>
+            <p className="home-badge">勉強なしで、今日から使える <i>ONE TAP</i></p>
+            <h1 className="home-hero-title">押すだけ。<br /><span className="hl">すぐ話せる</span><span className="tc">廣東話</span>。</h1>
+            <p className="home-lead">覚えなくて大丈夫。言葉を選んで、<strong>赤いボタンを押すだけ</strong>。発音がそのまま聞けて、カタカナを見ながら真似すればもう言えています。粵拼が読めなくても、スマホ片手にその場で使える辞書です。</p>
+          </section>
 
           {lineGuestEntry && authChecked && !user && (
-            <div style={{
+            <div className="slot-line" style={{
               margin: isMobile ? '0 1rem 1rem' : '0 1.5rem 1.25rem',
               padding: '0.85rem 1rem',
               border: '1px solid #d1d5db',
@@ -6941,80 +6882,87 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
             </div>
           )}
 
-          {/* ラベル: カテゴリー選択 */}
-          <div style={{
-            padding: isMobile ? '0 1rem' : '0 1.5rem',
-            marginBottom: '0.35rem',
-          }}>
-            <div style={{
-              color: '#6b7280',
-              fontSize: isMobile ? '0.75rem' : '0.875rem',
-              fontWeight: 600
-            }}>カテゴリー選択</div>
-            <div style={{
-              marginTop: '0.15rem',
-              color: '#9ca3af',
-              fontSize: isMobile ? '0.75rem' : '0.8125rem',
-              lineHeight: 1.4,
-              whiteSpace: 'nowrap'
-            }}>右に➡️スライドすると色んなジャンルがあります</div>
+          <div id="dict" className="slot-dict home-dict-start">
+            <div className="home-sec-kicker">DICTIONARY</div>
+            <h2 className="home-sec-title"><span className="num">01</span>辞書 — タップして、押して、言う</h2>
+            <p className="home-sec-lead">カテゴリを選ぶか、言葉を探す。カードをタップすると発音が聞けます。右にスライドするとジャンルが続きます。</p>
+          </div>
+
+          <section id="food" className="slot-food" aria-labelledby="food-title">
+            <div className="home-food">
+              <div className="k">CHA CHAAN TENG — 茶餐廳</div>
+              <h2 id="food-title">注文も、押せば言える。</h2>
+              <p>メニューの前で止まらなくて大丈夫。赤いボタンの代わりに、白いボタンを押せば発音が流れます。</p>
+              {[
+                { hanzi: '凍檸茶，少甜。', jyut: 'dung3 ning4 caa4, siu2 tim4.', ja: 'アイスレモンティー、甘さ控えめで。', speak: '凍檸茶，少甜' },
+                { hanzi: '唔該，埋單！', jyut: 'm4 goi1, maai4 daan1!', ja: 'すみません、お会計お願いします！', speak: '唔該，埋單' },
+              ].map((phrase) => (
+                <div className="home-phrase" key={phrase.speak}>
+                  <div className="p-hanzi" lang="zh-Hant">{phrase.hanzi}</div>
+                  <div className="p-jyut">{phrase.jyut}</div>
+                  <div className="p-ja">{phrase.ja}</div>
+                  <button
+                    type="button"
+                    className="home-play"
+                    onClick={() => { void handleSearch(phrase.speak, { slangReading: true }); }}
+                  >
+                    押して聞く
+                  </button>
+                </div>
+              ))}
+              <button
+                type="button"
+                className="home-food-more"
+                onClick={() => {
+                  playHapticAndSound();
+                  setSelectedCategory('cha_chaan_teng');
+                  setSelectedNoteCategory(null);
+                  setShowNoteSubCategories(false);
+                  document.getElementById('dict-cats')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  window.setTimeout(() => {
+                    const track = categoryScrollRef.current;
+                    const active = track?.querySelector('button[data-active="true"]');
+                    if (!track || !(active instanceof HTMLElement)) return;
+                    const left = active.getBoundingClientRect().left - track.getBoundingClientRect().left + track.scrollLeft - (track.clientWidth - active.offsetWidth) / 2;
+                    track.scrollTo({ left: Math.max(0, left), behavior: 'smooth' });
+                  }, 80);
+                }}
+              >
+                茶餐廳の言葉を辞書で見る
+              </button>
+            </div>
+          </section>
+
+          <div id="dict-cats" className="home-cat-head slot-dict">
+            <div>
+              <h3 className="home-cat-title">カテゴリー選択</h3>
+              <p className="home-cat-sub">右にスライドすると色んなジャンルがあります</p>
+            </div>
+            {(() => {
+              const count = currentWords.length > 0
+                ? currentWords.length
+                : (currentCategory?.practiceGroups?.reduce((sum, group) => sum + (group.words?.length || 0), 0) ?? 0);
+              if (!count) return null;
+              return <span className="home-cat-badge" aria-label="今表示中のカテゴリーの単語数">全{count}語</span>;
+            })()}
           </div>
 
           {/* 横スクロール可能なカテゴリーバー */}
-          <div style={{ 
-            marginBottom: '1rem',
-            position: 'relative',
-            padding: isMobile ? '0 1rem' : '0 1.5rem',
-            zIndex: 10
-          }}>
-            {/* 左スクロールインジケーター */}
-            {showLeftArrow && (
-              <div style={{
-                position: 'absolute',
-                left: isMobile ? '1rem' : '1.5rem',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                zIndex: 10,
-                fontSize: isMobile ? '1.5rem' : '2rem',
-                opacity: 0.5,
-                pointerEvents: 'none',
-                textShadow: '0 2px 4px rgba(0,0,0,0.2)'
-              }}>
-                ⏪
-              </div>
-            )}
-            
-            {/* 右スクロールインジケーター */}
-            {showRightArrow && (
-              <div style={{
-                position: 'absolute',
-                right: isMobile ? '1rem' : '1.5rem',
-                top: '50%',
-                transform: 'translateY(-50%)',
-                zIndex: 10,
-                fontSize: isMobile ? '1.5rem' : '2rem',
-                opacity: 0.5,
-                pointerEvents: 'none',
-                textShadow: '0 2px 4px rgba(0,0,0,0.2)'
-              }}>
-                ⏩
-              </div>
-            )}
-            
+          <div className="home-cat-slider home-tabs slot-dict">
+            <button
+              type="button"
+              className="home-cat-nav"
+              aria-label="前のカテゴリー"
+              aria-disabled={showLeftArrow ? 'false' : 'true'}
+              onClick={() => scrollCategoryBar(-1)}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6" /></svg>
+            </button>
+            <div className="home-cat-viewport">
             <div 
               ref={categoryScrollRef}
+              className="home-cat-track"
               onScroll={handleCategoryScroll}
-              style={{ 
-                overflowX: 'auto',
-                overflowY: 'hidden',
-                whiteSpace: 'nowrap',
-                WebkitOverflowScrolling: 'touch',
-                scrollbarWidth: 'none',
-                msOverflowStyle: 'none',
-                paddingLeft: showLeftArrow ? '2.5rem' : '0',
-                paddingRight: showRightArrow ? '2.5rem' : '0',
-                transition: 'padding 0.3s ease'
-              }}
             >
               <style dangerouslySetInnerHTML={{
                 __html: `
@@ -7023,9 +6971,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                   }
                 `
               }} />
-              <div style={{ 
-                display: 'inline-flex',
-                gap: isMobile ? '0.5rem' : '0.75rem',
+              <div className="home-cat-row" style={{ 
                 paddingTop: '0.85rem',
                 paddingBottom: '0.85rem'
               }}>
@@ -7033,6 +6979,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                 {categories.find(c => c.id === 'pronunciation') && (
                   <button
                     key="pronunciation"
+                    data-active={selectedCategory === 'pronunciation' ? 'true' : 'false'}
                     onClick={(e) => {
                       e.preventDefault();
                       e.stopPropagation();
@@ -7087,6 +7034,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                 )}
 
                 <button
+                  data-active={selectedCategory === 'phrase-bookmarks' ? 'true' : 'false'}
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
@@ -7160,6 +7108,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                 
                 {/* お気に入りボタン */}
                 <button
+                  data-active={selectedCategory === 'favorites' ? 'true' : 'false'}
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
@@ -7204,6 +7153,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                 
                 {/* noteフレーズボタン */}
                 <button
+                  data-active={showNoteSubCategories ? 'true' : 'false'}
                   onClick={(e) => {
                     e.preventDefault();
                     e.stopPropagation();
@@ -7269,6 +7219,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                   return (
                     <button
                       key={category.id}
+                      data-active={selectedCategory === category.id ? 'true' : 'false'}
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
@@ -7324,6 +7275,21 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                 })}
               </div>
             </div>
+            <div className="home-cat-fade" aria-hidden="true">
+              <span className="home-cat-fade-chev">
+                <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
+              </span>
+            </div>
+            </div>
+            <button
+              type="button"
+              className="home-cat-nav"
+              aria-label="次のカテゴリー"
+              aria-disabled={showRightArrow ? 'false' : 'true'}
+              onClick={() => scrollCategoryBar(1)}
+            >
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+            </button>
             
             {/* Noteサブカテゴリーバー（フロート形式） */}
             {showNoteSubCategories && (
@@ -7353,59 +7319,17 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                   padding: isMobile ? '0.75rem 0' : '1rem 0',
                   position: 'relative'
                 }}>
-                  {/* 左スクロールインジケーター */}
-                  {showNoteSubLeftArrow && (
-                    <div style={{
-                      position: 'absolute',
-                      left: isMobile ? '1rem' : '1.5rem',
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      zIndex: 10,
-                      fontSize: isMobile ? '1.5rem' : '2rem',
-                      opacity: 0.5,
-                      pointerEvents: 'none',
-                      textShadow: '0 2px 4px rgba(0,0,0,0.2)'
-                    }}>
-                      ⏪
-                    </div>
-                  )}
-                  
-                  {/* 右スクロールインジケーター */}
-                  {showNoteSubRightArrow && (
-                    <div style={{
-                      position: 'absolute',
-                      right: isMobile ? '1rem' : '1.5rem',
-                      top: '50%',
-                      transform: 'translateY(-50%)',
-                      zIndex: 10,
-                      fontSize: isMobile ? '1.5rem' : '2rem',
-                      opacity: 0.5,
-                      pointerEvents: 'none',
-                      textShadow: '0 2px 4px rgba(0,0,0,0.2)'
-                    }}>
-                      ⏩
-                    </div>
-                  )}
-                  
                   <div 
                     ref={noteSubCategoryScrollRef}
+                    className="home-cat-track"
+                    data-can-left={showNoteSubLeftArrow ? 'true' : 'false'}
+                    data-can-right={showNoteSubRightArrow ? 'true' : 'false'}
                     onScroll={() => {
                       if (noteSubCategoryScrollRef.current) {
                         const { scrollLeft, scrollWidth, clientWidth } = noteSubCategoryScrollRef.current;
                         setShowNoteSubLeftArrow(scrollLeft > 0);
                         setShowNoteSubRightArrow(scrollLeft < scrollWidth - clientWidth - 5);
                       }
-                    }}
-                    style={{ 
-                      overflowX: 'auto',
-                      overflowY: 'hidden',
-                      whiteSpace: 'nowrap',
-                      WebkitOverflowScrolling: 'touch',
-                      scrollbarWidth: 'none',
-                      msOverflowStyle: 'none',
-                      paddingLeft: showNoteSubLeftArrow ? '2.5rem' : '0',
-                      paddingRight: showNoteSubRightArrow ? '2.5rem' : '0',
-                      transition: 'padding 0.3s ease'
                     }}
                   >
                     <style dangerouslySetInnerHTML={{
@@ -7437,6 +7361,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                         return (
                           <button
                             key={noteCategory.id}
+                            data-active={isSelected ? 'true' : 'false'}
                             onClick={(e) => {
                               e.preventDefault();
                               e.stopPropagation();
@@ -7548,6 +7473,11 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                       })}
                     </div>
                   </div>
+                  <div className="home-cat-fade is-panel" aria-hidden="true">
+                    <span className="home-cat-fade-chev">
+                      <svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6" /></svg>
+                    </span>
+                  </div>
                 </div>
               </div>
             )}
@@ -7555,63 +7485,37 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
 
           
 
-          {/* ユーザーアイコン（右上固定） */}
-          <div style={{ position: 'fixed', top: isMobile ? 10 : 12, right: isMobile ? 10 : 12, zIndex: 50 }}>
-            <button
-              aria-label="アカウントメニュー"
-              data-account-menu-button
-              onClick={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                console.log('アカウントメニューボタンクリック');
-                setShowAccountMenu(v => !v);
-              }}
-              onTouchStart={(e) => {
-                e.preventDefault();
-                e.stopPropagation();
-                console.log('アカウントメニューボタンタッチ');
-                setShowAccountMenu(v => !v);
-              }}
-              style={{
-                width: isMobile ? 36 : 40,
-                height: isMobile ? 36 : 40,
-                borderRadius: 9999,
-                border: '1px solid rgba(0,0,0,0.08)',
-                background: '#fff',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.06)',
-                touchAction: 'manipulation',
-                WebkitTapHighlightColor: 'transparent',
-                cursor: 'pointer'
-              }}
-            >
-              <span style={{
-                fontWeight: 700,
-                color: '#111827'
-              }}>{(user?.email?.[0] || 'G').toUpperCase()}</span>
-            </button>
-
-            {/* ドロップダウン */}
+          {/* アカウント／設定パネル（右上） */}
+          {showAccountMenu && (
+            <div className="home-acct-backdrop" onClick={() => setShowAccountMenu(false)} />
+          )}
+          <div className="home-account-slot" style={{ position: 'fixed', top: 68, right: isMobile ? 12 : 20, zIndex: 60, pointerEvents: showAccountMenu ? 'auto' : 'none' }}>
             {showAccountMenu && (
-              <div 
+              <div
                 data-account-menu
+                className="home-acct"
+                role="dialog"
+                aria-label="アカウントと設定"
                 style={{
-                position: 'absolute',
-                right: 0,
-                marginTop: 8,
-                width: isMobile ? 'calc(100vw - 20px)' : 400,
-                maxWidth: '90vw',
-                background: '#fff',
-                border: '1px solid rgba(0,0,0,0.08)',
-                borderRadius: 12,
-                boxShadow: '0 8px 24px rgba(0,0,0,0.12)',
+                position: 'relative',
+                width: isMobile ? 'calc(100vw - 24px)' : 400,
+                maxWidth: 'calc(100vw - 24px)',
+                background: '#1c201d',
+                border: '1px solid rgba(244,239,230,0.18)',
+                borderRadius: 18,
+                boxShadow: '0 20px 50px rgba(0,0,0,0.28)',
                 overflow: 'hidden',
                 maxHeight: '90vh',
                 overflowY: 'auto'
               }}>
-                <div style={{ padding: '12px 14px', borderBottom: '1px solid #f1f5f9' }}>
-                  <div style={{ fontSize: 12, color: '#6b7280' }}>サインイン中</div>
-                  <div style={{ fontSize: 14, fontWeight: 700, color: '#111827', wordBreak: 'break-all' }}>{user?.email || 'ゲスト'}</div>
+                <div className="home-acct-head" style={{ padding: '12px 14px', borderBottom: '1px solid rgba(244,239,230,0.13)' }}>
+                  <div>
+                    <div className="home-acct-kicker" style={{ fontSize: 12, color: '#c2bbae' }}>サインイン中</div>
+                    <div style={{ fontSize: 17, fontWeight: 900, color: '#f4efe6', wordBreak: 'break-all' }}>{user?.email || 'ゲスト'}</div>
+                  </div>
+                  <button type="button" className="home-acct-close" aria-label="アカウントと設定を閉じる" onClick={() => setShowAccountMenu(false)}>
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg>
+                  </button>
                 </div>
                 <div style={{ padding: '10px 14px', display: 'grid', gap: 10 }}>
                   {/* 会員種別 */}
@@ -7620,6 +7524,9 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                     <div style={{ display: 'flex', gap: 6 }}>
                       {/* ブロンズ会員 */}
                       <button
+                        className="acct-tier"
+                        data-tier="bronze"
+                        aria-pressed={membershipType === 'free'}
                         onClick={(e) => {
                           e.preventDefault();
                           e.stopPropagation();
@@ -7669,6 +7576,9 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
 
                       {/* シルバー会員 */}
                       <button
+                        className="acct-tier"
+                        data-tier="silver"
+                        aria-pressed={membershipType === 'subscription'}
                         onClick={(e) => {
                           e.preventDefault();
                           e.stopPropagation();
@@ -7718,6 +7628,9 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
 
                       {/* ゴールド会員 */}
                       <button
+                        className="acct-tier"
+                        data-tier="gold"
+                        aria-pressed={membershipType === 'lifetime'}
                         onClick={(e) => {
                           e.preventDefault();
                           e.stopPropagation();
@@ -7770,6 +7683,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                   {/* パワーアップボタン（ゴールド会員以外のみ表示） */}
                   {membershipType !== 'lifetime' && (
                     <button
+                      className="acct-upgrade"
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
@@ -7828,6 +7742,8 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                     <div style={{ marginLeft: 'auto', color: '#111827', fontWeight: 600 }}>日本語</div>
                   </div>
                   <button
+                    className={isClickSoundEnabled ? 'acct-toggle is-on' : 'acct-toggle is-off'}
+                    aria-pressed={isClickSoundEnabled}
                     onClick={(e) => {
                       e.stopPropagation();
                       toggleClickSound();
@@ -7852,6 +7768,8 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                     {isClickSoundEnabled ? '🔊 クリック音オン' : '🔇 クリック音オフ'}
                   </button>
                   <button
+                    className={!isLearningMode ? 'acct-toggle is-on' : 'acct-toggle is-off'}
+                    aria-pressed={!isLearningMode}
                     onClick={() => toggleLearningMode()}
                     style={{ 
                       height: 36, 
@@ -7870,6 +7788,22 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                   >
                     {isLearningMode ? '📚 学習モード' : '🎵 ノーマルモード'}
                   </button>
+
+                  <div className="home-acct-sec">
+                    <div className="home-acct-kicker">配色</div>
+                    <div className="theme-grid" role="group" aria-label="配色テーマを選ぶ">
+                      <button type="button" className="theme-btn" aria-pressed={colorTheme === 'dark'} onClick={() => applyColorTheme('dark')}>
+                        <span className="th-swatch dark" aria-hidden="true" />
+                        <span className="th-name">ダーク</span>
+                        <span className="th-state">{colorTheme === 'dark' ? '選択中' : '選ぶ'}</span>
+                      </button>
+                      <button type="button" className="theme-btn" aria-pressed={colorTheme === 'light'} onClick={() => applyColorTheme('light')}>
+                        <span className="th-swatch light" aria-hidden="true" />
+                        <span className="th-name">ライト</span>
+                        <span className="th-state">{colorTheme === 'light' ? '選択中' : '選ぶ'}</span>
+                      </button>
+                    </div>
+                  </div>
 
                   <div style={{ height: 1, background: '#f1f5f9', margin: '4px 0' }} />
 
@@ -8216,7 +8150,8 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
 
                   <div style={{ height: 1, background: '#f1f5f9', margin: '4px 0' }} />
 
-                  <button
+                    <button
+                    className="acct-logout"
                     onClick={async (e) => {
                       e.preventDefault();
                       e.stopPropagation();
@@ -8276,83 +8211,10 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
           </div>
 
           {/* 検索エリア */}
-          <div style={{ 
+          <div className="slot-search" style={{ 
             marginBottom: '1rem',
             padding: isMobile ? '0 1rem' : '0 1.5rem'
           }}>
-            {/* 入力欄の小見出し（説明） */}
-              <div
-                className="usage-hints"
-                style={{
-                  fontSize: isMobile ? '0.75rem' : '0.875rem',
-                  color: '#9ca3af',
-                  margin: '0 0 0.375rem 0',
-                  lineHeight: 1.6,
-                  fontWeight: 500,
-                }}
-              >
-                <div
-                  style={{
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    alignItems: 'center',
-                    gap: '0.35rem 0.75rem',
-                    marginTop: '0.35rem',
-                  }}
-                >
-                  <span
-                    style={{
-                      color: membershipType === 'free' && searchQuery.length > 900 ? '#ef4444' : '#9ca3af',
-                      fontWeight: membershipType === 'free' && searchQuery.length > 900 ? '600' : '500',
-                    }}
-                  >
-                    {membershipType === 'free' 
-                      ? `入力可能文字数: ${searchQuery.length} / 1,000文字`
-                      : '入力可能文字数: （無制限）'
-                    }
-                  </span>
-                  {membershipType === 'free' && (
-                    <span
-                      style={{
-                        color: ocrUsageCount >= ocrUsageLimit * 0.8 ? '#ef4444' : '#9ca3af',
-                        fontWeight: ocrUsageCount >= ocrUsageLimit * 0.8 ? '600' : '500',
-                      }}
-                    >
-                      {`OCR使用回数: ${ocrUsageCount} / ${ocrUsageLimit}回`}
-                    </span>
-                  )}
-                </div>
-                {(!user || membershipType === 'free') && (
-                  <div style={{ marginTop: '0.15rem', display: 'flex', flexWrap: 'wrap', gap: '0 0.15rem' }}>
-                    <span
-                      style={{
-                        color: conversionUsage.daily >= CONVERSION_DAILY_LIMIT * 0.8 ? '#ef4444' : '#9ca3af',
-                        fontWeight: conversionUsage.daily >= CONVERSION_DAILY_LIMIT * 0.8 ? 600 : 500,
-                      }}
-                    >
-                      {`変換 ${conversionUsage.daily} / ${CONVERSION_DAILY_LIMIT}回`}
-                    </span>
-                    <span style={{ color: '#9ca3af' }}>・</span>
-                    <span
-                      style={{
-                        color: conversionUsage.chars >= CONVERSION_CHAR_LIMIT * 0.8 ? '#ef4444' : '#9ca3af',
-                        fontWeight: conversionUsage.chars >= CONVERSION_CHAR_LIMIT * 0.8 ? 600 : 500,
-                      }}
-                    >
-                      {`翻訳 ${conversionUsage.chars.toLocaleString()} / ${CONVERSION_CHAR_LIMIT.toLocaleString()}文字`}
-                    </span>
-                    <span style={{ color: '#9ca3af' }}>・</span>
-                    <span
-                      style={{
-                        color: interpreterUsageCount >= interpreterUsageLimit * 0.8 ? '#ef4444' : '#9ca3af',
-                        fontWeight: interpreterUsageCount >= interpreterUsageLimit * 0.8 ? 600 : 500,
-                      }}
-                    >
-                      {`同時通訳 ${interpreterUsageCount} / ${interpreterUsageLimit}回`}
-                    </span>
-                  </div>
-                )}
-              </div>
             {/* 
               ⚠️ IMPORTANT: フォルダアイコンの中央配置設定
               - ラッパdiv / 入力欄 / アイコンラッパの高さは完全に一致させる
@@ -8362,7 +8224,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
             */}
             <div className="search-phrase-wrap" style={{ 
               position: 'relative',
-              height: isMobile ? '3rem' : '3.5rem'
+              height: '60px'
             }}>
               <style>{`
                 .usage-hints {
@@ -8385,7 +8247,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
               <input
               type="text"
                 className="search-phrase-input"
-                placeholder="広東語か日本語を入力して下の変換ボタンを押してください"
+                placeholder={convertDir === 'jp' ? '日本語を入力してください' : '広東語を入力してください'}
               value={searchQuery}
                 maxLength={getMaxTextLength()}
                 onChange={(e) => {
@@ -8405,46 +8267,45 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                   if (e.key === 'Enter') {
                     e.preventDefault();
                     e.stopPropagation();
-                    if (blueLoading) return;
-                    setBlueLoading(true);
-                    try { await handleSearch(searchQuery, { slangReading: true }); } finally { setBlueLoading(false); }
+                    if (blueLoading || greenLoading) return;
+                    if (convertDir === 'jp') {
+                      setGreenLoading(true);
+                      try { await handleTranslateAndConvert(searchQuery); } finally { setGreenLoading(false); }
+                    } else {
+                      setBlueLoading(true);
+                      try { await handleSearch(searchQuery, { slangReading: true }); } finally { setBlueLoading(false); }
+                    }
                   }
                 }}
               style={{
-                height: isMobile ? '3rem' : '3.5rem',
-                lineHeight: isMobile ? '3rem' : '3.5rem',
-                fontSize: isMobile ? '16px' : '1.125rem',
+                height: '60px',
+                lineHeight: '60px',
+                fontSize: '16px',
                 width: '100%',
                 maxWidth: '100%',
                 boxSizing: 'border-box',
                 padding: '0 3.5rem 0 1.25rem',
                 border: '1px solid rgba(0,0,0,0.1)',
                 borderRadius: '12px',
-                marginBottom: '0.75rem',
+                marginBottom: 0,
                 backgroundColor: '#ffffff',
-                boxShadow: '0 2px 8px rgba(0,0,0,0.04), inset 0 1px 0 rgba(255,255,255,0.9)',
+                boxShadow: 'none',
                 transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
                 outline: 'none'
               }}
               onFocus={(e) => {
-                e.currentTarget.style.outline = '2px solid rgba(0,122,255,0.25)';
+                e.currentTarget.style.outline = '3px solid #1db99a';
                 (e.currentTarget as HTMLInputElement).style.outlineOffset = '2px';
-                e.currentTarget.style.borderColor = '#007AFF';
+                e.currentTarget.style.borderColor = '#1db99a';
               }}
               onBlur={(e) => {
                 e.currentTarget.style.outline = 'none';
-                e.currentTarget.style.borderColor = 'rgba(0,0,0,0.1)';
+                e.currentTarget.style.borderColor = 'rgba(244,239,230,0.13)';
               }}
             />
               {/* 右端フォルダアイコン */}
-                <button
-                  type="button"
+                <label
                   data-line-guest-allow=""
-                  onClick={() => {
-                    if (isImporting) return;
-                    fileInputRef.current?.click();
-                  }}
-                  disabled={isImporting}
                   title="写真・PDFを読み取り"
                   aria-label="写真・PDFを読み取り"
                   style={{
@@ -8481,19 +8342,8 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                     e.currentTarget.style.color = '#6b7280';
                     e.currentTarget.style.background = 'transparent';
                   }}
-                  onFocus={(e) => {
-                    if (isImporting) return;
-                    const button = e.currentTarget as HTMLButtonElement;
-                    button.style.outline = '2px solid rgba(0,122,255,0.25)';
-                    button.style.outlineOffset = '2px';
-                    button.style.background = '#f3f4f6';
-                  }}
-                  onBlur={(e) => {
-                    const button = e.currentTarget as HTMLButtonElement;
-                    button.style.outline = 'none';
-                    button.style.background = isImporting ? 'rgba(229,231,235,0.6)' : 'transparent';
-                  }}
                 >
+                  <span style={{ pointerEvents: 'none', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
                   {isImporting ? (
                     <Spinner
                       size={isMobile ? 22 : 26}
@@ -8503,15 +8353,24 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                   ) : (
                     <FolderIcon size={isMobile ? 28 : 32} yOffset={0} />
                   )}
-                </button>
-            </div>
-
-            {/* 非表示input: PDF/画像（OCR対応、自動実行、HEIC対応） */}
+                  </span>
             <input
+              id="phrase-photo-input"
               ref={fileInputRef}
               type="file"
-              accept=".pdf,image/*,.heic,.heif"
-              style={{ display: 'none' }}
+              accept="image/*,.pdf,.heic,.heif"
+              disabled={isImporting}
+              data-line-guest-allow=""
+              style={{
+                position: 'absolute',
+                inset: 0,
+                width: '100%',
+                height: '100%',
+                opacity: 0,
+                fontSize: '16px',
+                zIndex: 2,
+                cursor: 'pointer',
+              }}
               onChange={async (e) => {
                 const file = e.target.files?.[0];
                 if (!file) return;
@@ -8547,9 +8406,9 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                     }
                   };
                   
-                  const isPhoto = fileType.startsWith('image/') || /\.(jpe?g|png|gif|webp|bmp|heic|heif)$/i.test(fileName);
+                  const isPdf = fileName.endsWith('.pdf') || fileType === 'application/pdf';
                   // 画像ファイルの場合（自動OCR実行）
-                  if (isPhoto) {
+                  if (!isPdf) {
                     setImportMessage('OCR実行中（広東語）...');
                     const text = await runOcr(file, (p) => setImportProgress(p));
                     const sanitized = sanitizeImportedText(text);
@@ -8729,6 +8588,19 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                 }
               }}
             />
+                </label>
+            </div>
+            <div className="home-count-row">
+              <span className={quotaLimited && quotaOcrRatio <= 0.2 ? 'home-meter low' : 'home-meter'}>
+                <span className="m-bar"><i style={{ width: quotaLimited ? quotaBar(quotaOcrRatio) : '100%' }} /></span>
+                {quotaLimited ? `OCR ${ocrUsageCount} / ${ocrUsageLimit}回` : 'OCR 無制限'}
+              </span>
+              <span className={membershipType === 'free' && searchQuery.length > 900 ? 'home-count over' : 'home-count'}>
+                {membershipType === 'free'
+                  ? `入力可能文字数: ${searchQuery.length} / 1,000文字`
+                  : '入力可能文字数: （無制限）'}
+              </span>
+            </div>
               
               {isImporting && (
                 <div
@@ -8771,97 +8643,15 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                 </div>
               )}
 
-            <div style={{ display: 'flex', flexWrap: 'nowrap', gap: isMobile ? '0.35rem' : '0.5rem', alignItems: 'flex-start', marginTop: isMobile ? '0.75rem' : '0.85rem' }}>
+            <div className="home-modes" style={{ display: 'flex', flexWrap: 'nowrap', gap: isMobile ? '0.35rem' : '0.5rem', alignItems: 'flex-start', marginTop: isMobile ? '0.75rem' : '0.85rem' }}>
               <div className="convert-caption-col" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.3rem' }}>
               <button
                 type="button"
-                aria-label="広東語入力→日本語発音+翻訳変換"
-                onClick={async () => {
-                  if (blueLoading) return;
-                  playHapticAndSound();
-                  setBlueLoading(true);
-                  try { await handleSearch(searchQuery, { slangReading: true }); } finally { setBlueLoading(false); }
-                }}
-                disabled={blueLoading}
-                style={{
-                  width: '100%',
-                  display: 'flex',
-                  alignItems: 'center',
-                  justifyContent: 'center',
-                  padding: isMobile ? '0.45rem 0.2rem' : '0.55rem 0.4rem',
-                  minHeight: isMobile ? '4.3rem' : '5.1rem',
-                  fontSize: isMobile ? '1.05rem' : '1.35rem',
-                  borderRadius: '12px',
-                  background: blueLoading ? 'linear-gradient(145deg, #d1d5db, #9ca3af)' : 'linear-gradient(145deg, #007AFF, #0051D5)',
-                  color: 'white',
-                  border: 'none',
-                  cursor: blueLoading ? 'not-allowed' : 'pointer',
-                  fontWeight: '600',
-                  boxShadow: blueLoading ? '0 2px 6px rgba(0,0,0,0.1)' : '0 4px 12px rgba(0,122,255,0.3), inset 0 1px 0 rgba(255,255,255,0.2)',
-                  transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
-                  transform: 'scale(1)'
-                }}
-                onMouseEnter={(e) => {
-                  if (!blueLoading) {
-                    e.currentTarget.style.transform = 'scale(1.02) translateY(-1px)';
-                    e.currentTarget.style.boxShadow = '0 6px 16px rgba(0,122,255,0.4), inset 0 1px 0 rgba(255,255,255,0.2)';
-                  }
-                }}
-                onMouseLeave={(e) => {
-                  e.currentTarget.style.transform = 'scale(1)';
-                  if (!blueLoading) {
-                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,122,255,0.3), inset 0 1px 0 rgba(255,255,255,0.2)';
-                  }
-                }}
-                onMouseDown={(e) => {
-                  if (!blueLoading) {
-                    e.currentTarget.style.transform = 'scale(0.98)';
-                  }
-                }}
-                onMouseUp={(e) => {
-                  if (!blueLoading) {
-                    e.currentTarget.style.transform = 'scale(1.02) translateY(-1px)';
-                  }
-                }}
-              >
-                {blueLoading ? (
-                  <span
-                    style={{
-                      display: 'flex',
-                      alignItems: 'center',
-                      justifyContent: 'center',
-                      gap: '0.5rem',
-                    }}
-                  >
-                    <Spinner
-                      size={isMobile ? 18 : 20}
-                      borderColor="#ffffff"
-                      trackColor="rgba(255,255,255,0.35)"
-                      borderWidth={2}
-                    />
-                    <span style={{ fontSize: isMobile ? '0.8rem' : '0.9rem' }}>音声生成変換中</span>
-                  </span>
-                ) : (
-                  <ConvertButtonIcon src="/images/convert/hk-to-jp.png?v=2" alt="香港→日本" />
-                )}
-              </button>
-              <div className="convert-caption">
-                {isMobile ? (
-                  <>
-                    広東語入力→日本語
-                    <br />
-                    発音+翻訳変換
-                  </>
-                ) : (
-                  '広東語入力→日本語発音+翻訳変換'
-                )}
-              </div>
-              </div>
-              <div className="convert-caption-col" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.3rem' }}>
-              <button
-                type="button"
+                className="home-mode home-mode-jp"
+                aria-pressed={convertDir === 'jp'}
                 aria-label="日本語入力→広東語発音+翻訳変換"
                 onClick={async () => {
+                  setConvertDir('jp');
                   if (greenLoading) return;
                   playHapticAndSound();
                   setGreenLoading(true);
@@ -8927,7 +8717,11 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                     <span style={{ fontSize: isMobile ? '0.8rem' : '0.9rem' }}>音声生成変換中</span>
                   </span>
                 ) : (
-                  <ConvertButtonIcon src="/images/convert/jp-to-hk.png?v=2" alt="日本→香港" />
+                  <>
+                    <span className="home-mode-flags" aria-hidden="true"><span>🇯🇵</span><span className="arrow">→</span><span>🇭🇰</span></span>
+                    <span className="home-mode-label">日本語入力→広東語発音+翻訳変換</span>
+                    <span className="home-mode-meta"><span className="home-mode-state">{convertDir === 'jp' ? '選択中' : '選ぶ'}</span></span>
+                  </>
                 )}
               </button>
               <div className="convert-caption">
@@ -8945,6 +8739,99 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
               <div className="convert-caption-col" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.3rem' }}>
               <button
                 type="button"
+                className="home-mode home-mode-hk"
+                aria-pressed={convertDir === 'hk'}
+                aria-label="広東語入力→日本語発音+翻訳変換"
+                onClick={async () => {
+                  setConvertDir('hk');
+                  if (blueLoading) return;
+                  playHapticAndSound();
+                  setBlueLoading(true);
+                  try { await handleSearch(searchQuery, { slangReading: true }); } finally { setBlueLoading(false); }
+                }}
+                disabled={blueLoading}
+                style={{
+                  width: '100%',
+                  display: 'flex',
+                  alignItems: 'center',
+                  justifyContent: 'center',
+                  padding: isMobile ? '0.45rem 0.2rem' : '0.55rem 0.4rem',
+                  minHeight: isMobile ? '4.3rem' : '5.1rem',
+                  fontSize: isMobile ? '1.05rem' : '1.35rem',
+                  borderRadius: '12px',
+                  background: blueLoading ? 'linear-gradient(145deg, #d1d5db, #9ca3af)' : 'linear-gradient(145deg, #007AFF, #0051D5)',
+                  color: 'white',
+                  border: 'none',
+                  cursor: blueLoading ? 'not-allowed' : 'pointer',
+                  fontWeight: '600',
+                  boxShadow: blueLoading ? '0 2px 6px rgba(0,0,0,0.1)' : '0 4px 12px rgba(0,122,255,0.3), inset 0 1px 0 rgba(255,255,255,0.2)',
+                  transition: 'all 0.2s cubic-bezier(0.4, 0, 0.2, 1)',
+                  transform: 'scale(1)'
+                }}
+                onMouseEnter={(e) => {
+                  if (!blueLoading) {
+                    e.currentTarget.style.transform = 'scale(1.02) translateY(-1px)';
+                    e.currentTarget.style.boxShadow = '0 6px 16px rgba(0,122,255,0.4), inset 0 1px 0 rgba(255,255,255,0.2)';
+                  }
+                }}
+                onMouseLeave={(e) => {
+                  e.currentTarget.style.transform = 'scale(1)';
+                  if (!blueLoading) {
+                    e.currentTarget.style.boxShadow = '0 4px 12px rgba(0,122,255,0.3), inset 0 1px 0 rgba(255,255,255,0.2)';
+                  }
+                }}
+                onMouseDown={(e) => {
+                  if (!blueLoading) {
+                    e.currentTarget.style.transform = 'scale(0.98)';
+                  }
+                }}
+                onMouseUp={(e) => {
+                  if (!blueLoading) {
+                    e.currentTarget.style.transform = 'scale(1.02) translateY(-1px)';
+                  }
+                }}
+              >
+                {blueLoading ? (
+                  <span
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                      justifyContent: 'center',
+                      gap: '0.5rem',
+                    }}
+                  >
+                    <Spinner
+                      size={isMobile ? 18 : 20}
+                      borderColor="#ffffff"
+                      trackColor="rgba(255,255,255,0.35)"
+                      borderWidth={2}
+                    />
+                    <span style={{ fontSize: isMobile ? '0.8rem' : '0.9rem' }}>音声生成変換中</span>
+                  </span>
+                ) : (
+                  <>
+                    <span className="home-mode-flags" aria-hidden="true"><span>🇭🇰</span><span className="arrow">→</span><span>🇯🇵</span></span>
+                    <span className="home-mode-label">広東語入力→日本語発音+翻訳変換</span>
+                    <span className="home-mode-meta"><span className="home-mode-state">{convertDir === 'hk' ? '選択中' : '選ぶ'}</span></span>
+                  </>
+                )}
+              </button>
+              <div className="convert-caption">
+                {isMobile ? (
+                  <>
+                    広東語入力→日本語
+                    <br />
+                    発音+翻訳変換
+                  </>
+                ) : (
+                  '広東語入力→日本語発音+翻訳変換'
+                )}
+              </div>
+              </div>
+              <div className="convert-caption-col" style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.3rem' }}>
+              <button
+                type="button"
+                className="home-mode home-mode-live"
                 aria-label="同時通訳"
                 onClick={(e) => {
                   e.preventDefault();
@@ -8987,18 +8874,95 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                   e.currentTarget.style.transform = 'scale(1.02) translateY(-1px)';
                 }}
               >
-                <ConvertButtonIcon src="/images/convert/interpreter.png?v=2" alt="同時通訳" />
+                <>
+                  <span className="home-mode-flags" aria-hidden="true"><span className="home-mic" aria-hidden="true">🎤</span><span>🇯🇵</span><span className="arrow">→</span><span>🇭🇰</span></span>
+                  <span className="home-mode-label">同時通訳</span>
+                  <span className="home-mode-meta">
+                    <span className="home-mode-state">同時通訳</span>
+                    <span>{quotaLimited ? `${interpreterUsageCount} / ${interpreterUsageLimit}回` : '無制限'}</span>
+                  </span>
+                </>
               </button>
               <div className="convert-caption">
                 同時通訳
               </div>
               </div>
             </div>
+            <div className="home-count-row">
+              <span className={quotaLimited && quotaConvRatio <= 0.2 ? 'home-meter low' : 'home-meter'}>
+                <span className="m-bar"><i style={{ width: quotaLimited ? quotaBar(quotaConvRatio) : '100%' }} /></span>
+                {quotaLimited ? `変換 ${conversionUsage.daily} / ${CONVERSION_DAILY_LIMIT}回` : '変換 無制限'}
+              </span>
+              <span className={quotaLimited && quotaTransRatio <= 0.2 ? 'home-meter low' : 'home-meter'}>
+                <span className="m-bar"><i style={{ width: quotaLimited ? quotaBar(quotaTransRatio) : '100%' }} /></span>
+                {quotaLimited ? `翻訳 ${conversionUsage.chars.toLocaleString()} / ${CONVERSION_CHAR_LIMIT.toLocaleString()}文字` : '翻訳 無制限'}
+              </span>
+            </div>
+          </div>
+
+          <div className="slot-chips">
+            <div className="home-chips" aria-label="検索の例">
+              <span>たとえば</span>
+              {['唔該', '加油', '好正', 'お会計', 'レモンティー'].map((example) => (
+                <button
+                  key={example}
+                  type="button"
+                  className="home-chip"
+                  lang={/[\u3040-\u30ff]/.test(example) ? 'ja' : 'zh-Hant'}
+                  onClick={() => setSearchQuery(example)}
+                >
+                  {example}
+                </button>
+              ))}
+            </div>
+            <div className="home-steps" aria-label="使い方は3ステップだけ">
+              <div className="home-step"><span className="n">1</span><div><b>言葉を選ぶ</b><p>検索するか、カードをタップ。それだけ。</p></div></div>
+              <div className="home-step is-main"><span className="n">2</span><div><b>ボタンを押す</b><p>赤い「聞く」を押せば、発音がすぐ流れる。</p></div></div>
+              <div className="home-step"><span className="n">3</span><div><b>真似して言う</b><p>カタカナを見ながら口に出すだけ。完了。</p></div></div>
+            </div>
+          </div>
+
+          <div className="slot-night">
+            <div className="home-night-frame" aria-hidden="false">
+              <span className="home-try">まずは押してみて</span>
+              <div className="home-float mini">
+                <div className="home-float-hanzi" lang="zh-Hant">唔該</div>
+                <div className="home-float-mid">
+                  <b>ありがとう／すみません</b>
+                  <span>m4 goi1</span>
+                </div>
+                <button
+                  type="button"
+                  className="home-play sm"
+                  aria-label="唔該 の発音を聞く"
+                  onClick={() => { void handleSearch('唔該', { slangReading: true }); }}
+                >
+                  聞く
+                </button>
+              </div>
+              <div className="home-float">
+                <div className="home-float-hanzi" lang="zh-Hant">好正</div>
+                <div className="home-float-mid">
+                  <b>めっちゃいい！最高！</b>
+                  <span>hou2 zeng3</span>
+                </div>
+                <div className="home-float-kata">ホウジェン</div>
+                <button
+                  type="button"
+                  className="home-play"
+                  aria-label="好正 の発音を聞く"
+                  onClick={() => { void handleSearch('好正', { slangReading: true }); }}
+                >
+                  押して聞く
+                </button>
+              </div>
+            </div>
+            <p className="home-photo-cap">赤いボタンを押すだけで、発音が聞けます。</p>
           </div>
 
           {/* エラー表示 */}
           {error && (
-            <div style={{ 
+            <div className="slot-dict" style={{ 
               marginBottom: '1rem', 
               padding: '1rem', 
               border: '1px solid #ef4444', 
@@ -9013,6 +8977,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
           {/* 数字カテゴリー専用ツール */}
           {isNumbersCategory && (
             <div
+              className="slot-dict"
               style={{
                 marginBottom: '1.5rem',
                 background: '#0b1120',
@@ -9324,7 +9289,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
           />
           {/* 結果エリア（学習モード または 入力欄からの検索時に表示） */}
           {((result && (isLearningMode || forceShowResult)) || slangReadingText) && (
-            <div style={{ 
+            <div ref={searchResultRef} className="home-detail slot-dict" style={{ 
               marginBottom: '1rem', 
               padding: isMobile ? '1rem' : '1.5rem', 
               border: '1px solid #d1d5db', 
@@ -9332,7 +9297,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
               background: 'white'
             }}>
               {/* 長文の場合の表示/非表示ボタン */}
-              {(((result?.translatedText || searchQuery).length > 50)) && (
+              {(((result?.readingText || result?.translatedText || searchQuery).length > 50)) && (
                 <div style={{ marginBottom: '0.75rem', display: 'flex', justifyContent: 'flex-end' }}>
                   <button
                     onClick={() => setShowPronunciationDetails(!showPronunciationDetails)}
@@ -9362,7 +9327,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                 </div>
               )}
               
-              {/* 粤ピンとスラング式カタカナ（長文の場合は表示/非表示切り替え可能） */}
+              {/* 粵拼とスラング式カタカナ（長文の場合は表示/非表示切り替え可能） */}
               {showPronunciationDetails && (
                 slangReadingText ? (
                   <SlangAlignedReading
@@ -9374,10 +9339,10 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                 ) : (
                   result && !suppressLegacyReading && (
                     <>
-                      <p style={{ fontSize: isMobile ? '0.875rem' : '1rem' }}>
-                        <strong style={{ textDecoration: 'underline' }}>粤ピン： {result.jyutping}</strong>
+                      <p className="home-jyut" style={{ fontSize: isMobile ? '0.875rem' : '1rem' }}>
+                        <strong style={{ textDecoration: 'underline' }}>粵拼： {result.jyutping}</strong>
                       </p>
-                      <p style={{ fontSize: isMobile ? '0.875rem' : '1rem' }}>
+                      <p className="home-kata" style={{ fontSize: isMobile ? '0.875rem' : '1rem' }}>
                         <strong style={{ textDecoration: 'underline' }}>スラング式カタカナ： {result.katakana}</strong>
                       </p>
                     </>
@@ -9385,10 +9350,10 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                 )
               )}
               
-              {(result?.translatedText || cleanedJapaneseTranslation) && (
+              {translationLine && (
                 <div style={{ fontSize: isMobile ? '0.875rem' : '1rem', marginTop: '0.75rem' }}>
                   <strong style={{ display: 'block', marginBottom: '0.25rem' }}>翻訳：</strong>
-                  <div style={{ lineHeight: 1.6 }}>{result?.translatedText || cleanedJapaneseTranslation}</div>
+                  <div style={{ lineHeight: 1.6 }}>{translationLine}</div>
                 </div>
               )}
               
@@ -9399,7 +9364,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                     単語音声:
                   </p>
                   <p style={{ fontSize: isMobile ? '0.875rem' : '1rem', marginBottom: '0.5rem' }}>
-                    {result.translatedText || searchQuery}
+                    {result.readingText || result.translatedText || searchQuery}
                   </p>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'nowrap', width: '100%' }}>
                     <PhraseAudioButton
@@ -9451,7 +9416,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                     )}
                     <button
                       onClick={async () => {
-                        const textToCopy = result.translatedText || searchQuery;
+                        const textToCopy = result.readingText || result.translatedText || searchQuery;
                         try {
                           await navigator.clipboard.writeText(textToCopy);
                           setCopySuccess('単語');
@@ -9496,10 +9461,11 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                 </div>
               )}
 
-              {/* 例文音声プレーヤー（学習モードのみ表示） */}
-              {isLearningMode && shouldShowExampleAudio && (
+              {cleanedExampleText &&
+                cleanedExampleText.length <= 100 &&
+                !cleanedExampleText.includes('例文生成エラー') && (
                 <div style={{ marginTop: '0.5rem' }}>
-                  <div style={{ fontSize: isMobile ? '0.875rem' : '1rem', fontWeight: 'bold', marginBottom: '0.25rem' }}>例文音声：</div>
+                  <div style={{ fontSize: isMobile ? '0.875rem' : '1rem', fontWeight: 'bold', marginBottom: '0.25rem' }}>例文：</div>
                   <div style={{ fontSize: isMobile ? '0.875rem' : '1rem', marginBottom: '0.25rem', lineHeight: 1.6 }}>
                     {cleanedExampleText}
                   </div>
@@ -9509,10 +9475,11 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                       <div style={{ lineHeight: 1.6 }}>{exampleJapaneseText}</div>
                     </div>
                   )}
+                  {result?.exampleAudioBase64 && (
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'nowrap', width: '100%' }}>
                     <PhraseAudioButton
                       audioRef={exampleAudioRef}
-                      src={`data:audio/mp3;base64,${result?.exampleAudioBase64 || ''}`}
+                      src={`data:audio/mp3;base64,${result.exampleAudioBase64}`}
                       playbackRate={parseFloat(examplePlaybackSpeed)}
                       isMobile={isMobile}
                     />
@@ -9602,6 +9569,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                       📋 {copySuccess === '例文' ? 'コピーしました' : 'コピー'}
                     </button>
                   </div>
+                  )}
                 </div>
               )}
             </div>
@@ -9646,19 +9614,16 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
           )}
           {/* practiceGroups表示（pronunciation用） */}
           {currentCategory && currentCategory.introContent && currentCategory.practiceGroups && (
-            <div style={{ 
-              background: 'white', 
-              padding: isMobile ? '1rem' : '1.5rem', 
-              borderRadius: '8px', 
-              boxShadow: '0 1px 3px rgba(0,0,0,0.1)',
-              marginBottom: '1.5rem'
+            <div id="tones" className="slot-dict home-pronounce-wrap" style={{ 
+              background: '#f4efe6', 
+              padding: isMobile ? '0 0 1rem' : '0 0 1.5rem', 
+              borderRadius: 0, 
+              boxShadow: 'none',
+              marginBottom: 0
             }}>
               <div 
                 dangerouslySetInnerHTML={{ __html: currentCategory.introContent }} 
-                style={isMobile ? {
-                  fontSize: '0.875rem'
-                } : {}}
-                className={isMobile ? 'intro-content-mobile' : ''}
+                className="home-pronounce"
                 ref={(el) => {
                   // 隠しモード中は処理をスキップ（パフォーマンスとログの重複を防ぐ）
                   if (isHiddenMode) {
@@ -9732,7 +9697,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                   {/* おまけ・美容院など：見出しなしで全単語 */}
                   {showUngroupedWords ? (
                     <>
-                      <div style={{ 
+                      <div className="home-word-grid" style={{ 
                         display: 'grid', 
                         gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)', 
                         gap: '0.5rem',
@@ -9747,6 +9712,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                           return (
                             <button
                               key={wIdx}
+                              data-active={isActive ? 'true' : 'false'}
                               onClick={(e) => {
                                 // 長押しが完了していた場合は通常クリックを防ぐ
                                 if (longPressCompletedRef.current) {
@@ -9812,18 +9778,13 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                                   {isFavorite ? '★' : '☆'}
                                 </div>
                               )}
-                              <strong style={{ 
-                                fontSize: getChineseFontSize(word.chinese, isMobile, { mobileBase: 1.25, desktopBase: 1.875, mobileMin: 0.95, desktopMin: 1.3 }),
-                                color: isActive ? '#ffffff' : '#1d1d1f'
-                              }}>
-                                {word.chinese}
-                              </strong>
-                              <div style={{ 
-                                fontSize: isMobile ? '0.75rem' : '1rem',
-                                color: isActive ? '#f0f0f0' : '#6e6e73'
-                              }}>
-                                {word.japanese}
-                              </div>
+                              <SlangAlignedReading
+                                text={word.chinese}
+                                meaningHint={word.japanese}
+                                showVariesNote={false}
+                                className="home-card-reading"
+                              />
+                              <span className="home-card-ja">{word.japanese}</span>
                             </button>
                           );
                         })}
@@ -9832,7 +9793,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                   ) : (
                     /* 通常の練習（①-⑥） */
                     <>
-                      <div style={{ 
+                      <div className="home-word-grid" style={{ 
                         display: 'grid', 
                         gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)', 
                         gap: '0.5rem',
@@ -9847,6 +9808,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                           return (
                             <button
                               key={wIdx}
+                              data-active={isActive ? 'true' : 'false'}
                               onClick={(e) => {
                                 // 長押しが完了していた場合は通常クリックを防ぐ
                                 if (longPressCompletedRef.current) {
@@ -9912,24 +9874,19 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                                   {isFavorite ? '★' : '☆'}
                                 </div>
                               )}
-                              <strong style={{ 
-                                fontSize: getChineseFontSize(word.chinese, isMobile, { mobileBase: 1.25, desktopBase: 1.875, mobileMin: 0.95, desktopMin: 1.3 }),
-                                color: isActive ? '#ffffff' : '#1d1d1f'
-                              }}>
-                                {word.chinese}
-                              </strong>
-                              <div style={{ 
-                                fontSize: isMobile ? '0.75rem' : '1rem',
-                                color: isActive ? '#f0f0f0' : '#6e6e73'
-                              }}>
-                                {word.japanese}
-                              </div>
+                              <SlangAlignedReading
+                                text={word.chinese}
+                                meaningHint={word.japanese}
+                                showVariesNote={false}
+                                className="home-card-reading"
+                              />
+                              <span className="home-card-ja">{word.japanese}</span>
                             </button>
                           );
                         })}
                       </div>
 
-                      <div style={{ 
+                      <div className="home-word-grid" style={{ 
                         display: 'grid', 
                         gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)', 
                         gap: '0.5rem',
@@ -9944,6 +9901,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                           return (
                             <button
                               key={wIdx}
+                              data-active={isActive ? 'true' : 'false'}
                               onClick={(e) => {
                                 // 長押しが完了していた場合は通常クリックを防ぐ
                                 if (longPressCompletedRef.current) {
@@ -10009,24 +9967,19 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                                   {isFavorite ? '★' : '☆'}
                                 </div>
                               )}
-                              <strong style={{ 
-                                fontSize: getChineseFontSize(word.chinese, isMobile, { mobileBase: 1.25, desktopBase: 1.875, mobileMin: 0.95, desktopMin: 1.3 }),
-                                color: isActive ? '#ffffff' : '#1d1d1f'
-                              }}>
-                                {word.chinese}
-                              </strong>
-                              <div style={{ 
-                                fontSize: isMobile ? '0.75rem' : '1rem',
-                                color: isActive ? '#f0f0f0' : '#6e6e73'
-                              }}>
-                                {word.japanese}
-                              </div>
+                              <SlangAlignedReading
+                                text={word.chinese}
+                                meaningHint={word.japanese}
+                                showVariesNote={false}
+                                className="home-card-reading"
+                              />
+                              <span className="home-card-ja">{word.japanese}</span>
                             </button>
                           );
                         })}
                       </div>
 
-                      <div style={{ 
+                      <div className="home-word-grid" style={{ 
                         display: 'grid', 
                         gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)', 
                         gap: '0.5rem',
@@ -10041,6 +9994,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                           return (
                             <button
                               key={wIdx}
+                              data-active={isActive ? 'true' : 'false'}
                               onClick={(e) => {
                                 // 長押しが完了していた場合は通常クリックを防ぐ
                                 if (longPressCompletedRef.current) {
@@ -10106,18 +10060,13 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                                   {isFavorite ? '★' : '☆'}
                                 </div>
                               )}
-                              <strong style={{ 
-                                fontSize: getChineseFontSize(word.chinese, isMobile, { mobileBase: 1.25, desktopBase: 1.875, mobileMin: 0.95, desktopMin: 1.3 }),
-                                color: isActive ? '#ffffff' : '#1d1d1f'
-                              }}>
-                                {word.chinese}
-                              </strong>
-                              <div style={{ 
-                                fontSize: isMobile ? '0.75rem' : '1rem',
-                                color: isActive ? '#f0f0f0' : '#6e6e73'
-                              }}>
-                                {word.japanese}
-                              </div>
+                              <SlangAlignedReading
+                                text={word.chinese}
+                                meaningHint={word.japanese}
+                                showVariesNote={false}
+                                className="home-card-reading"
+                              />
+                              <span className="home-card-ja">{word.japanese}</span>
                             </button>
                           );
                         })}
@@ -10131,7 +10080,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
           )}
           {/* 通常の単語ボタングリッド */}
           {currentWords.length > 0 && (
-            <div style={{ 
+            <div className="home-word-grid slot-dict" style={{ 
               display: 'grid', 
               gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)', 
               gap: '0.5rem',
@@ -10150,6 +10099,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                 return (
                 <button
                   key={idx}
+                  data-active={isActive ? 'true' : 'false'}
                   onClick={(e) => {
                     // 長押しが完了していた場合は通常クリックを防ぐ
                     if (longPressCompletedRef.current) {
@@ -10238,31 +10188,23 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                       {isFavorite ? '★' : '☆'}
                     </div>
                   )}
-                  <strong style={{ 
-                    fontSize: getChineseFontSize(word.chinese, isMobile, { mobileBase: 1.5, desktopBase: 1.875, mobileMin: 1.05, desktopMin: 1.25 }),
-                    fontWeight: '600',
-                    color: isActive ? '#ffffff' : '#1d1d1f',
-                    marginBottom: '0.25rem'
-                  }}>
-                    {word.chinese}
-                  </strong>
-                  <div style={{ 
-                    fontSize: isMobile ? '0.875rem' : '1rem',
-                    color: isActive ? '#f0f0f0' : '#6e6e73',
-                    fontWeight: '400'
-                  }}>
-                    {word.japanese}
-                  </div>
+                  <SlangAlignedReading
+                    text={word.chinese}
+                    meaningHint={word.japanese}
+                    showVariesNote={false}
+                    className="home-card-reading"
+                  />
+                  <span className="home-card-ja">{word.japanese}</span>
                 </button>
                 );
               })}
             </div>
           )}
 
-        </div>
+          <div className="slot-dict home-dict-end" />
 
         {/* フッター（デザイン踏襲） */}
-        <footer style={{ padding: isMobile ? '1.5rem' : '2rem', color: '#4b5563', marginTop: '3rem' }}>
+        <footer className="slot-footer" style={{ padding: isMobile ? '1.5rem' : '2rem', color: '#4b5563', marginTop: '3rem' }}>
           <div style={{
             display: 'flex',
             flexWrap: 'wrap',
@@ -10311,6 +10253,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
             © 2024 LIFESUPPORT(HK)  All Right Reserved.
           </div>
         </footer>
+        </div>
 
         {/* 料金モーダル */}
         {showPricingModal && selectedPlan && (
@@ -10928,6 +10871,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
       {isHiddenMode && (
         <InterpreterDirectionFloat
           direction={interpreterDirection}
+          language={translationLanguage}
           onToggle={handleInterpreterDirectionToggle}
         />
       )}

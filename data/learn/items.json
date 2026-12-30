@@ -1,0 +1,8228 @@
+{
+  "bands": [
+    {
+      "id": "open",
+      "label": "口を開く"
+    },
+    {
+      "id": "street",
+      "label": "店と街"
+    },
+    {
+      "id": "food",
+      "label": "食事"
+    },
+    {
+      "id": "life",
+      "label": "暮らし"
+    },
+    {
+      "id": "grammar",
+      "label": "文の部品"
+    }
+  ],
+  "genres": [
+    {
+      "id": "greetings",
+      "title": "挨拶編",
+      "band": "open"
+    },
+    {
+      "id": "gratitude",
+      "title": "感謝の言葉編",
+      "band": "open"
+    },
+    {
+      "id": "questions",
+      "title": "質問編",
+      "band": "open"
+    },
+    {
+      "id": "taxi-conversation",
+      "title": "タクシーでの会話",
+      "band": "street"
+    },
+    {
+      "id": "salon",
+      "title": "美容院",
+      "band": "street"
+    },
+    {
+      "id": "dont_understand",
+      "title": "分からない編",
+      "band": "open"
+    },
+    {
+      "id": "shopping",
+      "title": "買い物編",
+      "band": "street"
+    },
+    {
+      "id": "drink_order",
+      "title": "飲み物注文編",
+      "band": "street"
+    },
+    {
+      "id": "drink_types",
+      "title": "飲み物種類編",
+      "band": "street"
+    },
+    {
+      "id": "numbers",
+      "title": "数字編",
+      "band": "street"
+    },
+    {
+      "id": "kowloon_walled_city_characters",
+      "title": "決戦九龍城砦",
+      "band": "life"
+    },
+    {
+      "id": "money",
+      "title": "お金(香港ドル)編",
+      "band": "street"
+    },
+    {
+      "id": "taste",
+      "title": "味覚/食覚編",
+      "band": "food"
+    },
+    {
+      "id": "actions",
+      "title": "動作編",
+      "band": "food"
+    },
+    {
+      "id": "roast_meats",
+      "title": "燒味編",
+      "band": "food"
+    },
+    {
+      "id": "cha_chaan_teng",
+      "title": "茶餐廳編",
+      "band": "food"
+    },
+    {
+      "id": "dim_sum",
+      "title": "飲茶編",
+      "band": "food"
+    },
+    {
+      "id": "tea",
+      "title": "お茶編",
+      "band": "food"
+    },
+    {
+      "id": "tableware_condiments",
+      "title": "食器/調味料編",
+      "band": "food"
+    },
+    {
+      "id": "ingredients",
+      "title": "食材編",
+      "band": "food"
+    },
+    {
+      "id": "cooking_methods",
+      "title": "調理法編",
+      "band": "food"
+    },
+    {
+      "id": "time",
+      "title": "時間編",
+      "band": "life"
+    },
+    {
+      "id": "days_of_week",
+      "title": "曜日編",
+      "band": "life"
+    },
+    {
+      "id": "months",
+      "title": "月編",
+      "band": "life"
+    },
+    {
+      "id": "directions",
+      "title": "方向編",
+      "band": "street"
+    },
+    {
+      "id": "places",
+      "title": "場所編",
+      "band": "street"
+    },
+    {
+      "id": "transportation",
+      "title": "交通編",
+      "band": "street"
+    },
+    {
+      "id": "weather",
+      "title": "天気編",
+      "band": "life"
+    },
+    {
+      "id": "colors",
+      "title": "色編",
+      "band": "life"
+    },
+    {
+      "id": "family",
+      "title": "家族編",
+      "band": "life"
+    },
+    {
+      "id": "jobs",
+      "title": "職業編",
+      "band": "life"
+    },
+    {
+      "id": "animals",
+      "title": "動物編",
+      "band": "life"
+    },
+    {
+      "id": "body_parts",
+      "title": "体の部位編",
+      "band": "life"
+    },
+    {
+      "id": "emotions",
+      "title": "感情編",
+      "band": "life"
+    },
+    {
+      "id": "adjectives",
+      "title": "形容詞編",
+      "band": "life"
+    },
+    {
+      "id": "pronouns",
+      "title": "代名詞編",
+      "band": "grammar"
+    },
+    {
+      "id": "question_words",
+      "title": "疑問詞編",
+      "band": "grammar"
+    },
+    {
+      "id": "conjunctions",
+      "title": "接続詞編",
+      "band": "grammar"
+    },
+    {
+      "id": "adverbs",
+      "title": "副詞編",
+      "band": "grammar"
+    },
+    {
+      "id": "prepositions",
+      "title": "前置詞編",
+      "band": "grammar"
+    },
+    {
+      "id": "quantifiers",
+      "title": "数量詞編",
+      "band": "grammar"
+    },
+    {
+      "id": "opinions",
+      "title": "意見表現編",
+      "band": "grammar"
+    },
+    {
+      "id": "permissions",
+      "title": "許可・禁止表現編",
+      "band": "grammar"
+    },
+    {
+      "id": "exclamations",
+      "title": "感嘆表現編",
+      "band": "grammar"
+    },
+    {
+      "id": "emergency",
+      "title": "緊急表現編",
+      "band": "grammar"
+    },
+    {
+      "id": "minibus",
+      "title": "ミニバス掛け声編",
+      "band": "street"
+    },
+    {
+      "id": "hospitals",
+      "title": "病院名",
+      "band": "life"
+    },
+    {
+      "id": "mtr_stations",
+      "title": "地下鉄駅名",
+      "band": "street"
+    }
+  ],
+  "items": [
+    {
+      "id": "w0001",
+      "hanzi": "早晨",
+      "japanese": "おはよう",
+      "genres": [
+        "greetings"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0002",
+      "hanzi": "午安",
+      "japanese": "こんにちは",
+      "genres": [
+        "greetings"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0003",
+      "hanzi": "早唞",
+      "japanese": "おやすみ",
+      "genres": [
+        "greetings"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0004",
+      "hanzi": "再見",
+      "japanese": "さようなら",
+      "genres": [
+        "greetings"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0005",
+      "hanzi": "拜拜",
+      "japanese": "バイバイ",
+      "genres": [
+        "greetings"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0006",
+      "hanzi": "好高興認識你",
+      "japanese": "はじめまして",
+      "genres": [
+        "greetings"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0007",
+      "hanzi": "唔該",
+      "japanese": "すみません（呼びかけ・軽い感謝）",
+      "genres": [
+        "greetings",
+        "gratitude"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0008",
+      "hanzi": "多謝",
+      "japanese": "ありがとう（贈り物や親切に）",
+      "genres": [
+        "greetings",
+        "gratitude"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0009",
+      "hanzi": "唔使客氣",
+      "japanese": "どういたしまして",
+      "genres": [
+        "greetings",
+        "gratitude"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0010",
+      "hanzi": "唔好意思",
+      "japanese": "すみません",
+      "genres": [
+        "greetings"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0011",
+      "hanzi": "對唔住",
+      "japanese": "ごめんなさい",
+      "genres": [
+        "greetings"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0012",
+      "hanzi": "唔該曬",
+      "japanese": "ありがとうございました",
+      "genres": [
+        "gratitude"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0013",
+      "hanzi": "當然啦",
+      "japanese": "当たり前の事したまでです",
+      "genres": [
+        "gratitude"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0014",
+      "hanzi": "邊個啊？",
+      "japanese": "どれですか?",
+      "genres": [
+        "questions"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0015",
+      "hanzi": "邊度啊？",
+      "japanese": "どこですか?",
+      "genres": [
+        "questions"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0016",
+      "hanzi": "咩嚟嘎？",
+      "japanese": "なんですか?",
+      "genres": [
+        "questions"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0017",
+      "hanzi": "邊位啊？",
+      "japanese": "どなたですか?",
+      "genres": [
+        "questions"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0018",
+      "hanzi": "點解啊？",
+      "japanese": "何でですか?",
+      "genres": [
+        "questions"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0041",
+      "hanzi": "唔識聽唔識講廣東話",
+      "japanese": "広東語が分からない",
+      "genres": [
+        "dont_understand"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0042",
+      "hanzi": "唔明你講乜嘢",
+      "japanese": "何を言ってるか分からない",
+      "genres": [
+        "dont_understand"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0043",
+      "hanzi": "可唔可以講慢啲",
+      "japanese": "ゆっくり話して",
+      "genres": [
+        "dont_understand"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0044",
+      "hanzi": "可唔可以講多次",
+      "japanese": "もう１回言って",
+      "genres": [
+        "dont_understand"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0045",
+      "hanzi": "可唔可以寫喺度",
+      "japanese": "ここに書いて",
+      "genres": [
+        "dont_understand"
+      ],
+      "band": "open"
+    },
+    {
+      "id": "w0046",
+      "hanzi": "平啲啦",
+      "japanese": "やすくして",
+      "genres": [
+        "shopping"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0047",
+      "hanzi": "好貴啊",
+      "japanese": "たかい",
+      "genres": [
+        "shopping"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0048",
+      "hanzi": "幾多錢",
+      "japanese": "いくら？",
+      "genres": [
+        "shopping",
+        "question_words"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0049",
+      "hanzi": "畀個袋",
+      "japanese": "袋ちょうだい",
+      "genres": [
+        "shopping"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0050",
+      "hanzi": "唔要袋",
+      "japanese": "袋いらない",
+      "genres": [
+        "shopping"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0051",
+      "hanzi": "熱嘅",
+      "japanese": "ホット",
+      "genres": [
+        "drink_order"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0052",
+      "hanzi": "凍嘅",
+      "japanese": "冷たいの",
+      "genres": [
+        "drink_order"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0053",
+      "hanzi": "走冰",
+      "japanese": "氷なし",
+      "genres": [
+        "drink_order"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0054",
+      "hanzi": "少甜",
+      "japanese": "甘さ控えめ",
+      "genres": [
+        "drink_order"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0055",
+      "hanzi": "走甜",
+      "japanese": "ノンシュガー",
+      "genres": [
+        "drink_order"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0056",
+      "hanzi": "走奶",
+      "japanese": "ノンミルク",
+      "genres": [
+        "drink_order"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0057",
+      "hanzi": "咖啡",
+      "japanese": "コーヒー",
+      "genres": [
+        "drink_types"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0058",
+      "hanzi": "奶茶",
+      "japanese": "ミルクティー",
+      "genres": [
+        "drink_types"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0059",
+      "hanzi": "鴛鴦",
+      "japanese": "コーヒーミルクティー",
+      "genres": [
+        "drink_types"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0060",
+      "hanzi": "檸檬茶",
+      "japanese": "レモンティー",
+      "genres": [
+        "drink_types"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0061",
+      "hanzi": "珍珠奶茶",
+      "japanese": "タピオカミルクティー",
+      "genres": [
+        "drink_types"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0062",
+      "hanzi": "啤酒",
+      "japanese": "ビール",
+      "genres": [
+        "drink_types"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0063",
+      "hanzi": "可樂",
+      "japanese": "コーラ",
+      "genres": [
+        "drink_types"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0064",
+      "hanzi": "雪碧",
+      "japanese": "スプライト",
+      "genres": [
+        "drink_types"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0065",
+      "hanzi": "橙汁",
+      "japanese": "オレンジジュース",
+      "genres": [
+        "drink_types"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0066",
+      "hanzi": "熱朱古力",
+      "japanese": "ホットチョコレート",
+      "genres": [
+        "drink_types"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0067",
+      "hanzi": "紅豆冰",
+      "japanese": "小豆ミルク",
+      "genres": [
+        "drink_types"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0068",
+      "hanzi": "阿華田",
+      "japanese": "オバルチン",
+      "genres": [
+        "drink_types"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0069",
+      "hanzi": "零",
+      "japanese": "0",
+      "genres": [
+        "numbers"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0070",
+      "hanzi": "一",
+      "japanese": "1",
+      "genres": [
+        "numbers"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0071",
+      "hanzi": "二",
+      "japanese": "2",
+      "genres": [
+        "numbers"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0072",
+      "hanzi": "三",
+      "japanese": "3",
+      "genres": [
+        "numbers"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0073",
+      "hanzi": "四",
+      "japanese": "4",
+      "genres": [
+        "numbers"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0074",
+      "hanzi": "五",
+      "japanese": "5",
+      "genres": [
+        "numbers"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0075",
+      "hanzi": "六",
+      "japanese": "6",
+      "genres": [
+        "numbers"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0076",
+      "hanzi": "七",
+      "japanese": "7",
+      "genres": [
+        "numbers"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0077",
+      "hanzi": "八",
+      "japanese": "8",
+      "genres": [
+        "numbers"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0078",
+      "hanzi": "九",
+      "japanese": "9",
+      "genres": [
+        "numbers"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0079",
+      "hanzi": "十",
+      "japanese": "10",
+      "genres": [
+        "numbers"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0080",
+      "hanzi": "零一二三四五六七八九十",
+      "japanese": "0〜10",
+      "genres": [
+        "numbers"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0081",
+      "hanzi": "一百",
+      "japanese": "100",
+      "genres": [
+        "numbers"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0082",
+      "hanzi": "一千",
+      "japanese": "1000",
+      "genres": [
+        "numbers"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0083",
+      "hanzi": "一萬",
+      "japanese": "10000",
+      "genres": [
+        "numbers"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0084",
+      "hanzi": "一蚊",
+      "japanese": "1ドル",
+      "genres": [
+        "money"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0085",
+      "hanzi": "兩蚊",
+      "japanese": "2ドル",
+      "genres": [
+        "money"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0086",
+      "hanzi": "三蚊",
+      "japanese": "3ドル",
+      "genres": [
+        "money"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0087",
+      "hanzi": "四蚊",
+      "japanese": "4ドル",
+      "genres": [
+        "money"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0088",
+      "hanzi": "五蚊",
+      "japanese": "5ドル",
+      "genres": [
+        "money"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0089",
+      "hanzi": "六蚊",
+      "japanese": "6ドル",
+      "genres": [
+        "money"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0090",
+      "hanzi": "七蚊",
+      "japanese": "7ドル",
+      "genres": [
+        "money"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0091",
+      "hanzi": "八蚊",
+      "japanese": "8ドル",
+      "genres": [
+        "money"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0092",
+      "hanzi": "九蚊",
+      "japanese": "9ドル",
+      "genres": [
+        "money"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0093",
+      "hanzi": "十蚊",
+      "japanese": "10ドル",
+      "genres": [
+        "money"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0094",
+      "hanzi": "一百蚊",
+      "japanese": "100ドル",
+      "genres": [
+        "money"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0095",
+      "hanzi": "五百蚊",
+      "japanese": "500ドル",
+      "genres": [
+        "money"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0096",
+      "hanzi": "一千蚊",
+      "japanese": "1000ドル",
+      "genres": [
+        "money"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0097",
+      "hanzi": "一千一百蚊",
+      "japanese": "1100ドル",
+      "genres": [
+        "money"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0098",
+      "hanzi": "九千八百七十六蚊",
+      "japanese": "9876ドル",
+      "genres": [
+        "money"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0099",
+      "hanzi": "一萬蚊",
+      "japanese": "10000ドル",
+      "genres": [
+        "money"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0100",
+      "hanzi": "甜",
+      "japanese": "甘い",
+      "genres": [
+        "taste"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0101",
+      "hanzi": "辣",
+      "japanese": "辛い",
+      "genres": [
+        "taste"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0102",
+      "hanzi": "苦",
+      "japanese": "苦い",
+      "genres": [
+        "taste"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0103",
+      "hanzi": "咸",
+      "japanese": "塩っぱい",
+      "genres": [
+        "taste"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0104",
+      "hanzi": "酸",
+      "japanese": "酸っぱい",
+      "genres": [
+        "taste"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0105",
+      "hanzi": "酸酸甜甜",
+      "japanese": "甘酸っぱい",
+      "genres": [
+        "taste"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0106",
+      "hanzi": "熱",
+      "japanese": "熱い",
+      "genres": [
+        "taste",
+        "weather"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0107",
+      "hanzi": "凍",
+      "japanese": "冷たい",
+      "genres": [
+        "taste",
+        "weather"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0108",
+      "hanzi": "常溫",
+      "japanese": "常温",
+      "genres": [
+        "taste"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0109",
+      "hanzi": "硬",
+      "japanese": "硬い",
+      "genres": [
+        "taste"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0110",
+      "hanzi": "腍",
+      "japanese": "軟かい",
+      "genres": [
+        "taste"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0111",
+      "hanzi": "臭",
+      "japanese": "臭い",
+      "genres": [
+        "taste"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0112",
+      "hanzi": "腥",
+      "japanese": "生臭い",
+      "genres": [
+        "taste"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0113",
+      "hanzi": "好辣",
+      "japanese": "ゲキ辛",
+      "genres": [
+        "taste"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0114",
+      "hanzi": "Q彈",
+      "japanese": "歯ごたえがある",
+      "genres": [
+        "taste"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0115",
+      "hanzi": "爽",
+      "japanese": "シャキシャキ",
+      "genres": [
+        "taste"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0116",
+      "hanzi": "好食",
+      "japanese": "美味い(食べ物)",
+      "genres": [
+        "taste"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0117",
+      "hanzi": "好飲",
+      "japanese": "美味い(飲み物)",
+      "genres": [
+        "taste"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0118",
+      "hanzi": "行",
+      "japanese": "歩く",
+      "genres": [
+        "actions"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0119",
+      "hanzi": "跑",
+      "japanese": "走る",
+      "genres": [
+        "actions"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0120",
+      "hanzi": "郁",
+      "japanese": "動く",
+      "genres": [
+        "actions"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0121",
+      "hanzi": "趴",
+      "japanese": "這う",
+      "genres": [
+        "actions"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0122",
+      "hanzi": "跳",
+      "japanese": "跳ねる",
+      "genres": [
+        "actions"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0123",
+      "hanzi": "瞓覺",
+      "japanese": "寝る",
+      "genres": [
+        "actions"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0124",
+      "hanzi": "傾計",
+      "japanese": "喋る",
+      "genres": [
+        "actions"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0125",
+      "hanzi": "打",
+      "japanese": "叩く",
+      "genres": [
+        "actions"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0126",
+      "hanzi": "撳",
+      "japanese": "指で押す",
+      "genres": [
+        "actions"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0127",
+      "hanzi": "推",
+      "japanese": "押す",
+      "genres": [
+        "actions"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0128",
+      "hanzi": "㧬",
+      "japanese": "強く押す",
+      "genres": [
+        "actions"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0129",
+      "hanzi": "踢",
+      "japanese": "蹴る",
+      "genres": [
+        "actions"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0130",
+      "hanzi": "聞",
+      "japanese": "嗅ぐ",
+      "genres": [
+        "actions"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0131",
+      "hanzi": "飲",
+      "japanese": "飲む",
+      "genres": [
+        "actions"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0132",
+      "hanzi": "食",
+      "japanese": "食べる",
+      "genres": [
+        "actions"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0133",
+      "hanzi": "叉燒",
+      "japanese": "チャーシュー",
+      "genres": [
+        "roast_meats"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0134",
+      "hanzi": "燒肉",
+      "japanese": "カリカリ豚肉",
+      "genres": [
+        "roast_meats"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0135",
+      "hanzi": "乳豬",
+      "japanese": "豚丸焼き",
+      "genres": [
+        "roast_meats"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0136",
+      "hanzi": "燒鵝",
+      "japanese": "ガチョウ",
+      "genres": [
+        "roast_meats"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0137",
+      "hanzi": "燒鴨",
+      "japanese": "アヒル",
+      "genres": [
+        "roast_meats"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0138",
+      "hanzi": "白切雞",
+      "japanese": "茹で鶏",
+      "genres": [
+        "roast_meats"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0139",
+      "hanzi": "醬油雞",
+      "japanese": "醤油漬け鶏",
+      "genres": [
+        "roast_meats"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0140",
+      "hanzi": "揚州炒飯",
+      "japanese": "チャーハン",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0141",
+      "hanzi": "福建炒飯",
+      "japanese": "あんかけチャーハン",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0142",
+      "hanzi": "西炒飯",
+      "japanese": "ケチャップチャーハン",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0143",
+      "hanzi": "星洲炒米",
+      "japanese": "カレー味の焼きビーフン",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0144",
+      "hanzi": "肉絲炒麵",
+      "japanese": "細切り肉のカリカリ面",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0145",
+      "hanzi": "乾炒牛河",
+      "japanese": "牛肉の炒めフォー",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0146",
+      "hanzi": "洋蔥豬排飯",
+      "japanese": "豚テキたまねぎ飯",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0147",
+      "hanzi": "撈丁",
+      "japanese": "混ぜ出前一丁",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0148",
+      "hanzi": "出前一丁",
+      "japanese": "出前一丁",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0149",
+      "hanzi": "雞髀",
+      "japanese": "鶏モモ",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0150",
+      "hanzi": "炸雞翼",
+      "japanese": "手羽先",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0151",
+      "hanzi": "西吐司",
+      "japanese": "フレンチトースト",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0152",
+      "hanzi": "波蘿包",
+      "japanese": "パイナップルパン",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0153",
+      "hanzi": "蛋撻",
+      "japanese": "タルト",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0154",
+      "hanzi": "炸薯條",
+      "japanese": "フレンチフライ",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0155",
+      "hanzi": "三明治",
+      "japanese": "サンドイッチ",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0156",
+      "hanzi": "粥",
+      "japanese": "お粥",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0157",
+      "hanzi": "油條",
+      "japanese": "揚げパン",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0158",
+      "hanzi": "通粉",
+      "japanese": "マカロニ",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0159",
+      "hanzi": "米線",
+      "japanese": "米線",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0160",
+      "hanzi": "咖哩",
+      "japanese": "カレー",
+      "genres": [
+        "cha_chaan_teng"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0161",
+      "hanzi": "蝦餃",
+      "japanese": "えびぎょうざ",
+      "genres": [
+        "dim_sum"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0162",
+      "hanzi": "燒賣",
+      "japanese": "しゅうまい",
+      "genres": [
+        "dim_sum"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0163",
+      "hanzi": "叉燒包",
+      "japanese": "チャーシュー饅頭",
+      "genres": [
+        "dim_sum"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0164",
+      "hanzi": "蘿蔔糕",
+      "japanese": "大根餅",
+      "genres": [
+        "dim_sum"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0165",
+      "hanzi": "腸粉",
+      "japanese": "腸粉",
+      "genres": [
+        "dim_sum"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0166",
+      "hanzi": "馬拉糕",
+      "japanese": "馬拉糕",
+      "genres": [
+        "dim_sum"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0167",
+      "hanzi": "鳳爪",
+      "japanese": "鶏の爪",
+      "genres": [
+        "dim_sum"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0168",
+      "hanzi": "春卷",
+      "japanese": "春卷",
+      "genres": [
+        "dim_sum"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0169",
+      "hanzi": "皮蛋瘦肉粥",
+      "japanese": "ピータン粥",
+      "genres": [
+        "dim_sum"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0170",
+      "hanzi": "豉汁排骨",
+      "japanese": "蒸しスペアリブ",
+      "genres": [
+        "dim_sum"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0171",
+      "hanzi": "炒飯",
+      "japanese": "チャーハン",
+      "genres": [
+        "dim_sum"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0172",
+      "hanzi": "小籠包",
+      "japanese": "ショウロンポウ",
+      "genres": [
+        "dim_sum"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0173",
+      "hanzi": "鐵觀音",
+      "japanese": "鉄観音",
+      "genres": [
+        "tea"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0174",
+      "hanzi": "香片",
+      "japanese": "ジャスミン",
+      "genres": [
+        "tea"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0175",
+      "hanzi": "壽眉",
+      "japanese": "ショーメイ",
+      "genres": [
+        "tea"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0176",
+      "hanzi": "水仙",
+      "japanese": "黒ウーロン茶",
+      "genres": [
+        "tea"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0177",
+      "hanzi": "菊花",
+      "japanese": "菊茶",
+      "genres": [
+        "tea"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0178",
+      "hanzi": "普洱",
+      "japanese": "プーアル",
+      "genres": [
+        "tea"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0179",
+      "hanzi": "菊普",
+      "japanese": "菊・プーアル",
+      "genres": [
+        "tea"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0180",
+      "hanzi": "筷子",
+      "japanese": "箸",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0181",
+      "hanzi": "匙羹",
+      "japanese": "スプーン/レンゲ",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0182",
+      "hanzi": "茶杯",
+      "japanese": "お茶コップ",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0183",
+      "hanzi": "細碟",
+      "japanese": "小皿",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0184",
+      "hanzi": "細碗",
+      "japanese": "小さいお椀",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0185",
+      "hanzi": "牙籤",
+      "japanese": "爪楊枝",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0186",
+      "hanzi": "叉",
+      "japanese": "フォーク",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0187",
+      "hanzi": "刀",
+      "japanese": "ナイフ",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0188",
+      "hanzi": "紙巾",
+      "japanese": "ティッシュ",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0189",
+      "hanzi": "豉油",
+      "japanese": "醤油",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0190",
+      "hanzi": "喼汁",
+      "japanese": "ウスターソース",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0191",
+      "hanzi": "蠔油",
+      "japanese": "牡蠣ソース",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0192",
+      "hanzi": "茄汁",
+      "japanese": "ケチャップ",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0193",
+      "hanzi": "鹽",
+      "japanese": "塩",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0194",
+      "hanzi": "胡椒粉",
+      "japanese": "コショウ",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0195",
+      "hanzi": "白糖",
+      "japanese": "白砂糖",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0196",
+      "hanzi": "咖啡糖",
+      "japanese": "コーヒー砂糖",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0197",
+      "hanzi": "紅醋",
+      "japanese": "赤酢",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0198",
+      "hanzi": "黑醋",
+      "japanese": "黒酢",
+      "genres": [
+        "tableware_condiments"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0199",
+      "hanzi": "豬肉",
+      "japanese": "豚肉",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0200",
+      "hanzi": "牛肉",
+      "japanese": "牛肉",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0201",
+      "hanzi": "雞肉",
+      "japanese": "鶏肉",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0202",
+      "hanzi": "魚",
+      "japanese": "魚",
+      "genres": [
+        "ingredients",
+        "animals"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0203",
+      "hanzi": "蝦",
+      "japanese": "エビ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0204",
+      "hanzi": "蟹",
+      "japanese": "カニ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0205",
+      "hanzi": "蛋",
+      "japanese": "卵",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0206",
+      "hanzi": "飯",
+      "japanese": "ご飯",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0207",
+      "hanzi": "麵",
+      "japanese": "麺",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0208",
+      "hanzi": "菜",
+      "japanese": "野菜",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0209",
+      "hanzi": "豆腐",
+      "japanese": "豆腐",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0210",
+      "hanzi": "冬菇",
+      "japanese": "椎茸",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0211",
+      "hanzi": "洋蔥",
+      "japanese": "玉ねぎ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0212",
+      "hanzi": "蒜",
+      "japanese": "ニンニク",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0213",
+      "hanzi": "薑",
+      "japanese": "ショウガ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0214",
+      "hanzi": "蔥",
+      "japanese": "ネギ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0215",
+      "hanzi": "辣椒",
+      "japanese": "唐辛子",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0216",
+      "hanzi": "紅蘿蔔",
+      "japanese": "ニンジン",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0217",
+      "hanzi": "薯仔",
+      "japanese": "ジャガイモ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0218",
+      "hanzi": "蕃茄",
+      "japanese": "トマト",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0219",
+      "hanzi": "青瓜",
+      "japanese": "キュウリ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0220",
+      "hanzi": "生菜",
+      "japanese": "レタス",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0221",
+      "hanzi": "椰菜",
+      "japanese": "キャベツ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0222",
+      "hanzi": "茄子",
+      "japanese": "ナス",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0223",
+      "hanzi": "芽菜",
+      "japanese": "もやし",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0224",
+      "hanzi": "粟米",
+      "japanese": "トウモロコシ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0225",
+      "hanzi": "南瓜",
+      "japanese": "カボチャ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0226",
+      "hanzi": "西蘭花",
+      "japanese": "ブロッコリー",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0227",
+      "hanzi": "椰菜花",
+      "japanese": "カリフラワー",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0228",
+      "hanzi": "菠菜",
+      "japanese": "ホウレンソウ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0229",
+      "hanzi": "西芹",
+      "japanese": "セロリ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0230",
+      "hanzi": "豆",
+      "japanese": "豆",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0231",
+      "hanzi": "花生",
+      "japanese": "ピーナッツ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0232",
+      "hanzi": "蘋果",
+      "japanese": "リンゴ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0233",
+      "hanzi": "橙",
+      "japanese": "オレンジ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0234",
+      "hanzi": "香蕉",
+      "japanese": "バナナ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0235",
+      "hanzi": "西瓜",
+      "japanese": "スイカ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0236",
+      "hanzi": "提子",
+      "japanese": "ブドウ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0237",
+      "hanzi": "士多啤梨",
+      "japanese": "イチゴ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0238",
+      "hanzi": "桃",
+      "japanese": "モモ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0239",
+      "hanzi": "梨",
+      "japanese": "ナシ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0240",
+      "hanzi": "菠蘿",
+      "japanese": "パイナップル",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0241",
+      "hanzi": "芒果",
+      "japanese": "マンゴー",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0242",
+      "hanzi": "奇異果",
+      "japanese": "キウイ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0243",
+      "hanzi": "檸檬",
+      "japanese": "レモン",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0244",
+      "hanzi": "車厘子",
+      "japanese": "サクランボ",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0245",
+      "hanzi": "榴槤",
+      "japanese": "ドリアン",
+      "genres": [
+        "ingredients"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0246",
+      "hanzi": "炒",
+      "japanese": "炒める",
+      "genres": [
+        "cooking_methods"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0247",
+      "hanzi": "炸",
+      "japanese": "揚げる",
+      "genres": [
+        "cooking_methods"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0248",
+      "hanzi": "煲",
+      "japanese": "煮る",
+      "genres": [
+        "cooking_methods"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0249",
+      "hanzi": "蒸",
+      "japanese": "蒸す",
+      "genres": [
+        "cooking_methods"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0250",
+      "hanzi": "燒",
+      "japanese": "焼く",
+      "genres": [
+        "cooking_methods"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0251",
+      "hanzi": "燉",
+      "japanese": "煮込む",
+      "genres": [
+        "cooking_methods"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0252",
+      "hanzi": "生",
+      "japanese": "生",
+      "genres": [
+        "cooking_methods"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0253",
+      "hanzi": "熟",
+      "japanese": "火が通った",
+      "genres": [
+        "cooking_methods"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0254",
+      "hanzi": "全熟",
+      "japanese": "よく火が通った",
+      "genres": [
+        "cooking_methods"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0255",
+      "hanzi": "半熟",
+      "japanese": "半分火が通った",
+      "genres": [
+        "cooking_methods"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0256",
+      "hanzi": "半生",
+      "japanese": "レア",
+      "genres": [
+        "cooking_methods"
+      ],
+      "band": "food"
+    },
+    {
+      "id": "w0257",
+      "hanzi": "朝早",
+      "japanese": "朝",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0258",
+      "hanzi": "中午",
+      "japanese": "昼",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0259",
+      "hanzi": "下晝",
+      "japanese": "午後",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0260",
+      "hanzi": "夜晚",
+      "japanese": "夜",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0261",
+      "hanzi": "半夜",
+      "japanese": "深夜",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0262",
+      "hanzi": "而家",
+      "japanese": "今",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0263",
+      "hanzi": "遲啲",
+      "japanese": "後で",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0264",
+      "hanzi": "之前",
+      "japanese": "前に",
+      "genres": [
+        "time",
+        "conjunctions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0265",
+      "hanzi": "之後",
+      "japanese": "後に",
+      "genres": [
+        "time",
+        "conjunctions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0266",
+      "hanzi": "今日",
+      "japanese": "今日",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0267",
+      "hanzi": "聽日",
+      "japanese": "明日",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0268",
+      "hanzi": "尋日",
+      "japanese": "昨日",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0269",
+      "hanzi": "後日",
+      "japanese": "明後日",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0270",
+      "hanzi": "前日",
+      "japanese": "一昨日",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0271",
+      "hanzi": "今個禮拜",
+      "japanese": "今週",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0272",
+      "hanzi": "下個禮拜",
+      "japanese": "来週",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0273",
+      "hanzi": "上個禮拜",
+      "japanese": "先週",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0274",
+      "hanzi": "今個月",
+      "japanese": "今月",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0275",
+      "hanzi": "下個月",
+      "japanese": "来月",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0276",
+      "hanzi": "上個月",
+      "japanese": "先月",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0277",
+      "hanzi": "今年",
+      "japanese": "今年",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0278",
+      "hanzi": "下年",
+      "japanese": "来年",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0279",
+      "hanzi": "舊年",
+      "japanese": "去年",
+      "genres": [
+        "time"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0280",
+      "hanzi": "星期一",
+      "japanese": "月曜日",
+      "genres": [
+        "days_of_week"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0281",
+      "hanzi": "星期二",
+      "japanese": "火曜日",
+      "genres": [
+        "days_of_week"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0282",
+      "hanzi": "星期三",
+      "japanese": "水曜日",
+      "genres": [
+        "days_of_week"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0283",
+      "hanzi": "星期四",
+      "japanese": "木曜日",
+      "genres": [
+        "days_of_week"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0284",
+      "hanzi": "星期五",
+      "japanese": "金曜日",
+      "genres": [
+        "days_of_week"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0285",
+      "hanzi": "星期六",
+      "japanese": "土曜日",
+      "genres": [
+        "days_of_week"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0286",
+      "hanzi": "星期日",
+      "japanese": "日曜日",
+      "genres": [
+        "days_of_week"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0287",
+      "hanzi": "一月",
+      "japanese": "1月",
+      "genres": [
+        "months"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0288",
+      "hanzi": "二月",
+      "japanese": "2月",
+      "genres": [
+        "months"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0289",
+      "hanzi": "三月",
+      "japanese": "3月",
+      "genres": [
+        "months"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0290",
+      "hanzi": "四月",
+      "japanese": "4月",
+      "genres": [
+        "months"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0291",
+      "hanzi": "五月",
+      "japanese": "5月",
+      "genres": [
+        "months"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0292",
+      "hanzi": "六月",
+      "japanese": "6月",
+      "genres": [
+        "months"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0293",
+      "hanzi": "七月",
+      "japanese": "7月",
+      "genres": [
+        "months"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0294",
+      "hanzi": "八月",
+      "japanese": "8月",
+      "genres": [
+        "months"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0295",
+      "hanzi": "九月",
+      "japanese": "9月",
+      "genres": [
+        "months"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0296",
+      "hanzi": "十月",
+      "japanese": "10月",
+      "genres": [
+        "months"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0297",
+      "hanzi": "十一月",
+      "japanese": "11月",
+      "genres": [
+        "months"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0298",
+      "hanzi": "十二月",
+      "japanese": "12月",
+      "genres": [
+        "months"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0299",
+      "hanzi": "上",
+      "japanese": "上",
+      "genres": [
+        "directions"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0300",
+      "hanzi": "下",
+      "japanese": "下",
+      "genres": [
+        "directions"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0301",
+      "hanzi": "左",
+      "japanese": "左",
+      "genres": [
+        "directions"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0302",
+      "hanzi": "右",
+      "japanese": "右",
+      "genres": [
+        "directions"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0303",
+      "hanzi": "前",
+      "japanese": "前",
+      "genres": [
+        "directions",
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0304",
+      "hanzi": "後",
+      "japanese": "後ろ",
+      "genres": [
+        "directions"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0305",
+      "hanzi": "入面",
+      "japanese": "中",
+      "genres": [
+        "directions"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0306",
+      "hanzi": "出面",
+      "japanese": "外",
+      "genres": [
+        "directions"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0307",
+      "hanzi": "北",
+      "japanese": "北",
+      "genres": [
+        "directions"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0308",
+      "hanzi": "南",
+      "japanese": "南",
+      "genres": [
+        "directions"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0309",
+      "hanzi": "東",
+      "japanese": "東",
+      "genres": [
+        "directions"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0310",
+      "hanzi": "西",
+      "japanese": "西",
+      "genres": [
+        "directions"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0311",
+      "hanzi": "呢度",
+      "japanese": "ここ",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0312",
+      "hanzi": "嗰度",
+      "japanese": "そこ",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0313",
+      "hanzi": "屋企",
+      "japanese": "家",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0314",
+      "hanzi": "學校",
+      "japanese": "学校",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0315",
+      "hanzi": "辦公室",
+      "japanese": "オフィス",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0316",
+      "hanzi": "醫院",
+      "japanese": "病院",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0317",
+      "hanzi": "餐廳",
+      "japanese": "レストラン",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0318",
+      "hanzi": "超級市場",
+      "japanese": "スーパ",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0319",
+      "hanzi": "車站",
+      "japanese": "駅",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0320",
+      "hanzi": "機場",
+      "japanese": "空港",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0321",
+      "hanzi": "銀行",
+      "japanese": "銀行",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0322",
+      "hanzi": "郵局",
+      "japanese": "郵便局",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0323",
+      "hanzi": "圖書館",
+      "japanese": "図書館",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0324",
+      "hanzi": "公園",
+      "japanese": "公園",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0325",
+      "hanzi": "沙灘",
+      "japanese": "ビーチ",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0326",
+      "hanzi": "山",
+      "japanese": "山",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0327",
+      "hanzi": "河",
+      "japanese": "川",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0328",
+      "hanzi": "海",
+      "japanese": "海",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0329",
+      "hanzi": "城市",
+      "japanese": "都市",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0330",
+      "hanzi": "鄉下",
+      "japanese": "田舎",
+      "genres": [
+        "places"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0331",
+      "hanzi": "巴士",
+      "japanese": "バス",
+      "genres": [
+        "transportation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0332",
+      "hanzi": "火車",
+      "japanese": "電車",
+      "genres": [
+        "transportation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0333",
+      "hanzi": "地鐵",
+      "japanese": "地下鉄",
+      "genres": [
+        "transportation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0334",
+      "hanzi": "的士",
+      "japanese": "タクシー",
+      "genres": [
+        "transportation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0335",
+      "hanzi": "車",
+      "japanese": "車",
+      "genres": [
+        "transportation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0336",
+      "hanzi": "單車",
+      "japanese": "自転車",
+      "genres": [
+        "transportation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0337",
+      "hanzi": "電單車",
+      "japanese": "バイク",
+      "genres": [
+        "transportation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0338",
+      "hanzi": "船",
+      "japanese": "船",
+      "genres": [
+        "transportation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0339",
+      "hanzi": "飛機",
+      "japanese": "飛行機",
+      "genres": [
+        "transportation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0340",
+      "hanzi": "行路",
+      "japanese": "歩く",
+      "genres": [
+        "transportation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0341",
+      "hanzi": "晴",
+      "japanese": "晴れ",
+      "genres": [
+        "weather"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0342",
+      "hanzi": "陰",
+      "japanese": "曇り",
+      "genres": [
+        "weather"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0343",
+      "hanzi": "落雨",
+      "japanese": "雨",
+      "genres": [
+        "weather"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0344",
+      "hanzi": "落雪",
+      "japanese": "雪",
+      "genres": [
+        "weather"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0345",
+      "hanzi": "大風",
+      "japanese": "風",
+      "genres": [
+        "weather"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0346",
+      "hanzi": "濕",
+      "japanese": "湿気",
+      "genres": [
+        "weather"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0347",
+      "hanzi": "乾",
+      "japanese": "乾燥",
+      "genres": [
+        "weather"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0348",
+      "hanzi": "雷雨",
+      "japanese": "雷雨",
+      "genres": [
+        "weather"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0349",
+      "hanzi": "大霧",
+      "japanese": "霧",
+      "genres": [
+        "weather"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0350",
+      "hanzi": "颱風",
+      "japanese": "台風",
+      "genres": [
+        "weather"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0351",
+      "hanzi": "紅色",
+      "japanese": "赤",
+      "genres": [
+        "colors"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0352",
+      "hanzi": "藍色",
+      "japanese": "青",
+      "genres": [
+        "colors"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0353",
+      "hanzi": "黃色",
+      "japanese": "黄",
+      "genres": [
+        "colors"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0354",
+      "hanzi": "綠色",
+      "japanese": "緑",
+      "genres": [
+        "colors"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0355",
+      "hanzi": "橙色",
+      "japanese": "オレンジ",
+      "genres": [
+        "colors"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0356",
+      "hanzi": "紫色",
+      "japanese": "紫",
+      "genres": [
+        "colors"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0357",
+      "hanzi": "粉紅色",
+      "japanese": "ピンク",
+      "genres": [
+        "colors"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0358",
+      "hanzi": "啡色",
+      "japanese": "茶色",
+      "genres": [
+        "colors"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0359",
+      "hanzi": "黑色",
+      "japanese": "黒",
+      "genres": [
+        "colors"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0360",
+      "hanzi": "白色",
+      "japanese": "白",
+      "genres": [
+        "colors"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0361",
+      "hanzi": "灰色",
+      "japanese": "灰色",
+      "genres": [
+        "colors"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0362",
+      "hanzi": "金色",
+      "japanese": "金",
+      "genres": [
+        "colors"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0363",
+      "hanzi": "銀色",
+      "japanese": "銀",
+      "genres": [
+        "colors"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0364",
+      "hanzi": "爸爸",
+      "japanese": "父",
+      "genres": [
+        "family"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0365",
+      "hanzi": "媽媽",
+      "japanese": "母",
+      "genres": [
+        "family"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0366",
+      "hanzi": "哥哥",
+      "japanese": "兄",
+      "genres": [
+        "family"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0367",
+      "hanzi": "姐姐",
+      "japanese": "姉",
+      "genres": [
+        "family"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0368",
+      "hanzi": "弟弟",
+      "japanese": "弟",
+      "genres": [
+        "family"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0369",
+      "hanzi": "妹妹",
+      "japanese": "妹",
+      "genres": [
+        "family"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0370",
+      "hanzi": "老公",
+      "japanese": "夫",
+      "genres": [
+        "family"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0371",
+      "hanzi": "老婆",
+      "japanese": "妻",
+      "genres": [
+        "family"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0372",
+      "hanzi": "仔",
+      "japanese": "息子",
+      "genres": [
+        "family"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0373",
+      "hanzi": "女",
+      "japanese": "娘",
+      "genres": [
+        "family"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0374",
+      "hanzi": "爺爺",
+      "japanese": "祖父",
+      "genres": [
+        "family"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0375",
+      "hanzi": "嫲嫲",
+      "japanese": "祖母",
+      "genres": [
+        "family"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0376",
+      "hanzi": "叔叔",
+      "japanese": "叔父",
+      "genres": [
+        "family"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0377",
+      "hanzi": "阿姨",
+      "japanese": "叔母",
+      "genres": [
+        "family"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0378",
+      "hanzi": "表哥",
+      "japanese": "いとこ",
+      "genres": [
+        "family"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0379",
+      "hanzi": "老師",
+      "japanese": "先生",
+      "genres": [
+        "jobs"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0380",
+      "hanzi": "醫生",
+      "japanese": "医者",
+      "genres": [
+        "jobs"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0381",
+      "hanzi": "護士",
+      "japanese": "看護師",
+      "genres": [
+        "jobs"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0382",
+      "hanzi": "工程師",
+      "japanese": "エンジニア",
+      "genres": [
+        "jobs"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0383",
+      "hanzi": "程序員",
+      "japanese": "プログラマー",
+      "genres": [
+        "jobs"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0384",
+      "hanzi": "廚師",
+      "japanese": "シェフ",
+      "genres": [
+        "jobs"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0385",
+      "hanzi": "警察",
+      "japanese": "警察官",
+      "genres": [
+        "jobs"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0386",
+      "hanzi": "消防員",
+      "japanese": "消防士",
+      "genres": [
+        "jobs"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0387",
+      "hanzi": "律師",
+      "japanese": "弁護士",
+      "genres": [
+        "jobs"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0388",
+      "hanzi": "會計師",
+      "japanese": "会計士",
+      "genres": [
+        "jobs"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0389",
+      "hanzi": "銷售員",
+      "japanese": "営業マン",
+      "genres": [
+        "jobs"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0390",
+      "hanzi": "經理",
+      "japanese": "マネージャー",
+      "genres": [
+        "jobs"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0391",
+      "hanzi": "藝術家",
+      "japanese": "アーティスト",
+      "genres": [
+        "jobs"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0392",
+      "hanzi": "音樂家",
+      "japanese": "ミュージシャン",
+      "genres": [
+        "jobs"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0393",
+      "hanzi": "演員",
+      "japanese": "俳優",
+      "genres": [
+        "jobs"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0394",
+      "hanzi": "狗",
+      "japanese": "犬",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0395",
+      "hanzi": "貓",
+      "japanese": "猫",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0396",
+      "hanzi": "雀仔",
+      "japanese": "鳥",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0397",
+      "hanzi": "兔仔",
+      "japanese": "ウサギ",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0398",
+      "hanzi": "馬",
+      "japanese": "馬",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0399",
+      "hanzi": "牛",
+      "japanese": "牛",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0400",
+      "hanzi": "豬",
+      "japanese": "豚",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0401",
+      "hanzi": "雞",
+      "japanese": "鶏",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0402",
+      "hanzi": "鴨",
+      "japanese": "アヒル",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0403",
+      "hanzi": "鵝",
+      "japanese": "ガチョウ",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0404",
+      "hanzi": "羊",
+      "japanese": "羊",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0405",
+      "hanzi": "馬騮",
+      "japanese": "猿",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0406",
+      "hanzi": "老虎",
+      "japanese": "トラ",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0407",
+      "hanzi": "獅子",
+      "japanese": "ライオン",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0408",
+      "hanzi": "大笨象",
+      "japanese": "象",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0409",
+      "hanzi": "長頸鹿",
+      "japanese": "キリン",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0410",
+      "hanzi": "企鵝",
+      "japanese": "ペンギン",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0411",
+      "hanzi": "熊",
+      "japanese": "クマ",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0412",
+      "hanzi": "熊貓",
+      "japanese": "パンダ",
+      "genres": [
+        "animals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0413",
+      "hanzi": "頭",
+      "japanese": "頭",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0414",
+      "hanzi": "面",
+      "japanese": "顔",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0415",
+      "hanzi": "眼",
+      "japanese": "目",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0416",
+      "hanzi": "鼻",
+      "japanese": "鼻",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0417",
+      "hanzi": "口",
+      "japanese": "口",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0418",
+      "hanzi": "耳",
+      "japanese": "耳",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0419",
+      "hanzi": "頭髮",
+      "japanese": "髪",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0420",
+      "hanzi": "頸",
+      "japanese": "首",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0421",
+      "hanzi": "膊頭",
+      "japanese": "肩",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0422",
+      "hanzi": "手臂",
+      "japanese": "腕",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0423",
+      "hanzi": "手",
+      "japanese": "手",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0424",
+      "hanzi": "手指",
+      "japanese": "指",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0425",
+      "hanzi": "胸",
+      "japanese": "胸",
+      "genres": [
+        "body_parts",
+        "salon"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0426",
+      "hanzi": "背脊",
+      "japanese": "背中",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0427",
+      "hanzi": "肚",
+      "japanese": "お腹",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0428",
+      "hanzi": "腳",
+      "japanese": "足",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0429",
+      "hanzi": "膝頭",
+      "japanese": "膝",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0430",
+      "hanzi": "腳板",
+      "japanese": "足",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0431",
+      "hanzi": "腳趾",
+      "japanese": "つま先",
+      "genres": [
+        "body_parts"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0432",
+      "hanzi": "開心",
+      "japanese": "嬉しい",
+      "genres": [
+        "emotions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0433",
+      "hanzi": "傷心",
+      "japanese": "悲しい",
+      "genres": [
+        "emotions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0434",
+      "hanzi": "嬲",
+      "japanese": "怒っている",
+      "genres": [
+        "emotions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0435",
+      "hanzi": "驚",
+      "japanese": "怖い",
+      "genres": [
+        "emotions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0436",
+      "hanzi": "嚇一跳",
+      "japanese": "驚いた",
+      "genres": [
+        "emotions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0437",
+      "hanzi": "攰",
+      "japanese": "疲れた",
+      "genres": [
+        "emotions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0438",
+      "hanzi": "悶",
+      "japanese": "退屈",
+      "genres": [
+        "emotions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0439",
+      "hanzi": "興奮",
+      "japanese": "興奮した",
+      "genres": [
+        "emotions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0440",
+      "hanzi": "緊張",
+      "japanese": "緊張した",
+      "genres": [
+        "emotions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0441",
+      "hanzi": "放鬆",
+      "japanese": "リラックスした",
+      "genres": [
+        "emotions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0442",
+      "hanzi": "混亂",
+      "japanese": "混乱した",
+      "genres": [
+        "emotions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0443",
+      "hanzi": "自豪",
+      "japanese": "誇りに思う",
+      "genres": [
+        "emotions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0444",
+      "hanzi": "妒忌",
+      "japanese": "嫉妬深い",
+      "genres": [
+        "emotions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0445",
+      "hanzi": "孤單",
+      "japanese": "寂しい",
+      "genres": [
+        "emotions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0446",
+      "hanzi": "感恩",
+      "japanese": "感謝している",
+      "genres": [
+        "emotions"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0447",
+      "hanzi": "大",
+      "japanese": "大きい",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0448",
+      "hanzi": "細",
+      "japanese": "小さい",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0449",
+      "hanzi": "高",
+      "japanese": "高い",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0450",
+      "hanzi": "矮",
+      "japanese": "低い",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0451",
+      "hanzi": "長",
+      "japanese": "長い",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0452",
+      "hanzi": "短",
+      "japanese": "短い",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0453",
+      "hanzi": "闊",
+      "japanese": "広い",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0454",
+      "hanzi": "窄",
+      "japanese": "狭い",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0455",
+      "hanzi": "重",
+      "japanese": "重い",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0456",
+      "hanzi": "輕",
+      "japanese": "軽い",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0457",
+      "hanzi": "快",
+      "japanese": "速い",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0458",
+      "hanzi": "慢",
+      "japanese": "遅い",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0459",
+      "hanzi": "新",
+      "japanese": "新しい",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0460",
+      "hanzi": "舊",
+      "japanese": "古い",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0461",
+      "hanzi": "好",
+      "japanese": "良い",
+      "genres": [
+        "adjectives",
+        "adverbs"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0462",
+      "hanzi": "差",
+      "japanese": "悪い",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0463",
+      "hanzi": "靚",
+      "japanese": "美しい",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0464",
+      "hanzi": "醜",
+      "japanese": "醜い",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0465",
+      "hanzi": "容易",
+      "japanese": "簡単",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0466",
+      "hanzi": "難",
+      "japanese": "難しい",
+      "genres": [
+        "adjectives"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0467",
+      "hanzi": "我",
+      "japanese": "私",
+      "genres": [
+        "pronouns"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0468",
+      "hanzi": "你",
+      "japanese": "あなた",
+      "genres": [
+        "pronouns"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0469",
+      "hanzi": "佢",
+      "japanese": "彼",
+      "genres": [
+        "pronouns"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0470",
+      "hanzi": "我哋",
+      "japanese": "私たち",
+      "genres": [
+        "pronouns"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0471",
+      "hanzi": "你哋",
+      "japanese": "あなたたち",
+      "genres": [
+        "pronouns"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0472",
+      "hanzi": "佢哋",
+      "japanese": "彼ら",
+      "genres": [
+        "pronouns"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0473",
+      "hanzi": "呢個",
+      "japanese": "これ",
+      "genres": [
+        "pronouns"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0474",
+      "hanzi": "嗰個",
+      "japanese": "それ",
+      "genres": [
+        "pronouns"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0475",
+      "hanzi": "呢啲",
+      "japanese": "これら",
+      "genres": [
+        "pronouns"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0476",
+      "hanzi": "嗰啲",
+      "japanese": "それら",
+      "genres": [
+        "pronouns"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0477",
+      "hanzi": "邊個",
+      "japanese": "誰",
+      "genres": [
+        "question_words"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0478",
+      "hanzi": "乜嘢",
+      "japanese": "何",
+      "genres": [
+        "question_words"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0479",
+      "hanzi": "幾時",
+      "japanese": "いつ",
+      "genres": [
+        "question_words"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0480",
+      "hanzi": "邊度",
+      "japanese": "どこ",
+      "genres": [
+        "question_words"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0481",
+      "hanzi": "點解",
+      "japanese": "なぜ",
+      "genres": [
+        "question_words"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0482",
+      "hanzi": "點樣",
+      "japanese": "どのように",
+      "genres": [
+        "question_words"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0483",
+      "hanzi": "幾多",
+      "japanese": "いくつ",
+      "genres": [
+        "question_words"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0484",
+      "hanzi": "同",
+      "japanese": "と",
+      "genres": [
+        "conjunctions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0485",
+      "hanzi": "但係",
+      "japanese": "しかし",
+      "genres": [
+        "conjunctions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0486",
+      "hanzi": "定",
+      "japanese": "または",
+      "genres": [
+        "conjunctions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0487",
+      "hanzi": "因為",
+      "japanese": "なぜなら",
+      "genres": [
+        "conjunctions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0488",
+      "hanzi": "所以",
+      "japanese": "だから",
+      "genres": [
+        "conjunctions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0489",
+      "hanzi": "如果",
+      "japanese": "もし",
+      "genres": [
+        "conjunctions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0490",
+      "hanzi": "當",
+      "japanese": "〜の時",
+      "genres": [
+        "conjunctions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0491",
+      "hanzi": "當...嘅時候",
+      "japanese": "〜の間",
+      "genres": [
+        "conjunctions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0492",
+      "hanzi": "真係",
+      "japanese": "本当に",
+      "genres": [
+        "adverbs"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0493",
+      "hanzi": "成日",
+      "japanese": "いつも",
+      "genres": [
+        "adverbs"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0494",
+      "hanzi": "經常",
+      "japanese": "よく",
+      "genres": [
+        "adverbs"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0495",
+      "hanzi": "有時",
+      "japanese": "時々",
+      "genres": [
+        "adverbs"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0496",
+      "hanzi": "從來冇",
+      "japanese": "決して〜ない",
+      "genres": [
+        "adverbs"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0497",
+      "hanzi": "快啲",
+      "japanese": "速く",
+      "genres": [
+        "adverbs"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0498",
+      "hanzi": "慢慢",
+      "japanese": "ゆっくり",
+      "genres": [
+        "adverbs"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0499",
+      "hanzi": "小心",
+      "japanese": "注意深く",
+      "genres": [
+        "adverbs",
+        "emergency"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0500",
+      "hanzi": "大聲",
+      "japanese": "大声で",
+      "genres": [
+        "adverbs"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0501",
+      "hanzi": "喺...入面",
+      "japanese": "〜の中に",
+      "genres": [
+        "prepositions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0502",
+      "hanzi": "喺...上面",
+      "japanese": "〜の上に",
+      "genres": [
+        "prepositions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0503",
+      "hanzi": "喺...下面",
+      "japanese": "〜の下に",
+      "genres": [
+        "prepositions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0504",
+      "hanzi": "喺...前面",
+      "japanese": "〜の前に",
+      "genres": [
+        "prepositions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0505",
+      "hanzi": "喺...後面",
+      "japanese": "〜の後ろに",
+      "genres": [
+        "prepositions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0506",
+      "hanzi": "喺...隔籬",
+      "japanese": "〜の隣に",
+      "genres": [
+        "prepositions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0507",
+      "hanzi": "喺...之間",
+      "japanese": "〜の間に",
+      "genres": [
+        "prepositions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0508",
+      "hanzi": "喺",
+      "japanese": "〜で",
+      "genres": [
+        "prepositions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0509",
+      "hanzi": "去",
+      "japanese": "〜へ",
+      "genres": [
+        "prepositions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0510",
+      "hanzi": "由",
+      "japanese": "〜から",
+      "genres": [
+        "prepositions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0511",
+      "hanzi": "好多",
+      "japanese": "たくさん",
+      "genres": [
+        "quantifiers"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0512",
+      "hanzi": "好少",
+      "japanese": "少し",
+      "genres": [
+        "quantifiers"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0513",
+      "hanzi": "一啲",
+      "japanese": "いくつかの",
+      "genres": [
+        "quantifiers"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0514",
+      "hanzi": "全部",
+      "japanese": "全ての",
+      "genres": [
+        "quantifiers"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0515",
+      "hanzi": "冇",
+      "japanese": "何も〜ない",
+      "genres": [
+        "quantifiers"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0516",
+      "hanzi": "多啲",
+      "japanese": "もっと",
+      "genres": [
+        "quantifiers"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0517",
+      "hanzi": "少啲",
+      "japanese": "より少なく",
+      "genres": [
+        "quantifiers"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0518",
+      "hanzi": "夠",
+      "japanese": "十分",
+      "genres": [
+        "quantifiers"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0519",
+      "hanzi": "太多",
+      "japanese": "多すぎる",
+      "genres": [
+        "quantifiers"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0520",
+      "hanzi": "太少",
+      "japanese": "少なすぎる",
+      "genres": [
+        "quantifiers"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0521",
+      "hanzi": "我覺得",
+      "japanese": "私は思う",
+      "genres": [
+        "opinions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0522",
+      "hanzi": "我嘅意見係",
+      "japanese": "私の意見では",
+      "genres": [
+        "opinions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0523",
+      "hanzi": "我同意",
+      "japanese": "私は賛成です",
+      "genres": [
+        "opinions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0524",
+      "hanzi": "我唔同意",
+      "japanese": "私は反対です",
+      "genres": [
+        "opinions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0525",
+      "hanzi": "我鍾意",
+      "japanese": "私は好きです",
+      "genres": [
+        "opinions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0526",
+      "hanzi": "我唔鍾意",
+      "japanese": "私は嫌いです",
+      "genres": [
+        "opinions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0527",
+      "hanzi": "我寧願",
+      "japanese": "私は〜の方が好きです",
+      "genres": [
+        "opinions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0528",
+      "hanzi": "我建議",
+      "japanese": "私は提案します",
+      "genres": [
+        "opinions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0529",
+      "hanzi": "我推薦",
+      "japanese": "私はおすすめします",
+      "genres": [
+        "opinions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0530",
+      "hanzi": "我諗",
+      "japanese": "私は疑問に思います",
+      "genres": [
+        "opinions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0531",
+      "hanzi": "可唔可以",
+      "japanese": "〜してもいいですか",
+      "genres": [
+        "permissions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0532",
+      "hanzi": "請",
+      "japanese": "お願いします",
+      "genres": [
+        "permissions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0533",
+      "hanzi": "准許",
+      "japanese": "許可されている",
+      "genres": [
+        "permissions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0534",
+      "hanzi": "唔准許",
+      "japanese": "許可されていない",
+      "genres": [
+        "permissions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0535",
+      "hanzi": "一定要",
+      "japanese": "〜しなければならない",
+      "genres": [
+        "permissions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0536",
+      "hanzi": "應該",
+      "japanese": "〜すべきだ",
+      "genres": [
+        "permissions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0537",
+      "hanzi": "唔應該",
+      "japanese": "〜すべきではない",
+      "genres": [
+        "permissions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0538",
+      "hanzi": "必要",
+      "japanese": "必要",
+      "genres": [
+        "permissions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0539",
+      "hanzi": "唔需要",
+      "japanese": "不必要",
+      "genres": [
+        "permissions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0540",
+      "hanzi": "禁止",
+      "japanese": "禁止",
+      "genres": [
+        "permissions"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0541",
+      "hanzi": "嘩",
+      "japanese": "わあ",
+      "genres": [
+        "exclamations"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0542",
+      "hanzi": "咦",
+      "japanese": "あら",
+      "genres": [
+        "exclamations"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0543",
+      "hanzi": "黐線",
+      "japanese": "バカ",
+      "genres": [
+        "exclamations"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0544",
+      "hanzi": "好煩",
+      "japanese": "ウザイ",
+      "genres": [
+        "exclamations"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0545",
+      "hanzi": "好犀利啊",
+      "japanese": "すごい",
+      "genres": [
+        "exclamations"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0546",
+      "hanzi": "咁都得",
+      "japanese": "ひどい",
+      "genres": [
+        "exclamations"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0547",
+      "hanzi": "勁",
+      "japanese": "すばらしい",
+      "genres": [
+        "exclamations"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0548",
+      "hanzi": "唔敢相信",
+      "japanese": "信じられない",
+      "genres": [
+        "exclamations"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0549",
+      "hanzi": "恭喜",
+      "japanese": "おめでとう",
+      "genres": [
+        "exclamations"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0550",
+      "hanzi": "哎呀",
+      "japanese": "おっと",
+      "genres": [
+        "exclamations"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0551",
+      "hanzi": "好彩",
+      "japanese": "よかった",
+      "genres": [
+        "exclamations"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0552",
+      "hanzi": "唔係啊嘛",
+      "japanese": "おやまあ",
+      "genres": [
+        "exclamations"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0553",
+      "hanzi": "救命",
+      "japanese": "助けて",
+      "genres": [
+        "emergency"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0554",
+      "hanzi": "停",
+      "japanese": "止まれ",
+      "genres": [
+        "emergency"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0555",
+      "hanzi": "報警",
+      "japanese": "警察を呼んで",
+      "genres": [
+        "emergency"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0556",
+      "hanzi": "非禮啊",
+      "japanese": "痴漢だ",
+      "genres": [
+        "emergency"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0557",
+      "hanzi": "搶嘢啊",
+      "japanese": "ひったくりだ",
+      "genres": [
+        "emergency"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0558",
+      "hanzi": "叫救護車",
+      "japanese": "救急車を呼んで",
+      "genres": [
+        "emergency"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0559",
+      "hanzi": "火燭",
+      "japanese": "火事",
+      "genres": [
+        "emergency"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0560",
+      "hanzi": "危險",
+      "japanese": "危険",
+      "genres": [
+        "emergency"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0561",
+      "hanzi": "緊急情況",
+      "japanese": "緊急事態",
+      "genres": [
+        "emergency"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0562",
+      "hanzi": "小心啲",
+      "japanese": "注意して",
+      "genres": [
+        "emergency"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0563",
+      "hanzi": "快啲走",
+      "japanese": "逃げろ",
+      "genres": [
+        "emergency"
+      ],
+      "band": "grammar"
+    },
+    {
+      "id": "w0564",
+      "hanzi": "呢度有落",
+      "japanese": "ここで降ります",
+      "genres": [
+        "minibus"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0565",
+      "hanzi": "前面路口有落",
+      "japanese": "前の交差点で降ります",
+      "genres": [
+        "minibus"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0566",
+      "hanzi": "巴士站有落",
+      "japanese": "バス停で降ります",
+      "genres": [
+        "minibus"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0567",
+      "hanzi": "前面麥當勞有落",
+      "japanese": "前のマクドナルドで降ります",
+      "genres": [
+        "minibus"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0568",
+      "hanzi": "前面銀行有落",
+      "japanese": "前の銀行で降ります",
+      "genres": [
+        "minibus"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0569",
+      "hanzi": "前面紅綠燈有落",
+      "japanese": "前の信号機で降ります",
+      "genres": [
+        "minibus"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0570",
+      "hanzi": "交叉交叉大廈有落",
+      "japanese": "前のXXビルで降ります",
+      "genres": [
+        "minibus"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0571",
+      "hanzi": "前面轉左彎右落",
+      "japanese": "前を左に曲がったら降ります",
+      "genres": [
+        "minibus"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0572",
+      "hanzi": "去唔去交叉交叉",
+      "japanese": "XXに行きますか？",
+      "genres": [
+        "minibus"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0573",
+      "hanzi": "呢度係唔係終點站",
+      "japanese": "ここは終点ですか？",
+      "genres": [
+        "minibus"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0574",
+      "hanzi": "唔該去天星碼頭",
+      "japanese": "スターフェリーに行ってください",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0575",
+      "hanzi": "呢度啱唔啱？",
+      "japanese": "こちらで合っていますか？",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0576",
+      "hanzi": "麻煩去九龍酒店",
+      "japanese": "カオルンホテルまでお願いします",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0577",
+      "hanzi": "可唔可以調低D下冷氣？",
+      "japanese": "エアコンの温度を下げてもらえますか？",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0578",
+      "hanzi": "可唔可以冷氣風調細D？",
+      "japanese": "エアコンの風弱めてもらえますか？",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0579",
+      "hanzi": "呢度轉右",
+      "japanese": "ここで右に曲がってください",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0580",
+      "hanzi": "呢度轉左",
+      "japanese": "ここで左に曲がってください",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0581",
+      "hanzi": "呢度就得",
+      "japanese": "ここで止まってください",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0582",
+      "hanzi": "前面的士站就得了",
+      "japanese": "前のタクシースタンドでおろして",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0583",
+      "hanzi": "唔該行紅隧",
+      "japanese": "ホンハムトンネルを経由して",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0584",
+      "hanzi": "唔該行東隧",
+      "japanese": "東トンネルを経由して",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0585",
+      "hanzi": "唔該行西隧",
+      "japanese": "西トンネルを経由して",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0586",
+      "hanzi": "呢度落車得唔得？",
+      "japanese": "ここで降ろしてください",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0587",
+      "hanzi": "唔好意思只有五百蚊紙",
+      "japanese": "すみません、五百ドル札しかないです",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0588",
+      "hanzi": "過唔過海嘎？",
+      "japanese": "海の向こう側行きますか？",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0589",
+      "hanzi": "唔使找錢",
+      "japanese": "お釣りは不要です",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0590",
+      "hanzi": "多謝晒",
+      "japanese": "ありがとうございました",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0591",
+      "hanzi": "我好似漏咗啲嘢喺車度",
+      "japanese": "荷物を車内に忘れてしまいました",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0592",
+      "hanzi": "我講錯咗目的地",
+      "japanese": "違う目的地を指定してしまいました",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0593",
+      "hanzi": "需要幾耐？",
+      "japanese": "何分くらいかかりますか？",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0594",
+      "hanzi": "可唔可以放行李喺後座？",
+      "japanese": "後部座席に荷物を置いてもいいですか？",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0595",
+      "hanzi": "可唔可以放行李喺車尾？",
+      "japanese": "荷物をトランクに置いてもいいですか？",
+      "genres": [
+        "taxi-conversation"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0596",
+      "hanzi": "超短",
+      "japanese": "ベリーショート",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0597",
+      "hanzi": "短髮",
+      "japanese": "ショート",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0598",
+      "hanzi": "Bob",
+      "japanese": "ボブ",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0599",
+      "hanzi": "中長",
+      "japanese": "ミディアム",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0600",
+      "hanzi": "長髮",
+      "japanese": "ロング",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0601",
+      "hanzi": "平頭",
+      "japanese": "ボウズ",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0602",
+      "hanzi": "莫西干",
+      "japanese": "ソフトモヒカン",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0603",
+      "hanzi": "兩側剷青",
+      "japanese": "ツーブロック",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0604",
+      "hanzi": "電剪",
+      "japanese": "バリカン（電バリ）",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0605",
+      "hanzi": "照舊",
+      "japanese": "いつも通り",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0606",
+      "hanzi": "想改",
+      "japanese": "変えたい",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0607",
+      "hanzi": "兩側",
+      "japanese": "横",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0608",
+      "hanzi": "後頸",
+      "japanese": "後ろ",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0609",
+      "hanzi": "型",
+      "japanese": "型",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0610",
+      "hanzi": "大概到眉",
+      "japanese": "眉かかるくらい",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0611",
+      "hanzi": "額頭露一半",
+      "japanese": "おでこ半分",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0612",
+      "hanzi": "貼住髮線",
+      "japanese": "生え際ギリギリ",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0613",
+      "hanzi": "遮到眼",
+      "japanese": "目にかかる",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0614",
+      "hanzi": "眼同眉之間",
+      "japanese": "目と眉の間",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0615",
+      "hanzi": "碰到眉",
+      "japanese": "眉にかかる",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0616",
+      "hanzi": "眉以上",
+      "japanese": "眉より上",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0617",
+      "hanzi": "遮住耳",
+      "japanese": "耳が隠れる",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0618",
+      "hanzi": "遮住耳一半",
+      "japanese": "耳半分かかる",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0619",
+      "hanzi": "少少遮耳",
+      "japanese": "耳に少しかかる",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0620",
+      "hanzi": "耳仔露出",
+      "japanese": "耳が出る",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0621",
+      "hanzi": "下巴以上",
+      "japanese": "顎上",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0622",
+      "hanzi": "到下巴",
+      "japanese": "顎",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0623",
+      "hanzi": "下巴以下",
+      "japanese": "顎下",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0624",
+      "hanzi": "膊頭以上",
+      "japanese": "肩上",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0625",
+      "hanzi": "到膊頭",
+      "japanese": "肩",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0626",
+      "hanzi": "膊頭以下",
+      "japanese": "肩下",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0627",
+      "hanzi": "胸上",
+      "japanese": "胸上",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0628",
+      "hanzi": "胸下",
+      "japanese": "胸下",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0629",
+      "hanzi": "大概到頸一半",
+      "japanese": "首の半分くらい",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0630",
+      "hanzi": "髮線稍下",
+      "japanese": "生え際より少し下",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0631",
+      "hanzi": "唔剷",
+      "japanese": "刈り上げない程度",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0632",
+      "hanzi": "髮線",
+      "japanese": "水平",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0633",
+      "hanzi": "U型",
+      "japanese": "U型",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0634",
+      "hanzi": "V型",
+      "japanese": "V型",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0635",
+      "hanzi": "向前斜",
+      "japanese": "前下",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0636",
+      "hanzi": "平線",
+      "japanese": "水平（ボブ）",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0637",
+      "hanzi": "向後斜",
+      "japanese": "前上がり",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0638",
+      "hanzi": "低",
+      "japanese": "低め",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0639",
+      "hanzi": "中",
+      "japanese": "中間",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0640",
+      "hanzi": "剷青",
+      "japanese": "刈り上げ（前）",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0641",
+      "hanzi": "漸層融入",
+      "japanese": "入れ込む",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0642",
+      "hanzi": "剷兩側",
+      "japanese": "刈り上げ（横）",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0643",
+      "hanzi": "後頸剷青",
+      "japanese": "刈り上げ（後ろ）",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0644",
+      "hanzi": "近似唔剷",
+      "japanese": "刈り上げないくらい",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0645",
+      "hanzi": "剷低",
+      "japanese": "刈り上げ低め",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0646",
+      "hanzi": "剷中",
+      "japanese": "刈り上げ中間",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0647",
+      "hanzi": "剷高",
+      "japanese": "刈り上げ高め",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0648",
+      "hanzi": "剷",
+      "japanese": "刈り上げ",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0649",
+      "hanzi": "造型",
+      "japanese": "スタイリング",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0650",
+      "hanzi": "吹髮",
+      "japanese": "ブロー",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0651",
+      "hanzi": "吹乾",
+      "japanese": "乾かす",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0652",
+      "hanzi": "自己乾",
+      "japanese": "自然乾燥",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0653",
+      "hanzi": "分界",
+      "japanese": "分け目",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0654",
+      "hanzi": "中分",
+      "japanese": "センター分け",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0655",
+      "hanzi": "側分",
+      "japanese": "サイド分け",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0656",
+      "hanzi": "向後梳",
+      "japanese": "後ろに流す",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0657",
+      "hanzi": "劉海",
+      "japanese": "前髪",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0658",
+      "hanzi": "層次",
+      "japanese": "レイヤー",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0659",
+      "hanzi": "碎髮",
+      "japanese": "軽くほぐす／動きを出す",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0660",
+      "hanzi": "捲髮",
+      "japanese": "カール",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0661",
+      "hanzi": "直髮",
+      "japanese": "ストレート",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0662",
+      "hanzi": "電棒",
+      "japanese": "カールアイロン",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0663",
+      "hanzi": "直髮夾",
+      "japanese": "ストレートアイロン",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0664",
+      "hanzi": "髮蠟",
+      "japanese": "ワックス",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0665",
+      "hanzi": "髮泥",
+      "japanese": "ヘアクレイ",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0666",
+      "hanzi": "髮膠",
+      "japanese": "ジェル",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0667",
+      "hanzi": "定型噴霧",
+      "japanese": "スプレー",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0668",
+      "hanzi": "油頭",
+      "japanese": "オールバック",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0669",
+      "hanzi": "蓬鬆",
+      "japanese": "ボリューム",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0670",
+      "hanzi": "服貼",
+      "japanese": "落ち着ける／ねかせる",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0671",
+      "hanzi": "濕啲",
+      "japanese": "ウェット寄りの質感",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0672",
+      "hanzi": "乾爽",
+      "japanese": "ドライな質感",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0673",
+      "hanzi": "染髮",
+      "japanese": "カラー",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0674",
+      "hanzi": "電髮",
+      "japanese": "パーマ",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0675",
+      "hanzi": "護理",
+      "japanese": "トリートメント",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0676",
+      "hanzi": "今日想點剪？",
+      "japanese": "今日はどう切りますか？",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0677",
+      "hanzi": "有無相睇下？",
+      "japanese": "写真はありますか？",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0678",
+      "hanzi": "照舊得喇。",
+      "japanese": "いつも通りでいいです",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0679",
+      "hanzi": "我想改短少少。",
+      "japanese": "少し短く変えたいです",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0680",
+      "hanzi": "我想剪短髮。",
+      "japanese": "ショートにしたいです",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0681",
+      "hanzi": "我想剪Bob。",
+      "japanese": "ボブにしたいです",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0682",
+      "hanzi": "兩側剷青得唔得？",
+      "japanese": "ツーブロックでいいですか？",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0683",
+      "hanzi": "唔好剷得太高。",
+      "japanese": "刈り上げは高くしすぎないでください",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0684",
+      "hanzi": "前劉海遮到眼得喇。",
+      "japanese": "前髪は目にかかるくらいで",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0685",
+      "hanzi": "耳仔露出就得。",
+      "japanese": "耳は出るくらいで",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0686",
+      "hanzi": "後頸唔好剷，修短就得。",
+      "japanese": "後ろは刈り上げず、整えるだけで",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0687",
+      "hanzi": "呢度剪短啲得唔得？",
+      "japanese": "ここ、もう少し短くできますか？",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0688",
+      "hanzi": "兩側再薄少少。",
+      "japanese": "横をもう少し薄くしてください",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0689",
+      "hanzi": "夠喇，唔好再短。",
+      "japanese": "もう十分です、これ以上短くしないで",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0690",
+      "hanzi": "可以再短少少。",
+      "japanese": "もう少し短くして大丈夫です",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0691",
+      "hanzi": "鏡照下先。",
+      "japanese": "先に鏡で見てください",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0692",
+      "hanzi": "滿意唔滿意？",
+      "japanese": "大丈夫ですか？",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0693",
+      "hanzi": "得，多謝。",
+      "japanese": "いいです、ありがとう",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0694",
+      "hanzi": "吹乾定自己乾？",
+      "japanese": "乾かしますか、自然乾燥ですか？",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0695",
+      "hanzi": "今日想點造型？",
+      "japanese": "今日はどうセットしますか？",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0696",
+      "hanzi": "吹乾之後整造型得唔得？",
+      "japanese": "乾かしてからセットしていいですか？",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0697",
+      "hanzi": "我想中分。",
+      "japanese": "センター分けにしたいです",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0698",
+      "hanzi": "我想側分。",
+      "japanese": "サイド分けにしたいです",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0699",
+      "hanzi": "向後梳得喇。",
+      "japanese": "後ろに流してください",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0700",
+      "hanzi": "劉海撥去一邊。",
+      "japanese": "前髪は横に流してください",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0701",
+      "hanzi": "我想蓬鬆少少。",
+      "japanese": "少しボリュームがほしいです",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0702",
+      "hanzi": "唔好太服貼。",
+      "japanese": "ぺたんとしすぎないでください",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0703",
+      "hanzi": "用髮蠟定髮泥？",
+      "japanese": "ワックスとクレイ、どちらにしますか？",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0704",
+      "hanzi": "少少髮蠟就得。",
+      "japanese": "ワックスは少しでいいです",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0705",
+      "hanzi": "噴少少定型噴霧得唔得？",
+      "japanese": "スプレーを少しかけていいですか？",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0706",
+      "hanzi": "我想捲一捲。",
+      "japanese": "軽くカールしたいです",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0707",
+      "hanzi": "我想直啲。",
+      "japanese": "ストレート寄りにしたいです",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0708",
+      "hanzi": "唔好太濕，乾爽少少。",
+      "japanese": "ウェットすぎず、ドライ寄りで",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0709",
+      "hanzi": "返屋企點樣自己整？",
+      "japanese": "家ではどうセットすればいいですか？",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0710",
+      "hanzi": "瑪麗醫院",
+      "japanese": "クイーンメアリー病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0711",
+      "hanzi": "東華醫院",
+      "japanese": "トンワー病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0712",
+      "hanzi": "東華三院馮堯敬醫院",
+      "japanese": "トンワーサンユエン・フンイウキン病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0713",
+      "hanzi": "大口環根德公爵夫人兒童醫院",
+      "japanese": "ダッチェス・オブ・ケント子供病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0714",
+      "hanzi": "麥理浩復康院",
+      "japanese": "マクレホーリハビリテーション病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0715",
+      "hanzi": "葛量洪醫院",
+      "japanese": "グラントン病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0716",
+      "hanzi": "贊育醫院",
+      "japanese": "トワイフォー病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0717",
+      "hanzi": "東區尤德夫人那打素醫院",
+      "japanese": "パメラ・ユーデ・ネザーソル東区病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0718",
+      "hanzi": "律敦治醫院",
+      "japanese": "ルッツェン病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0719",
+      "hanzi": "鄧肇堅醫院",
+      "japanese": "タンシュウキン病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0720",
+      "hanzi": "東華東院",
+      "japanese": "トンワー東病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0721",
+      "hanzi": "黃竹坑醫院",
+      "japanese": "ウォンチュクハン病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0722",
+      "hanzi": "舂磡角慈氏護養院",
+      "japanese": "チュンハムコック養護院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0723",
+      "hanzi": "長洲醫院",
+      "japanese": "チョンチョウ病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0724",
+      "hanzi": "伊利沙伯醫院",
+      "japanese": "クイーンエリザベス病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0725",
+      "hanzi": "九龍醫院",
+      "japanese": "カオルーン病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0726",
+      "hanzi": "廣華醫院",
+      "japanese": "クワンワー病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0727",
+      "hanzi": "聖母醫院",
+      "japanese": "聖母病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0728",
+      "hanzi": "東華三院黃大仙醫院",
+      "japanese": "トンワーサンユエン・ウォンタイシン病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0729",
+      "hanzi": "香港佛教醫院",
+      "japanese": "香港仏教病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0730",
+      "hanzi": "香港眼科醫院",
+      "japanese": "香港眼科病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0731",
+      "hanzi": "香港紅十字會輸血服務中心",
+      "japanese": "香港赤十字輸血サービスセンター",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0732",
+      "hanzi": "香港兒童醫院",
+      "japanese": "香港小児病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0733",
+      "hanzi": "啟德醫院",
+      "japanese": "カイタック病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0734",
+      "hanzi": "神經科學專科卓越醫療中心",
+      "japanese": "神経科学専門医療センター",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0735",
+      "hanzi": "瑪嘉烈醫院",
+      "japanese": "クイーンマーガレット病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0736",
+      "hanzi": "明愛醫院",
+      "japanese": "カリタス病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0737",
+      "hanzi": "仁濟醫院",
+      "japanese": "ヤンチー病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0738",
+      "hanzi": "葵涌醫院",
+      "japanese": "クワイチュン病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0739",
+      "hanzi": "北大嶼山醫院",
+      "japanese": "北ランタオ病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0740",
+      "hanzi": "基督教聯合醫院",
+      "japanese": "ユナイテッドクリスチャン病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0741",
+      "hanzi": "將軍澳醫院",
+      "japanese": "チョンクンオー病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0742",
+      "hanzi": "靈實醫院",
+      "japanese": "ヘイブン・オブ・ホープ病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0743",
+      "hanzi": "威爾斯親王醫院",
+      "japanese": "プリンス・オブ・ウェールズ病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0744",
+      "hanzi": "雅麗氏何妙齡那打素醫院",
+      "japanese": "アリス・ホーミュウリン・ネザーソル病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0745",
+      "hanzi": "北區醫院",
+      "japanese": "ノースディストリクト病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0746",
+      "hanzi": "沙田醫院",
+      "japanese": "シャーティン病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0747",
+      "hanzi": "大埔醫院",
+      "japanese": "タイポー病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0748",
+      "hanzi": "沙田慈氏護養院",
+      "japanese": "シャーティン養護院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0749",
+      "hanzi": "白普理寧養中心",
+      "japanese": "ブラッドベリーホスピス",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0750",
+      "hanzi": "屯門醫院",
+      "japanese": "トゥンムン病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0751",
+      "hanzi": "博愛醫院",
+      "japanese": "ポクオイ病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0752",
+      "hanzi": "天水圍醫院",
+      "japanese": "ティンシュイワイ病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0753",
+      "hanzi": "青山醫院",
+      "japanese": "キャッスルピーク病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0754",
+      "hanzi": "小欖醫院",
+      "japanese": "シウラム病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0755",
+      "hanzi": "嘉諾撒醫院",
+      "japanese": "カノッサ病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0756",
+      "hanzi": "香港港安醫院－司徒拔道",
+      "japanese": "香港アドベンチスト病院－スタッブスロード",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0757",
+      "hanzi": "養和醫院",
+      "japanese": "サナトリウム病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0758",
+      "hanzi": "明德國際醫院",
+      "japanese": "マテイルダ国際病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0759",
+      "hanzi": "聖保祿醫院",
+      "japanese": "セントポール病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0760",
+      "hanzi": "港怡醫院",
+      "japanese": "グレンイーグルス病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0761",
+      "hanzi": "聖德肋撒醫院",
+      "japanese": "セントテレサ病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0762",
+      "hanzi": "香港浸信會醫院",
+      "japanese": "香港バプティスト病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0763",
+      "hanzi": "播道醫院",
+      "japanese": "エバンジェリカル病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0764",
+      "hanzi": "寶血醫院(明愛)",
+      "japanese": "プレシャスブラッド病院（カリタス）",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0765",
+      "hanzi": "香港港安醫院－荃灣",
+      "japanese": "香港アドベンチスト病院－チュン・ワン",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0766",
+      "hanzi": "仁安醫院",
+      "japanese": "ユニオン病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0767",
+      "hanzi": "香港中文大學醫院",
+      "japanese": "香港中文大学病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0768",
+      "hanzi": "香港中醫醫院",
+      "japanese": "香港中医病院",
+      "genres": [
+        "hospitals"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0769",
+      "hanzi": "東鐵綫",
+      "japanese": "ドン・ティッ(トゥ)ライン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0770",
+      "hanzi": "落馬洲",
+      "japanese": "ロック・マー・チャウ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0771",
+      "hanzi": "羅湖",
+      "japanese": "ロー・ウー",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0772",
+      "hanzi": "上水",
+      "japanese": "シェオン・シェオイ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0773",
+      "hanzi": "粉嶺",
+      "japanese": "ファン・レン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0774",
+      "hanzi": "太和",
+      "japanese": "タイ・ウォー",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0775",
+      "hanzi": "大埔墟",
+      "japanese": "ダーイ・ボウ・ヘェオイ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0776",
+      "hanzi": "大學",
+      "japanese": "ダーイ・ホック",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0777",
+      "hanzi": "馬場",
+      "japanese": "マー・チェオーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0778",
+      "hanzi": "火炭",
+      "japanese": "フォー・タン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0779",
+      "hanzi": "沙田",
+      "japanese": "シャー・ティーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0780",
+      "hanzi": "大圍",
+      "japanese": "ダーイ・ワイ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0781",
+      "hanzi": "九龍塘",
+      "japanese": "ガウ・ロン・トン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0782",
+      "hanzi": "旺角東",
+      "japanese": "ウォーン・ゴック・ドン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0783",
+      "hanzi": "紅磡",
+      "japanese": "ホン・ハム",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0784",
+      "hanzi": "會展",
+      "japanese": "ウーイ・ジーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0785",
+      "hanzi": "金鐘",
+      "japanese": "ガム・ジォン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0786",
+      "hanzi": "觀塘綫",
+      "japanese": "グーン・トーンライン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0787",
+      "hanzi": "調景嶺",
+      "japanese": "ティーウ・ゲーン・レン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0788",
+      "hanzi": "油塘",
+      "japanese": "ヤウ・トン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0789",
+      "hanzi": "藍田",
+      "japanese": "ラム・ティーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0790",
+      "hanzi": "觀塘",
+      "japanese": "グーン・トン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0791",
+      "hanzi": "牛頭角",
+      "japanese": "アウ・タウ・ゴッ(ク)",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0792",
+      "hanzi": "九龍灣",
+      "japanese": "ガウ・ロン・ワン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0793",
+      "hanzi": "彩虹",
+      "japanese": "チェオーイ・ホン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0794",
+      "hanzi": "鑽石山",
+      "japanese": "ジューン・セック・サーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0795",
+      "hanzi": "黃大仙",
+      "japanese": "ウォーン・ダーイ・シーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0796",
+      "hanzi": "樂富",
+      "japanese": "ロック・フー",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0797",
+      "hanzi": "石硤尾",
+      "japanese": "セック・ギップ・メイ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0798",
+      "hanzi": "太子",
+      "japanese": "タイ・ジー",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0799",
+      "hanzi": "旺角",
+      "japanese": "ウォーン・コック",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0800",
+      "hanzi": "油麻地",
+      "japanese": "ヤウ・マー・デイ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0801",
+      "hanzi": "何文田",
+      "japanese": "ホー・マン・ティン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0802",
+      "hanzi": "黃埔",
+      "japanese": "ウォン・ポー",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0803",
+      "hanzi": "荃灣綫",
+      "japanese": "チューン・ワーンライン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0804",
+      "hanzi": "荃灣",
+      "japanese": "チューン・ワン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0805",
+      "hanzi": "大窩口",
+      "japanese": "ダーイ・ウォー・ハウ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0806",
+      "hanzi": "葵興",
+      "japanese": "クアイ・ヘン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0807",
+      "hanzi": "葵芳",
+      "japanese": "クアイ・フォーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0808",
+      "hanzi": "荔景",
+      "japanese": "ライ・ゲン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0809",
+      "hanzi": "美孚",
+      "japanese": "メイ・フー",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0810",
+      "hanzi": "荔枝角",
+      "japanese": "ライ・ジー・ゴック",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0811",
+      "hanzi": "長沙灣",
+      "japanese": "チェオーン・サー・ワーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0812",
+      "hanzi": "深水埗",
+      "japanese": "サム・シェオイ・ボウ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0813",
+      "hanzi": "佐敦",
+      "japanese": "ジェオー・ドン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0814",
+      "hanzi": "尖沙咀",
+      "japanese": "ジーム・サー・チェオイ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0815",
+      "hanzi": "中環",
+      "japanese": "ジェオン・ワン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0816",
+      "hanzi": "港島綫",
+      "japanese": "ゴーン・ドウ・ライン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0817",
+      "hanzi": "堅尼地城",
+      "japanese": "ギーン・ネイ・デイ・セン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0818",
+      "hanzi": "香港大學",
+      "japanese": "ヘェオーン・ゴーン・ダーイ・ホック",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0819",
+      "hanzi": "西營盤",
+      "japanese": "サイ・イェン・プーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0820",
+      "hanzi": "上環",
+      "japanese": "シェオーン・ワーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0821",
+      "hanzi": "灣仔",
+      "japanese": "ワーン・ジァイ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0822",
+      "hanzi": "銅鑼灣",
+      "japanese": "トン・ロー・ワン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0823",
+      "hanzi": "天后",
+      "japanese": "ティーン・ハウ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0824",
+      "hanzi": "炮台山",
+      "japanese": "パーウ・トーイ・サーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0825",
+      "hanzi": "北角",
+      "japanese": "バック・ゴック",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0826",
+      "hanzi": "鰂魚涌",
+      "japanese": "ジァッ(ク)・ユー・チョン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0827",
+      "hanzi": "太古",
+      "japanese": "ターイ・グー",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0828",
+      "hanzi": "西灣河",
+      "japanese": "サイ・ワーン・ホー",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0829",
+      "hanzi": "筲箕灣",
+      "japanese": "サウ・ゲイ・ワーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0830",
+      "hanzi": "杏花邨",
+      "japanese": "ハン・ファー・チューン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0831",
+      "hanzi": "柴灣",
+      "japanese": "チャーイ・ワーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0832",
+      "hanzi": "東涌綫",
+      "japanese": "ドン・チョンライン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0833",
+      "hanzi": "北港島綫",
+      "japanese": "バッ(ク)・ゴーン・ドウライン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0834",
+      "hanzi": "機場快綫",
+      "japanese": "ゲイ・チェオーンライン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0835",
+      "hanzi": "東涌",
+      "japanese": "ドン・チォン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0836",
+      "hanzi": "欣澳",
+      "japanese": "ヤン・オウ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0837",
+      "hanzi": "青衣",
+      "japanese": "チェン・イー",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0838",
+      "hanzi": "南昌",
+      "japanese": "ナーム・チェオーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0839",
+      "hanzi": "九龍",
+      "japanese": "ガウ・ロン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0840",
+      "hanzi": "香港",
+      "japanese": "ヘェオーン・ゴーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0841",
+      "hanzi": "博覽館",
+      "japanese": "ボッ(ク)・ラーム・グゥーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0842",
+      "hanzi": "將軍澳綫",
+      "japanese": "ジェオーン・グワン・オウライン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0843",
+      "hanzi": "康城",
+      "japanese": "ホーン・セン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0844",
+      "hanzi": "寶琳",
+      "japanese": "ボウ・ラム",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0845",
+      "hanzi": "坑口",
+      "japanese": "ホーン・ハウ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0846",
+      "hanzi": "將軍澳",
+      "japanese": "ジェオーン・グワン・オウ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0847",
+      "hanzi": "屯馬綫",
+      "japanese": "トゥーン・マーライン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0848",
+      "hanzi": "烏溪沙",
+      "japanese": "ウー・カイ・サー",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0849",
+      "hanzi": "馬鞍山",
+      "japanese": "マー・オーン・サーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0850",
+      "hanzi": "恆安",
+      "japanese": "ハン・オーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0851",
+      "hanzi": "大水坑",
+      "japanese": "ダーイ・シェオイ・ハーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0852",
+      "hanzi": "石門",
+      "japanese": "セッ(ク)・ムーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0853",
+      "hanzi": "第一城",
+      "japanese": "ダイ・ヤッ(トゥ)・セン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0854",
+      "hanzi": "沙田圍",
+      "japanese": "サー・ティーン・ワイ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0855",
+      "hanzi": "顯徑",
+      "japanese": "ヒーム・ゲン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0856",
+      "hanzi": "啟德",
+      "japanese": "カイ・ダッ(ク)",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0857",
+      "hanzi": "宋皇臺",
+      "japanese": "ソン・ウォーン・トーイ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0858",
+      "hanzi": "土瓜灣",
+      "japanese": "トゥ・グァー・ワーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0859",
+      "hanzi": "尖東",
+      "japanese": "ジーム・ドン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0860",
+      "hanzi": "柯士甸",
+      "japanese": "オー・シー・ディン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0861",
+      "hanzi": "荃灣西",
+      "japanese": "チューン・ワーン・サイ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0862",
+      "hanzi": "錦上路",
+      "japanese": "ガム・シェオーン・ロウ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0863",
+      "hanzi": "元朗",
+      "japanese": "ユン・ロン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0864",
+      "hanzi": "朗屏",
+      "japanese": "ロン・ペン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0865",
+      "hanzi": "天水圍",
+      "japanese": "ティーン・シェオイ・ワイ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0866",
+      "hanzi": "兆康",
+      "japanese": "シーウ・ホーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0867",
+      "hanzi": "屯門",
+      "japanese": "テューン・ムーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0868",
+      "hanzi": "屯門南",
+      "japanese": "テューン・ムーン・ナーム",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0869",
+      "hanzi": "迪士尼綫",
+      "japanese": "ディズニーライン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0870",
+      "hanzi": "南港島綫",
+      "japanese": "南港島ライン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0871",
+      "hanzi": "昂坪三六零",
+      "japanese": "ゴン・ペン360",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0872",
+      "hanzi": "迪士尼",
+      "japanese": "ディズニー",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0873",
+      "hanzi": "海洋公園",
+      "japanese": "ホーイ・イェオーン・ゴン・ユン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0874",
+      "hanzi": "黃竹坑",
+      "japanese": "ウォーン・ジォッ(ク)・ハーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0875",
+      "hanzi": "利東",
+      "japanese": "レイ・ドン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0876",
+      "hanzi": "海怡半島",
+      "japanese": "ホーイ・イー・ブーン・ドウ",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0877",
+      "hanzi": "昂坪",
+      "japanese": "ゴン・ペン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0878",
+      "hanzi": "高",
+      "japanese": "高め",
+      "genres": [
+        "salon"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0879",
+      "hanzi": "機場",
+      "japanese": "ゲイ・チェオーン",
+      "genres": [
+        "mtr_stations"
+      ],
+      "band": "street"
+    },
+    {
+      "id": "w0880",
+      "hanzi": "龍捲風",
+      "japanese": "古天樂",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0881",
+      "hanzi": "陳洛軍",
+      "japanese": "林峯",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0882",
+      "hanzi": "信一",
+      "japanese": "劉俊謙",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0883",
+      "hanzi": "十二少",
+      "japanese": "胡子彤",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0884",
+      "hanzi": "四仔",
+      "japanese": "張文傑",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0885",
+      "hanzi": "大老闆",
+      "japanese": "洪金寶",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0886",
+      "hanzi": "王九",
+      "japanese": "伍允龍",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0887",
+      "hanzi": "冷叔",
+      "japanese": "羅永昌",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0888",
+      "hanzi": "龍躉叔",
+      "japanese": "廖駿雄",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0889",
+      "hanzi": "西瓜叔",
+      "japanese": "金來群",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0890",
+      "hanzi": "陳占",
+      "japanese": "郭富城",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0891",
+      "hanzi": "狄秋",
+      "japanese": "任賢齊",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0892",
+      "hanzi": "Tiger哥",
+      "japanese": "黃德斌",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0893",
+      "hanzi": "阿頭",
+      "japanese": "張松枝",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0894",
+      "hanzi": "蘇玉儀",
+      "japanese": "蔡思韵",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0895",
+      "hanzi": "羅金蘭",
+      "japanese": "李清心",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0896",
+      "hanzi": "阿七",
+      "japanese": "喬靖夫",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0897",
+      "hanzi": "燕芬姐",
+      "japanese": "廖子妤",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0898",
+      "hanzi": "九索",
+      "japanese": "朱栢康",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0899",
+      "hanzi": "九索女友",
+      "japanese": "李紫僖",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0900",
+      "hanzi": "魚蛋妹",
+      "japanese": "王尹菁",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0901",
+      "hanzi": "妓女",
+      "japanese": "李芷瑩",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0902",
+      "hanzi": "三姑",
+      "japanese": "彭凱筠",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0903",
+      "hanzi": "婆仔Mary",
+      "japanese": "楊依依",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0904",
+      "hanzi": "胖廚子",
+      "japanese": "陳富勝",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    },
+    {
+      "id": "w0905",
+      "hanzi": "福利社東主",
+      "japanese": "麥洛新",
+      "genres": [
+        "kowloon_walled_city_characters"
+      ],
+      "band": "life"
+    }
+  ]
+}

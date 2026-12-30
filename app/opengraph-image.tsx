@@ -1,6 +1,6 @@
 import { ImageResponse } from 'next/og';
 
-export const alt = 'スラング式カントン語音れん - 広東語万能辞書';
+export const alt = '広東語・粵語辞書｜スラング式カントン語音れん';
 export const size = {
   width: 1200,
   height: 630,
@@ -68,7 +68,7 @@ export default async function Image() {
               opacity: 0.8,
             }}
           >
-            <span>粤ピン</span>
+            <span>粵拼</span>
             <span>•</span>
             <span>スラング式カタカナ</span>
             <span>•</span>

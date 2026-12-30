@@ -2,7 +2,7 @@
   {
     "id": "pronunciation",
     "name": "発音表記について",
-    "introContent": "\n<h1>カントン語発音早速練習してみよう！</h1>\n\n<p>まずはカントン語の一番の肝！基礎からはじめよう！</p>\n\n<p>広東語の<strong>声調（せいちょう）＝トーン</strong>は<strong>9声6調</strong>つまり９種類ということになります。</p>\n\n<p>まずその9声6調とはどんなもんなのか一回聞いてみましょう！</p>\n\n<p>数字で発音してみます3 9 4 0 5 2とここまでが1-6声。</p>\n\n<p><div style=\"margin: 2rem 0; padding: 1.5rem; background-color: #f9fafb; border-radius: 8px; border: 1px solid #e5e7eb;\"><div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.75rem; margin-bottom: 1rem;\"><button class=\"tone-audio-btn\" data-text=\"3\" data-jyutping=\"saam1\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">3<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">saam1</small></button><button class=\"tone-audio-btn\" data-text=\"9\" data-jyutping=\"gau2\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">9<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">gau2</small></button><button class=\"tone-audio-btn\" data-text=\"4\" data-jyutping=\"sei3\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">4<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">sei3</small></button><button class=\"tone-audio-btn\" data-text=\"0\" data-jyutping=\"ling4\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">0<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">ling4</small></button><button class=\"tone-audio-btn\" data-text=\"5\" data-jyutping=\"ng5\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">5<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">ng5</small></button><button class=\"tone-audio-btn\" data-text=\"2\" data-jyutping=\"ji6\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">2<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">ji6</small></button></div><button class=\"tone-sequence-btn\" data-sequence=\"3 9 4 0 5 2\" style=\"width: 100%; padding: 1rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: background-color 0.2s;\">3 9 4 0 5 2（連続発音）</button></div><p>そして！7,8,6これらが7〜9声になります！</p><div style=\"margin: 2rem 0; padding: 1.5rem; background-color: #f9fafb; border-radius: 8px; border: 1px solid #e5e7eb;\"><div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: center; margin: 1rem 0;\">\n  <div style=\"display: flex; flex-direction: column; align-items: center; gap: 0.5rem;\">\n    <span style=\"font-size: 0.95rem; font-weight: 600; color: #4b5563;\">ロッ(ク)</span>\n    <button class=\"tone-audio-btn\" data-text=\"6\" data-jyutping=\"luk6\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">6<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">luk6</small></button>\n  </div>\n  <div style=\"display: flex; flex-direction: column; align-items: center; gap: 0.5rem;\">\n    <span style=\"font-size: 0.95rem; font-weight: 600; color: #4b5563;\">チャッ(トゥ)</span>\n    <button class=\"tone-audio-btn\" data-text=\"7\" data-jyutping=\"cat1\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">7<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">cat1</small></button>\n  </div>\n  <div style=\"display: flex; flex-direction: column; align-items: center; gap: 0.5rem;\">\n    <span style=\"font-size: 0.95rem; font-weight: 600; color: #4b5563;\">バッ(トゥ)</span>\n    <button class=\"tone-audio-btn\" data-text=\"8\" data-jyutping=\"baat3\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">8<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">baat3</small></button>\n  </div>\n</div><button class=\"tone-sequence-btn\" data-sequence=\"7,8,6\" style=\"width: 100%; padding: 1rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: background-color 0.2s;\">7、8、6（連続発音）</button></div><p>簡単ですね！ってそんな訳は無いですね！</p>\n\n<p>でもこれ全然難しく無いんです！その理由を今から説明します！</p>\n\n<p>まずこちらの図をみてください！先ほど9種類あると言いましたが</p>\n\n<p>1〜6声は<strong>平らに発音するのは3個</strong></p>\n\n<p>1〜6声は平らに発音するのは3個です。</p>\n\n<p>一声、三声、六声がこの平らな声調にあたります。</p>\n\n<p>粵拼やカタカナの後ろにある数字は、この声調をあらわしています。</p>\n\n<img src=\"/images/tones/tone-flat.png\" alt=\"平らに発音する3個の声調\" style=\"width: 100%; max-width: 600px; height: auto; margin: 1rem auto; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);\" />\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: stretch; margin: 1rem 0;\"><button class=\"tone-audio-btn\" data-text=\"3\" data-jyutping=\"saam1\" style=\"padding: 0.85rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">3<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">saam1</small></button><button class=\"tone-audio-btn\" data-text=\"4\" data-jyutping=\"sei3\" style=\"padding: 0.85rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">4<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">sei3</small></button><button class=\"tone-audio-btn\" data-text=\"2\" data-jyutping=\"ji6\" style=\"padding: 0.85rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">2<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">ji6</small></button></div>\n\n<p><strong>上がるのは2個</strong></p>\n\n<p>上がるのは二声、五声の2種類です。</p>\n\n<img src=\"/images/tones/tone-rising.png\" alt=\"上がる2個の声調\" style=\"width: 100%; max-width: 600px; height: auto; margin: 1rem auto; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);\" />\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: center; margin: 1rem 0;\"><button class=\"tone-audio-btn\" data-text=\"9\" data-jyutping=\"gau2\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">9<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">gau2</small></button><button class=\"tone-audio-btn\" data-text=\"5\" data-jyutping=\"ng5\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">5<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">ng5</small></button></div>\n\n<p><strong>落ちるのが1個</strong></p>\n\n<p>落ちる声調は四声のみです。</p>\n\n<img src=\"/images/tones/tone-falling.png\" alt=\"落ちる1個の声調\" style=\"width: 100%; max-width: 600px; height: auto; margin: 1rem auto; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);\" />\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: center; margin: 1rem 0;\"><button class=\"tone-audio-btn\" data-text=\"0\" data-jyutping=\"ling4\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">0<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">ling4</small></button></div>\n\n<p>つまり<strong>平らか上がるか落ちるの3種類しか無い</strong>と言う事なんです！</p>\n\n<h3 style=\"font-size: 1.125rem; font-weight: 800; margin-top: 1.5rem;\">入声</h3>\n\n<p>そして7、8、9声は正式名称は<strong>「入声」</strong>と言うのですがもう1回発音しますね！</p>\n\n<p>6、7、8っとこのカタカナ表記を見ていただくと分かり易いと思います。</p>\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: center; margin: 1rem 0;\"><button class=\"tone-audio-btn\" data-text=\"6\" data-jyutping=\"luk6\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">6<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">luk6</small></button><button class=\"tone-audio-btn\" data-text=\"7\" data-jyutping=\"cat1\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">7<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">cat1</small></button><button class=\"tone-audio-btn\" data-text=\"8\" data-jyutping=\"baat3\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">8<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">baat3</small></button></div>\n\n<p>みなさんにとっては馴染み深い<strong>日本語の「促音」と同じ仕組みの音</strong>なんです。</p>\n\n<p>促音ってなんだ？っという事でも全然モウマンタイ！</p>\n\n<p>例えばカタカナで「<strong>カップ</strong>」、「<strong>キット</strong>」、「<strong>ダック</strong>」これ言えますよね？</p>\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: center; margin: 1rem 0;\"><button class=\"tone-audio-btn\" data-text=\"吸\" data-jyutping=\"kap1\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">カップ<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">kap1 / 吸</small></button><button class=\"tone-audio-btn\" data-text=\"揭\" data-jyutping=\"kit3\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">キット<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">kit3 / 揭</small></button><button class=\"tone-audio-btn\" data-text=\"德\" data-jyutping=\"dak1\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">ダック<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">dak1 / 德</small></button></div>\n\n<p>広東語ではこの最後のプ、ト、クを発音は日本語のように発音はせずにその口の形をして発音が終わる様にするのが入声の発音なんです。</p>\n\n<p>実際やってみますね！<strong>カッ（プ）</strong>、<strong>キッ（ト）</strong>、<strong>ダッ（ク）</strong>少し慣れが必要ですが！簡単ですね！<strong>kap1、kit3、dak1</strong></p>\n\n<p><strong>吸、揭、德</strong></p>\n\n<p>ここで日本語と広東語の大きな違いがあります！日本語の特徴は母音つまりこのカタカナをそのまま発音します</p>\n\n<p>（プ）オの母音の口の形で終わる</p>\n\n<p>（ト）オの母音の口の形で終わる</p>\n\n<p>（ク）ウの母音の口の形で終わる。</p>\n\n<p>文字通り発音しますが、広東語はこの文字母音を発音せずに発音した最後の音の時に軽く口を閉じてその音をほとんど出さない！ここの違いがあります。</p>\n\n<p>日本人ですとどうしても発音記号のkip,kit,kick このkをクと発音してしまいがちですが、これを発音しないように気をつけると本当の広東語の音になります。</p>\n\n<p>これ習うより慣れろということで今回のスラング式音れんを用意したのはこれを何度でも人目を憚らず、時間もきにせずいくらでも練習できることを目的につくっております。</p>\n\n<p>皆さん一緒にがんばっていきましょう！<strong>我地一齊加油！💪</strong></p>\n\n<p>先ずは広東語の「広東語| 広東語超基礎「9声6調」」この動画をみてイメージを掴んでみてください：</p>\n<iframe src=\"https://www.youtube.com/embed/RAWZAJUrvOU\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen style=\"width: 100%; max-width: 560px; aspect-ratio: 16 / 9; height: auto; margin: 1rem auto; display: block;\"></iframe>\n\n<h1>広東語の発音表記について</h1>\n\n<p>広東語の発音表記は統一されておらず、書籍や地域によって異なる表記が用いられています。</p>\n<ul>\n  <li>イェール式：香港の英語書籍で比較的多く使用。</li>\n  <li>IPA（国際音声記号）：香港の字書や中国大陸の教育機関で多く使用。</li>\n  <li>教院式：香港の教育機関で使用。</li>\n  <li>粤拼（ユッぺン）：香港言語学会の方式で、近年広がりを見せています。</li>\n  <li>千島式：日本で使用されることがあります。</li>\n  <li><strong>本書では粤拼（ユッペン）とスラング先生独自のカタカナルールを採用。</strong></li>\n</ul>\n\n<h1>声調の例</h1>\n\n<p>例：「si」の音</p>\n<ul>\n  <li>si1：詩（詩）</li>\n  <li>si2：史（歴史）</li>\n  <li>si3：試（試す）</li>\n  <li>si4：時（時間）</li>\n  <li>si5：市（市場）</li>\n  <li>si6：事（事柄）</li>\n</ul>\n<p>1-6声と入声(p,t,k)の練習例も記載されています。</p>\n\n<h1>広東語の声調練習例</h1>\n\n<p>これらの練習例は、広東語の6つの声調と入声（-p、-t、-kで終わる音節）を練習するためのものです。各行の発音を繰り返し練習することで、広東語の声調を習得することができます。</p>\n",
+    "introContent": "\n<h1>カントン語発音早速練習してみよう！</h1>\n\n<p>まずはカントン語の一番の肝！基礎からはじめよう！</p>\n\n<p>広東語の<strong>声調（せいちょう）＝トーン</strong>は<strong>9声6調</strong>つまり９種類ということになります。</p>\n\n<p>まずその9声6調とはどんなもんなのか一回聞いてみましょう！</p>\n\n<p>数字で発音してみます3 9 4 0 5 2とここまでが1-6声。</p>\n\n<p><div style=\"margin: 2rem 0; padding: 1.5rem; background-color: #f9fafb; border-radius: 8px; border: 1px solid #e5e7eb;\"><div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.75rem; margin-bottom: 1rem;\"><button class=\"tone-audio-btn\" data-text=\"3\" data-jyutping=\"saam1\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">3<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">saam1</small></button><button class=\"tone-audio-btn\" data-text=\"9\" data-jyutping=\"gau2\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">9<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">gau2</small></button><button class=\"tone-audio-btn\" data-text=\"4\" data-jyutping=\"sei3\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">4<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">sei3</small></button><button class=\"tone-audio-btn\" data-text=\"0\" data-jyutping=\"ling4\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">0<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">ling4</small></button><button class=\"tone-audio-btn\" data-text=\"5\" data-jyutping=\"ng5\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">5<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">ng5</small></button><button class=\"tone-audio-btn\" data-text=\"2\" data-jyutping=\"ji6\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">2<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">ji6</small></button></div><button class=\"tone-sequence-btn\" data-sequence=\"3 9 4 0 5 2\" style=\"width: 100%; padding: 1rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: background-color 0.2s;\">3 9 4 0 5 2（連続発音）</button></div><p>そして！7,8,6これらが7〜9声になります！</p><div style=\"margin: 2rem 0; padding: 1.5rem; background-color: #f9fafb; border-radius: 8px; border: 1px solid #e5e7eb;\"><div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: center; margin: 1rem 0;\">\n  <div style=\"display: flex; flex-direction: column; align-items: center; gap: 0.5rem;\">\n    <span style=\"font-size: 0.95rem; font-weight: 600; color: #4b5563;\">ロッ(ク)</span>\n    <button class=\"tone-audio-btn\" data-text=\"6\" data-jyutping=\"luk6\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">6<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">luk6</small></button>\n  </div>\n  <div style=\"display: flex; flex-direction: column; align-items: center; gap: 0.5rem;\">\n    <span style=\"font-size: 0.95rem; font-weight: 600; color: #4b5563;\">チャッ(トゥ)</span>\n    <button class=\"tone-audio-btn\" data-text=\"7\" data-jyutping=\"cat1\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">7<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">cat1</small></button>\n  </div>\n  <div style=\"display: flex; flex-direction: column; align-items: center; gap: 0.5rem;\">\n    <span style=\"font-size: 0.95rem; font-weight: 600; color: #4b5563;\">バッ(トゥ)</span>\n    <button class=\"tone-audio-btn\" data-text=\"8\" data-jyutping=\"baat3\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">8<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">baat3</small></button>\n  </div>\n</div><button class=\"tone-sequence-btn\" data-sequence=\"7,8,6\" style=\"width: 100%; padding: 1rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: background-color 0.2s;\">7、8、6（連続発音）</button></div><p>簡単ですね！ってそんな訳は無いですね！</p>\n\n<p>でもこれ全然難しく無いんです！その理由を今から説明します！</p>\n\n<p>まずこちらの図をみてください！先ほど9種類あると言いましたが</p>\n\n<p>1〜6声は<strong>平らに発音するのは3個</strong></p>\n\n<p>1〜6声は平らに発音するのは3個です。</p>\n\n<p>一声、三声、六声がこの平らな声調にあたります。</p>\n\n<p>粵拼やカタカナの後ろにある数字は、この声調をあらわしています。</p>\n\n<img src=\"/images/tones/tone-flat.png\" alt=\"平らに発音する3個の声調\" style=\"width: 100%; max-width: 600px; height: auto; margin: 1rem auto; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);\" />\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: stretch; margin: 1rem 0;\"><button class=\"tone-audio-btn\" data-text=\"3\" data-jyutping=\"saam1\" style=\"padding: 0.85rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">3<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">saam1</small></button><button class=\"tone-audio-btn\" data-text=\"4\" data-jyutping=\"sei3\" style=\"padding: 0.85rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">4<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">sei3</small></button><button class=\"tone-audio-btn\" data-text=\"2\" data-jyutping=\"ji6\" style=\"padding: 0.85rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">2<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">ji6</small></button></div>\n\n<p><strong>上がるのは2個</strong></p>\n\n<p>上がるのは二声、五声の2種類です。</p>\n\n<img src=\"/images/tones/tone-rising.png\" alt=\"上がる2個の声調\" style=\"width: 100%; max-width: 600px; height: auto; margin: 1rem auto; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);\" />\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: center; margin: 1rem 0;\"><button class=\"tone-audio-btn\" data-text=\"9\" data-jyutping=\"gau2\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">9<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">gau2</small></button><button class=\"tone-audio-btn\" data-text=\"5\" data-jyutping=\"ng5\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">5<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">ng5</small></button></div>\n\n<p><strong>落ちるのが1個</strong></p>\n\n<p>落ちる声調は四声のみです。</p>\n\n<img src=\"/images/tones/tone-falling.png\" alt=\"落ちる1個の声調\" style=\"width: 100%; max-width: 600px; height: auto; margin: 1rem auto; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);\" />\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: center; margin: 1rem 0;\"><button class=\"tone-audio-btn\" data-text=\"0\" data-jyutping=\"ling4\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">0<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">ling4</small></button></div>\n\n<p>つまり<strong>平らか上がるか落ちるの3種類しか無い</strong>と言う事なんです！</p>\n\n<h3 style=\"font-size: 1.125rem; font-weight: 800; margin-top: 1.5rem;\">入声</h3>\n\n<p>そして7、8、9声は正式名称は<strong>「入声」</strong>と言うのですがもう1回発音しますね！</p>\n\n<p>6、7、8っとこのカタカナ表記を見ていただくと分かり易いと思います。</p>\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: center; margin: 1rem 0;\"><button class=\"tone-audio-btn\" data-text=\"6\" data-jyutping=\"luk6\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">6<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">luk6</small></button><button class=\"tone-audio-btn\" data-text=\"7\" data-jyutping=\"cat1\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">7<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">cat1</small></button><button class=\"tone-audio-btn\" data-text=\"8\" data-jyutping=\"baat3\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">8<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">baat3</small></button></div>\n\n<p>みなさんにとっては馴染み深い<strong>日本語の「促音」と同じ仕組みの音</strong>なんです。</p>\n\n<p>促音ってなんだ？っという事でも全然モウマンタイ！</p>\n\n<p>例えばカタカナで「<strong>カップ</strong>」、「<strong>キット</strong>」、「<strong>ダック</strong>」これ言えますよね？</p>\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: center; margin: 1rem 0;\"><button class=\"tone-audio-btn\" data-text=\"吸\" data-jyutping=\"kap1\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">カップ<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">kap1 / 吸</small></button><button class=\"tone-audio-btn\" data-text=\"揭\" data-jyutping=\"kit3\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">キット<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">kit3 / 揭</small></button><button class=\"tone-audio-btn\" data-text=\"德\" data-jyutping=\"dak1\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">ダック<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">dak1 / 德</small></button></div>\n\n<p>広東語ではこの最後のプ、ト、クを発音は日本語のように発音はせずにその口の形をして発音が終わる様にするのが入声の発音なんです。</p>\n\n<p>実際やってみますね！<strong>カッ（プ）</strong>、<strong>キッ（ト）</strong>、<strong>ダッ（ク）</strong>少し慣れが必要ですが！簡単ですね！<strong>kap1、kit3、dak1</strong></p>\n\n<p><strong>吸、揭、德</strong></p>\n\n<p>ここで日本語と広東語の大きな違いがあります！日本語の特徴は母音つまりこのカタカナをそのまま発音します</p>\n\n<p>（プ）オの母音の口の形で終わる</p>\n\n<p>（ト）オの母音の口の形で終わる</p>\n\n<p>（ク）ウの母音の口の形で終わる。</p>\n\n<p>文字通り発音しますが、広東語はこの文字母音を発音せずに発音した最後の音の時に軽く口を閉じてその音をほとんど出さない！ここの違いがあります。</p>\n\n<p>日本人ですとどうしても発音記号のkip,kit,kick このkをクと発音してしまいがちですが、これを発音しないように気をつけると本当の広東語の音になります。</p>\n\n<p>これ習うより慣れろということで今回のスラング式音れんを用意したのはこれを何度でも人目を憚らず、時間もきにせずいくらでも練習できることを目的につくっております。</p>\n\n<p>皆さん一緒にがんばっていきましょう！<strong>我地一齊加油！💪</strong></p>\n\n<p>先ずは広東語の「広東語| 広東語超基礎「9声6調」」この動画をみてイメージを掴んでみてください：</p>\n<iframe src=\"https://www.youtube.com/embed/RAWZAJUrvOU\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen style=\"width: 100%; max-width: 560px; aspect-ratio: 16 / 9; height: auto; margin: 1rem auto; display: block;\"></iframe>\n\n<h1>広東語の発音表記について</h1>\n\n<p>広東語の発音表記は統一されておらず、書籍や地域によって異なる表記が用いられています。</p>\n<ul>\n  <li>イェール式：香港の英語書籍で比較的多く使用。</li>\n  <li>IPA（国際音声記号）：香港の字書や中国大陸の教育機関で多く使用。</li>\n  <li>教院式：香港の教育機関で使用。</li>\n  <li>粵拼（ユッぺン）：香港言語学会の方式で、近年広がりを見せています。</li>\n  <li>千島式：日本で使用されることがあります。</li>\n  <li><strong>本書では粵拼（ユッペン）とスラング先生独自のカタカナルールを採用。</strong></li>\n</ul>\n\n<h1>声調の例</h1>\n\n<p>例：「si」の音</p>\n<ul>\n  <li>si1：詩（詩）</li>\n  <li>si2：史（歴史）</li>\n  <li>si3：試（試す）</li>\n  <li>si4：時（時間）</li>\n  <li>si5：市（市場）</li>\n  <li>si6：事（事柄）</li>\n</ul>\n<p>1-6声と入声(p,t,k)の練習例も記載されています。</p>\n\n<h1>広東語の声調練習例</h1>\n\n<p>これらの練習例は、広東語の6つの声調と入声（-p、-t、-kで終わる音節）を練習するためのものです。各行の発音を繰り返し練習することで、広東語の声調を習得することができます。</p>\n",
     "practiceGroups": [
       {
         "name": "練習①",
@@ -514,7 +514,7 @@
   },
   {
     "id": "gratitude",
-    "name": "🤝 謝意",
+    "name": "🤝 感謝の言葉",
     "words": [
       {
         "chinese": "多謝",
@@ -712,168 +712,534 @@
       {
         "name": "レディーススタイル",
         "words": [
-          { "chinese": "超短", "japanese": "ベリーショート" },
-          { "chinese": "短髮", "japanese": "ショート" },
-          { "chinese": "Bob", "japanese": "ボブ" },
-          { "chinese": "中長", "japanese": "ミディアム" },
-          { "chinese": "中長", "japanese": "セミロング" },
-          { "chinese": "長髮", "japanese": "ロング" }
+          {
+            "chinese": "超短",
+            "japanese": "ベリーショート"
+          },
+          {
+            "chinese": "短髮",
+            "japanese": "ショート"
+          },
+          {
+            "chinese": "Bob",
+            "japanese": "ボブ"
+          },
+          {
+            "chinese": "中長",
+            "japanese": "ミディアム"
+          },
+          {
+            "chinese": "中長",
+            "japanese": "セミロング"
+          },
+          {
+            "chinese": "長髮",
+            "japanese": "ロング"
+          }
         ]
       },
       {
         "name": "メンズスタイル",
         "words": [
-          { "chinese": "平頭", "japanese": "ボウズ" },
-          { "chinese": "莫西干", "japanese": "ソフトモヒカン" },
-          { "chinese": "超短", "japanese": "ベリーショート" },
-          { "chinese": "短髮", "japanese": "ショート" },
-          { "chinese": "兩側剷青", "japanese": "ツーブロック" },
-          { "chinese": "中長", "japanese": "ミディアム" }
+          {
+            "chinese": "平頭",
+            "japanese": "ボウズ"
+          },
+          {
+            "chinese": "莫西干",
+            "japanese": "ソフトモヒカン"
+          },
+          {
+            "chinese": "超短",
+            "japanese": "ベリーショート"
+          },
+          {
+            "chinese": "短髮",
+            "japanese": "ショート"
+          },
+          {
+            "chinese": "兩側剷青",
+            "japanese": "ツーブロック"
+          },
+          {
+            "chinese": "中長",
+            "japanese": "ミディアム"
+          }
         ]
       },
       {
         "name": "要望・道具・軸",
         "words": [
-          { "chinese": "電剪", "japanese": "バリカン（電バリ）" },
-          { "chinese": "照舊", "japanese": "いつも通り" },
-          { "chinese": "想改", "japanese": "変えたい" },
-          { "chinese": "前", "japanese": "前" },
-          { "chinese": "兩側", "japanese": "横" },
-          { "chinese": "後頸", "japanese": "後ろ" },
-          { "chinese": "型", "japanese": "型" }
+          {
+            "chinese": "電剪",
+            "japanese": "バリカン（電バリ）"
+          },
+          {
+            "chinese": "照舊",
+            "japanese": "いつも通り"
+          },
+          {
+            "chinese": "想改",
+            "japanese": "変えたい"
+          },
+          {
+            "chinese": "前",
+            "japanese": "前"
+          },
+          {
+            "chinese": "兩側",
+            "japanese": "横"
+          },
+          {
+            "chinese": "後頸",
+            "japanese": "後ろ"
+          },
+          {
+            "chinese": "型",
+            "japanese": "型"
+          }
         ]
       },
       {
         "name": "前（長さ）",
         "words": [
-          { "chinese": "大概到眉", "japanese": "眉かかるくらい" },
-          { "chinese": "額頭露一半", "japanese": "おでこ半分" },
-          { "chinese": "貼住髮線", "japanese": "生え際ギリギリ" },
-          { "chinese": "遮到眼", "japanese": "目にかかる" },
-          { "chinese": "眼同眉之間", "japanese": "目と眉の間" },
-          { "chinese": "碰到眉", "japanese": "眉にかかる" },
-          { "chinese": "眉以上", "japanese": "眉より上" }
+          {
+            "chinese": "大概到眉",
+            "japanese": "眉かかるくらい"
+          },
+          {
+            "chinese": "額頭露一半",
+            "japanese": "おでこ半分"
+          },
+          {
+            "chinese": "貼住髮線",
+            "japanese": "生え際ギリギリ"
+          },
+          {
+            "chinese": "遮到眼",
+            "japanese": "目にかかる"
+          },
+          {
+            "chinese": "眼同眉之間",
+            "japanese": "目と眉の間"
+          },
+          {
+            "chinese": "碰到眉",
+            "japanese": "眉にかかる"
+          },
+          {
+            "chinese": "眉以上",
+            "japanese": "眉より上"
+          }
         ]
       },
       {
         "name": "横（長さ）",
         "words": [
-          { "chinese": "遮住耳", "japanese": "耳が隠れる" },
-          { "chinese": "遮住耳一半", "japanese": "耳半分かかる" },
-          { "chinese": "少少遮耳", "japanese": "耳に少しかかる" },
-          { "chinese": "耳仔露出", "japanese": "耳が出る" },
-          { "chinese": "下巴以上", "japanese": "顎上" },
-          { "chinese": "到下巴", "japanese": "顎" },
-          { "chinese": "下巴以下", "japanese": "顎下" },
-          { "chinese": "膊頭以上", "japanese": "肩上" },
-          { "chinese": "到膊頭", "japanese": "肩" },
-          { "chinese": "膊頭以下", "japanese": "肩下" },
-          { "chinese": "胸上", "japanese": "胸上" },
-          { "chinese": "胸", "japanese": "胸" },
-          { "chinese": "胸下", "japanese": "胸下" }
+          {
+            "chinese": "遮住耳",
+            "japanese": "耳が隠れる"
+          },
+          {
+            "chinese": "遮住耳一半",
+            "japanese": "耳半分かかる"
+          },
+          {
+            "chinese": "少少遮耳",
+            "japanese": "耳に少しかかる"
+          },
+          {
+            "chinese": "耳仔露出",
+            "japanese": "耳が出る"
+          },
+          {
+            "chinese": "下巴以上",
+            "japanese": "顎上"
+          },
+          {
+            "chinese": "到下巴",
+            "japanese": "顎"
+          },
+          {
+            "chinese": "下巴以下",
+            "japanese": "顎下"
+          },
+          {
+            "chinese": "膊頭以上",
+            "japanese": "肩上"
+          },
+          {
+            "chinese": "到膊頭",
+            "japanese": "肩"
+          },
+          {
+            "chinese": "膊頭以下",
+            "japanese": "肩下"
+          },
+          {
+            "chinese": "胸上",
+            "japanese": "胸上"
+          },
+          {
+            "chinese": "胸",
+            "japanese": "胸"
+          },
+          {
+            "chinese": "胸下",
+            "japanese": "胸下"
+          }
         ]
       },
       {
         "name": "後ろ・型",
         "words": [
-          { "chinese": "大概到頸一半", "japanese": "首の半分くらい" },
-          { "chinese": "髮線稍下", "japanese": "生え際より少し下" },
-          { "chinese": "唔剷", "japanese": "刈り上げない程度" },
-          { "chinese": "髮線", "japanese": "水平" },
-          { "chinese": "U型", "japanese": "U型" },
-          { "chinese": "V型", "japanese": "V型" },
-          { "chinese": "向前斜", "japanese": "前下" },
-          { "chinese": "平線", "japanese": "水平（ボブ）" },
-          { "chinese": "向後斜", "japanese": "前上がり" },
-          { "chinese": "低", "japanese": "低め" },
-          { "chinese": "中", "japanese": "中間" },
-          { "chinese": "高", "japanese": "高め" }
+          {
+            "chinese": "大概到頸一半",
+            "japanese": "首の半分くらい"
+          },
+          {
+            "chinese": "髮線稍下",
+            "japanese": "生え際より少し下"
+          },
+          {
+            "chinese": "唔剷",
+            "japanese": "刈り上げない程度"
+          },
+          {
+            "chinese": "髮線",
+            "japanese": "水平"
+          },
+          {
+            "chinese": "U型",
+            "japanese": "U型"
+          },
+          {
+            "chinese": "V型",
+            "japanese": "V型"
+          },
+          {
+            "chinese": "向前斜",
+            "japanese": "前下"
+          },
+          {
+            "chinese": "平線",
+            "japanese": "水平（ボブ）"
+          },
+          {
+            "chinese": "向後斜",
+            "japanese": "前上がり"
+          },
+          {
+            "chinese": "低",
+            "japanese": "低め"
+          },
+          {
+            "chinese": "中",
+            "japanese": "中間"
+          },
+          {
+            "chinese": "高",
+            "japanese": "高め"
+          }
         ]
       },
       {
         "name": "刈り上げ",
         "words": [
-          { "chinese": "剷青", "japanese": "刈り上げ（前）" },
-          { "chinese": "唔剷", "japanese": "刈り上げない" },
-          { "chinese": "漸層融入", "japanese": "入れ込む" },
-          { "chinese": "剷兩側", "japanese": "刈り上げ（横）" },
-          { "chinese": "後頸剷青", "japanese": "刈り上げ（後ろ）" },
-          { "chinese": "近似唔剷", "japanese": "刈り上げないくらい" },
-          { "chinese": "剷低", "japanese": "刈り上げ低め" },
-          { "chinese": "剷中", "japanese": "刈り上げ中間" },
-          { "chinese": "剷高", "japanese": "刈り上げ高め" },
-          { "chinese": "剷", "japanese": "刈り上げ" }
+          {
+            "chinese": "剷青",
+            "japanese": "刈り上げ（前）"
+          },
+          {
+            "chinese": "唔剷",
+            "japanese": "刈り上げない"
+          },
+          {
+            "chinese": "漸層融入",
+            "japanese": "入れ込む"
+          },
+          {
+            "chinese": "剷兩側",
+            "japanese": "刈り上げ（横）"
+          },
+          {
+            "chinese": "後頸剷青",
+            "japanese": "刈り上げ（後ろ）"
+          },
+          {
+            "chinese": "近似唔剷",
+            "japanese": "刈り上げないくらい"
+          },
+          {
+            "chinese": "剷低",
+            "japanese": "刈り上げ低め"
+          },
+          {
+            "chinese": "剷中",
+            "japanese": "刈り上げ中間"
+          },
+          {
+            "chinese": "剷高",
+            "japanese": "刈り上げ高め"
+          },
+          {
+            "chinese": "剷",
+            "japanese": "刈り上げ"
+          }
         ]
       },
       {
         "name": "スタイリング",
         "words": [
-          { "chinese": "造型", "japanese": "スタイリング" },
-          { "chinese": "吹髮", "japanese": "ブロー" },
-          { "chinese": "吹乾", "japanese": "乾かす" },
-          { "chinese": "自己乾", "japanese": "自然乾燥" },
-          { "chinese": "分界", "japanese": "分け目" },
-          { "chinese": "中分", "japanese": "センター分け" },
-          { "chinese": "側分", "japanese": "サイド分け" },
-          { "chinese": "向後梳", "japanese": "後ろに流す" },
-          { "chinese": "劉海", "japanese": "前髪" },
-          { "chinese": "層次", "japanese": "レイヤー" },
-          { "chinese": "碎髮", "japanese": "軽くほぐす／動きを出す" },
-          { "chinese": "捲髮", "japanese": "カール" },
-          { "chinese": "直髮", "japanese": "ストレート" },
-          { "chinese": "電棒", "japanese": "カールアイロン" },
-          { "chinese": "直髮夾", "japanese": "ストレートアイロン" },
-          { "chinese": "髮蠟", "japanese": "ワックス" },
-          { "chinese": "髮泥", "japanese": "ヘアクレイ" },
-          { "chinese": "髮膠", "japanese": "ジェル" },
-          { "chinese": "定型噴霧", "japanese": "スプレー" },
-          { "chinese": "油頭", "japanese": "オールバック" },
-          { "chinese": "蓬鬆", "japanese": "ボリューム" },
-          { "chinese": "服貼", "japanese": "落ち着ける／ねかせる" },
-          { "chinese": "濕啲", "japanese": "ウェット寄りの質感" },
-          { "chinese": "乾爽", "japanese": "ドライな質感" },
-          { "chinese": "染髮", "japanese": "カラー" },
-          { "chinese": "電髮", "japanese": "パーマ" },
-          { "chinese": "護理", "japanese": "トリートメント" }
+          {
+            "chinese": "造型",
+            "japanese": "スタイリング"
+          },
+          {
+            "chinese": "吹髮",
+            "japanese": "ブロー"
+          },
+          {
+            "chinese": "吹乾",
+            "japanese": "乾かす"
+          },
+          {
+            "chinese": "自己乾",
+            "japanese": "自然乾燥"
+          },
+          {
+            "chinese": "分界",
+            "japanese": "分け目"
+          },
+          {
+            "chinese": "中分",
+            "japanese": "センター分け"
+          },
+          {
+            "chinese": "側分",
+            "japanese": "サイド分け"
+          },
+          {
+            "chinese": "向後梳",
+            "japanese": "後ろに流す"
+          },
+          {
+            "chinese": "劉海",
+            "japanese": "前髪"
+          },
+          {
+            "chinese": "層次",
+            "japanese": "レイヤー"
+          },
+          {
+            "chinese": "碎髮",
+            "japanese": "軽くほぐす／動きを出す"
+          },
+          {
+            "chinese": "捲髮",
+            "japanese": "カール"
+          },
+          {
+            "chinese": "直髮",
+            "japanese": "ストレート"
+          },
+          {
+            "chinese": "電棒",
+            "japanese": "カールアイロン"
+          },
+          {
+            "chinese": "直髮夾",
+            "japanese": "ストレートアイロン"
+          },
+          {
+            "chinese": "髮蠟",
+            "japanese": "ワックス"
+          },
+          {
+            "chinese": "髮泥",
+            "japanese": "ヘアクレイ"
+          },
+          {
+            "chinese": "髮膠",
+            "japanese": "ジェル"
+          },
+          {
+            "chinese": "定型噴霧",
+            "japanese": "スプレー"
+          },
+          {
+            "chinese": "油頭",
+            "japanese": "オールバック"
+          },
+          {
+            "chinese": "蓬鬆",
+            "japanese": "ボリューム"
+          },
+          {
+            "chinese": "服貼",
+            "japanese": "落ち着ける／ねかせる"
+          },
+          {
+            "chinese": "濕啲",
+            "japanese": "ウェット寄りの質感"
+          },
+          {
+            "chinese": "乾爽",
+            "japanese": "ドライな質感"
+          },
+          {
+            "chinese": "染髮",
+            "japanese": "カラー"
+          },
+          {
+            "chinese": "電髮",
+            "japanese": "パーマ"
+          },
+          {
+            "chinese": "護理",
+            "japanese": "トリートメント"
+          }
         ]
       },
       {
         "name": "会話",
         "words": [
-          { "chinese": "今日想點剪？", "japanese": "今日はどう切りますか？" },
-          { "chinese": "有無相睇下？", "japanese": "写真はありますか？" },
-          { "chinese": "照舊得喇。", "japanese": "いつも通りでいいです" },
-          { "chinese": "我想改短少少。", "japanese": "少し短く変えたいです" },
-          { "chinese": "我想剪短髮。", "japanese": "ショートにしたいです" },
-          { "chinese": "我想剪Bob。", "japanese": "ボブにしたいです" },
-          { "chinese": "兩側剷青得唔得？", "japanese": "ツーブロックでいいですか？" },
-          { "chinese": "唔好剷得太高。", "japanese": "刈り上げは高くしすぎないでください" },
-          { "chinese": "前劉海遮到眼得喇。", "japanese": "前髪は目にかかるくらいで" },
-          { "chinese": "耳仔露出就得。", "japanese": "耳は出るくらいで" },
-          { "chinese": "後頸唔好剷，修短就得。", "japanese": "後ろは刈り上げず、整えるだけで" },
-          { "chinese": "呢度剪短啲得唔得？", "japanese": "ここ、もう少し短くできますか？" },
-          { "chinese": "兩側再薄少少。", "japanese": "横をもう少し薄くしてください" },
-          { "chinese": "夠喇，唔好再短。", "japanese": "もう十分です、これ以上短くしないで" },
-          { "chinese": "可以再短少少。", "japanese": "もう少し短くして大丈夫です" },
-          { "chinese": "鏡照下先。", "japanese": "先に鏡で見てください" },
-          { "chinese": "滿意唔滿意？", "japanese": "大丈夫ですか？" },
-          { "chinese": "得，多謝。", "japanese": "いいです、ありがとう" },
-          { "chinese": "吹乾定自己乾？", "japanese": "乾かしますか、自然乾燥ですか？" },
-          { "chinese": "今日想點造型？", "japanese": "今日はどうセットしますか？" },
-          { "chinese": "吹乾之後整造型得唔得？", "japanese": "乾かしてからセットしていいですか？" },
-          { "chinese": "我想中分。", "japanese": "センター分けにしたいです" },
-          { "chinese": "我想側分。", "japanese": "サイド分けにしたいです" },
-          { "chinese": "向後梳得喇。", "japanese": "後ろに流してください" },
-          { "chinese": "劉海撥去一邊。", "japanese": "前髪は横に流してください" },
-          { "chinese": "我想蓬鬆少少。", "japanese": "少しボリュームがほしいです" },
-          { "chinese": "唔好太服貼。", "japanese": "ぺたんとしすぎないでください" },
-          { "chinese": "用髮蠟定髮泥？", "japanese": "ワックスとクレイ、どちらにしますか？" },
-          { "chinese": "少少髮蠟就得。", "japanese": "ワックスは少しでいいです" },
-          { "chinese": "噴少少定型噴霧得唔得？", "japanese": "スプレーを少しかけていいですか？" },
-          { "chinese": "我想捲一捲。", "japanese": "軽くカールしたいです" },
-          { "chinese": "我想直啲。", "japanese": "ストレート寄りにしたいです" },
-          { "chinese": "唔好太濕，乾爽少少。", "japanese": "ウェットすぎず、ドライ寄りで" },
-          { "chinese": "返屋企點樣自己整？", "japanese": "家ではどうセットすればいいですか？" }
+          {
+            "chinese": "今日想點剪？",
+            "japanese": "今日はどう切りますか？"
+          },
+          {
+            "chinese": "有無相睇下？",
+            "japanese": "写真はありますか？"
+          },
+          {
+            "chinese": "照舊得喇。",
+            "japanese": "いつも通りでいいです"
+          },
+          {
+            "chinese": "我想改短少少。",
+            "japanese": "少し短く変えたいです"
+          },
+          {
+            "chinese": "我想剪短髮。",
+            "japanese": "ショートにしたいです"
+          },
+          {
+            "chinese": "我想剪Bob。",
+            "japanese": "ボブにしたいです"
+          },
+          {
+            "chinese": "兩側剷青得唔得？",
+            "japanese": "ツーブロックでいいですか？"
+          },
+          {
+            "chinese": "唔好剷得太高。",
+            "japanese": "刈り上げは高くしすぎないでください"
+          },
+          {
+            "chinese": "前劉海遮到眼得喇。",
+            "japanese": "前髪は目にかかるくらいで"
+          },
+          {
+            "chinese": "耳仔露出就得。",
+            "japanese": "耳は出るくらいで"
+          },
+          {
+            "chinese": "後頸唔好剷，修短就得。",
+            "japanese": "後ろは刈り上げず、整えるだけで"
+          },
+          {
+            "chinese": "呢度剪短啲得唔得？",
+            "japanese": "ここ、もう少し短くできますか？"
+          },
+          {
+            "chinese": "兩側再薄少少。",
+            "japanese": "横をもう少し薄くしてください"
+          },
+          {
+            "chinese": "夠喇，唔好再短。",
+            "japanese": "もう十分です、これ以上短くしないで"
+          },
+          {
+            "chinese": "可以再短少少。",
+            "japanese": "もう少し短くして大丈夫です"
+          },
+          {
+            "chinese": "鏡照下先。",
+            "japanese": "先に鏡で見てください"
+          },
+          {
+            "chinese": "滿意唔滿意？",
+            "japanese": "大丈夫ですか？"
+          },
+          {
+            "chinese": "得，多謝。",
+            "japanese": "いいです、ありがとう"
+          },
+          {
+            "chinese": "吹乾定自己乾？",
+            "japanese": "乾かしますか、自然乾燥ですか？"
+          },
+          {
+            "chinese": "今日想點造型？",
+            "japanese": "今日はどうセットしますか？"
+          },
+          {
+            "chinese": "吹乾之後整造型得唔得？",
+            "japanese": "乾かしてからセットしていいですか？"
+          },
+          {
+            "chinese": "我想中分。",
+            "japanese": "センター分けにしたいです"
+          },
+          {
+            "chinese": "我想側分。",
+            "japanese": "サイド分けにしたいです"
+          },
+          {
+            "chinese": "向後梳得喇。",
+            "japanese": "後ろに流してください"
+          },
+          {
+            "chinese": "劉海撥去一邊。",
+            "japanese": "前髪は横に流してください"
+          },
+          {
+            "chinese": "我想蓬鬆少少。",
+            "japanese": "少しボリュームがほしいです"
+          },
+          {
+            "chinese": "唔好太服貼。",
+            "japanese": "ぺたんとしすぎないでください"
+          },
+          {
+            "chinese": "用髮蠟定髮泥？",
+            "japanese": "ワックスとクレイ、どちらにしますか？"
+          },
+          {
+            "chinese": "少少髮蠟就得。",
+            "japanese": "ワックスは少しでいいです"
+          },
+          {
+            "chinese": "噴少少定型噴霧得唔得？",
+            "japanese": "スプレーを少しかけていいですか？"
+          },
+          {
+            "chinese": "我想捲一捲。",
+            "japanese": "軽くカールしたいです"
+          },
+          {
+            "chinese": "我想直啲。",
+            "japanese": "ストレート寄りにしたいです"
+          },
+          {
+            "chinese": "唔好太濕，乾爽少少。",
+            "japanese": "ウェットすぎず、ドライ寄りで"
+          },
+          {
+            "chinese": "返屋企點樣自己整？",
+            "japanese": "家ではどうセットすればいいですか？"
+          }
         ]
       }
     ]
@@ -952,7 +1318,7 @@
       },
       {
         "chinese": "走甜",
-        "japanese": "ノンシュガー"
+        "japanese": "砂糖抜き"
       },
       {
         "chinese": "走奶",
@@ -1075,7 +1441,7 @@
         "japanese": "1100ドル"
       },
       {
-        "chinese": "九千七百六蚊",
+        "chinese": "九千八百七十六蚊",
         "japanese": "9876ドル"
       },
       {
@@ -1311,7 +1677,7 @@
         "japanese": "手羽先"
       },
       {
-        "chinese": "西吐司",
+        "chinese": "西多士",
         "japanese": "フレンチトースト"
       },
       {
@@ -1327,7 +1693,7 @@
         "japanese": "フレンチフライ"
       },
       {
-        "chinese": "三明治",
+        "chinese": "三文治",
         "japanese": "サンドイッチ"
       },
       {
@@ -1513,7 +1879,7 @@
         "japanese": "コーヒー砂糖"
       },
       {
-        "chinese": "红醋",
+        "chinese": "紅醋",
         "japanese": "赤酢"
       },
       {
@@ -3238,8 +3604,8 @@
     ]
   },
   {
-    "id": "hong_kong_hospitals_west",
-    "name": "港島西-公立病院",
+    "id": "hospitals",
+    "name": "病院名",
     "words": [
       {
         "chinese": "瑪麗醫院",
@@ -3268,13 +3634,7 @@
       {
         "chinese": "贊育醫院",
         "japanese": "トワイフォー病院"
-      }
-    ]
-  },
-  {
-    "id": "hong_kong_hospitals_east",
-    "name": "港島東-公立病院",
-    "words": [
+      },
       {
         "chinese": "東區尤德夫人那打素醫院",
         "japanese": "パメラ・ユーデ・ネザーソル東区病院"
@@ -3302,13 +3662,7 @@
       {
         "chinese": "長洲醫院",
         "japanese": "チョンチョウ病院"
-      }
-    ]
-  },
-  {
-    "id": "kowloon_central",
-    "name": "九龍中-公立病院",
-    "words": [
+      },
       {
         "chinese": "伊利沙伯醫院",
         "japanese": "クイーンエリザベス病院"
@@ -3352,13 +3706,7 @@
       {
         "chinese": "神經科學專科卓越醫療中心",
         "japanese": "神経科学専門医療センター"
-      }
-    ]
-  },
-  {
-    "id": "kowloon_west",
-    "name": "九龍西-公立病院",
-    "words": [
+      },
       {
         "chinese": "瑪嘉烈醫院",
         "japanese": "クイーンマーガレット病院"
@@ -3378,13 +3726,7 @@
       {
         "chinese": "北大嶼山醫院",
         "japanese": "北ランタオ病院"
-      }
-    ]
-  },
-  {
-    "id": "kowloon_east",
-    "name": "九龍東-公立病院",
-    "words": [
+      },
       {
         "chinese": "基督教聯合醫院",
         "japanese": "ユナイテッドクリスチャン病院"
@@ -3396,13 +3738,7 @@
       {
         "chinese": "靈實醫院",
         "japanese": "ヘイブン・オブ・ホープ病院"
-      }
-    ]
-  },
-  {
-    "id": "new_territories_east",
-    "name": "新界東-公立病院",
-    "words": [
+      },
       {
         "chinese": "威爾斯親王醫院",
         "japanese": "プリンス・オブ・ウェールズ病院"
@@ -3430,13 +3766,7 @@
       {
         "chinese": "白普理寧養中心",
         "japanese": "ブラッドベリーホスピス"
-      }
-    ]
-  },
-  {
-    "id": "new_territories_west",
-    "name": "新界西-公立病院",
-    "words": [
+      },
       {
         "chinese": "屯門醫院",
         "japanese": "トゥンムン病院"
@@ -3456,13 +3786,7 @@
       {
         "chinese": "小欖醫院",
         "japanese": "シウラム病院"
-      }
-    ]
-  },
-  {
-    "id": "hong_kong_private",
-    "name": "香港區-私立醫院",
-    "words": [
+      },
       {
         "chinese": "嘉諾撒醫院",
         "japanese": "カノッサ病院"
@@ -3486,13 +3810,7 @@
       {
         "chinese": "港怡醫院",
         "japanese": "グレンイーグルス病院"
-      }
-    ]
-  },
-  {
-    "id": "kowloon_private",
-    "name": "九龍區-私立醫院",
-    "words": [
+      },
       {
         "chinese": "聖德肋撒醫院",
         "japanese": "セントテレサ病院"
@@ -3508,13 +3826,7 @@
       {
         "chinese": "寶血醫院(明愛)",
         "japanese": "プレシャスブラッド病院（カリタス）"
-      }
-    ]
-  },
-  {
-    "id": "new_territories_private",
-    "name": "新界區-私立醫院",
-    "words": [
+      },
       {
         "chinese": "香港港安醫院－荃灣",
         "japanese": "香港アドベンチスト病院－チュン・ワン"
@@ -3526,13 +3838,7 @@
       {
         "chinese": "香港中文大學醫院",
         "japanese": "香港中文大学病院"
-      }
-    ]
-  },
-  {
-    "id": "chinese_medicine",
-    "name": "中医病院",
-    "words": [
+      },
       {
         "chinese": "香港中醫醫院",
         "japanese": "香港中医病院"
@@ -4054,8 +4360,8 @@
     ]
   },
   {
-    "id": "east_rail_line",
-    "name": "地下鉄駅名-東鐵綫",
+    "id": "mtr_stations",
+    "name": "地下鉄駅名",
     "words": [
       {
         "chinese": "東鐵綫",
@@ -4124,13 +4430,7 @@
       {
         "chinese": "金鐘",
         "japanese": "ガム・ジォン"
-      }
-    ]
-  },
-  {
-    "id": "kwun_tong_line",
-    "name": "地下鉄駅名-觀塘綫",
-    "words": [
+      },
       {
         "chinese": "觀塘綫",
         "japanese": "グーン・トーンライン"
@@ -4176,10 +4476,6 @@
         "japanese": "ロック・フー"
       },
       {
-        "chinese": "九龍塘",
-        "japanese": "ガウ・ロン・トン"
-      },
-      {
         "chinese": "石硤尾",
         "japanese": "セック・ギップ・メイ"
       },
@@ -4202,13 +4498,7 @@
       {
         "chinese": "黃埔",
         "japanese": "ウォン・ポー"
-      }
-    ]
-  },
-  {
-    "id": "tsuen_wan_line",
-    "name": "地下鉄駅名-荃灣綫",
-    "words": [
+      },
       {
         "chinese": "荃灣綫",
         "japanese": "チューン・ワーンライン"
@@ -4250,18 +4540,6 @@
         "japanese": "サム・シェオイ・ボウ"
       },
       {
-        "chinese": "太子",
-        "japanese": "ターイ・ジー"
-      },
-      {
-        "chinese": "旺角",
-        "japanese": "ウォーン・ゴック"
-      },
-      {
-        "chinese": "油麻地",
-        "japanese": "ヤウ・マー・デイ"
-      },
-      {
         "chinese": "佐敦",
         "japanese": "ジェオー・ドン"
       },
@@ -4270,19 +4548,9 @@
         "japanese": "ジーム・サー・チェオイ"
       },
       {
-        "chinese": "金鐘",
-        "japanese": "ガム・ジェオン"
-      },
-      {
         "chinese": "中環",
         "japanese": "ジェオン・ワン"
-      }
-    ]
-  },
-  {
-    "id": "island_line",
-    "name": "地下鉄駅名-港島綫",
-    "words": [
+      },
       {
         "chinese": "港島綫",
         "japanese": "ゴーン・ドウ・ライン"
@@ -4302,14 +4570,6 @@
       {
         "chinese": "上環",
         "japanese": "シェオーン・ワーン"
-      },
-      {
-        "chinese": "中環",
-        "japanese": "ジェオン・ワーン"
-      },
-      {
-        "chinese": "金鐘",
-        "japanese": "ガム・ジェオン"
       },
       {
         "chinese": "灣仔",
@@ -4354,13 +4614,7 @@
       {
         "chinese": "柴灣",
         "japanese": "チャーイ・ワーン"
-      }
-    ]
-  },
-  {
-    "id": "tung_chung_and_airport_lines",
-    "name": "地下鉄駅名-東涌綫/北港島綫/機場快綫",
-    "words": [
+      },
       {
         "chinese": "東涌綫",
         "japanese": "ドン・チョンライン"
@@ -4386,10 +4640,6 @@
         "japanese": "チェン・イー"
       },
       {
-        "chinese": "荔景",
-        "japanese": "ライ・ゲン"
-      },
-      {
         "chinese": "南昌",
         "japanese": "ナーム・チェオーン"
       },
@@ -4408,13 +4658,7 @@
       {
         "chinese": "機場",
         "japanese": "ゲイ・チェオーン"
-      }
-    ]
-  },
-  {
-    "id": "tseung_kwan_o_line",
-    "name": "地下鉄駅名-將軍澳綫",
-    "words": [
+      },
       {
         "chinese": "將軍澳綫",
         "japanese": "ジェオーン・グワン・オウライン"
@@ -4435,28 +4679,6 @@
         "chinese": "將軍澳",
         "japanese": "ジェオーン・グワン・オウ"
       },
-      {
-        "chinese": "調景嶺",
-        "japanese": "ティーウ・ゲーン・レーン"
-      },
-      {
-        "chinese": "油塘",
-        "japanese": "ヤウ・トーン"
-      },
-      {
-        "chinese": "鰂魚涌",
-        "japanese": "ジァッ(ク)ユー・チェオン"
-      },
-      {
-        "chinese": "北角",
-        "japanese": "バック・ゴック"
-      }
-    ]
-  },
-  {
-    "id": "tuenMaLine",
-    "name": "屯馬綫",
-    "words": [
       {
         "chinese": "屯馬綫",
         "japanese": "トゥーン・マーライン"
@@ -4490,16 +4712,8 @@
         "japanese": "サー・ティーン・ワイ"
       },
       {
-        "chinese": "大圍",
-        "japanese": "ダーイ・ワイ"
-      },
-      {
         "chinese": "顯徑",
         "japanese": "ヒーム・ゲン"
-      },
-      {
-        "chinese": "鑽石山",
-        "japanese": "ジューン・セック・サーン"
       },
       {
         "chinese": "啟德",
@@ -4514,28 +4728,12 @@
         "japanese": "トゥ・グァー・ワーン"
       },
       {
-        "chinese": "何文田",
-        "japanese": "ホー・マン・ティーン"
-      },
-      {
-        "chinese": "紅磡",
-        "japanese": "ホン・ハム"
-      },
-      {
         "chinese": "尖東",
         "japanese": "ジーム・ドン"
       },
       {
         "chinese": "柯士甸",
         "japanese": "オー・シー・ディン"
-      },
-      {
-        "chinese": "南昌",
-        "japanese": "ナーム・チェオーン"
-      },
-      {
-        "chinese": "美孚",
-        "japanese": "メイ・フー"
       },
       {
         "chinese": "荃灣西",
@@ -4568,13 +4766,7 @@
       {
         "chinese": "屯門南",
         "japanese": "テューン・ムーン・ナーム"
-      }
-    ]
-  },
-  {
-    "id": "disneySouthNgong",
-    "name": "迪士尼綫/南港島綫/昂坪360",
-    "words": [
+      },
       {
         "chinese": "迪士尼綫",
         "japanese": "ディズニーライン"
@@ -4588,16 +4780,8 @@
         "japanese": "ゴン・ペン360"
       },
       {
-        "chinese": "欣澳",
-        "japanese": "サニー・ベイ"
-      },
-      {
         "chinese": "迪士尼",
         "japanese": "ディズニー"
-      },
-      {
-        "chinese": "金鐘",
-        "japanese": "ガム・ジェオン"
       },
       {
         "chinese": "海洋公園",
@@ -4614,10 +4798,6 @@
       {
         "chinese": "海怡半島",
         "japanese": "ホーイ・イー・ブーン・ドウ"
-      },
-      {
-        "chinese": "東涌",
-        "japanese": "ドン・チョン"
       },
       {
         "chinese": "昂坪",

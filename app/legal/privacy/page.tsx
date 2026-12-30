@@ -15,6 +15,14 @@
  * 詳細な内容は app/legal/terms/page.tsx の privacyContent を参照してください。
  */
 
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: 'プライバシーポリシー',
+  description: 'スラング式カントン語音れんのプライバシーポリシーです。広東語辞書サービスにおける個人情報の取り扱いを説明します。',
+  path: '/legal/privacy',
+});
+
 export default function PrivacyPage() {
   return (
     <main style={{ maxWidth: 900, margin: '0 auto', padding: '2rem 1.5rem' }}>

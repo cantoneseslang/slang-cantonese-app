@@ -15,6 +15,14 @@
  * 詳細な内容は app/legal/terms/page.tsx の tokushoContent を参照してください。
  */
 
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: '特定商取引法に基づく表示',
+  description: 'スラング式カントン語音れんの特定商取引法に基づく表示です。広東語辞書サービスの販売条件を掲載します。',
+  path: '/legal/tokusho',
+});
+
 export default function TokushoPage() {
   return (
     <main style={{ maxWidth: 900, margin: '0 auto', padding: '2rem 1.5rem' }}>

@@ -36,41 +36,63 @@ export async function middleware(request: NextRequest) {
     request.nextUrl.searchParams.get('entry') === 'line' &&
     Boolean((request.nextUrl.searchParams.get('q') || '').trim());
 
+  const pathname = request.nextUrl.pathname;
+  const publicExact = new Set([
+    '/',
+    '/zh-hk',
+    '/sitemap.xml',
+    '/robots.txt',
+    '/opengraph-image',
+    '/manifest.webmanifest',
+    '/icon.png',
+    '/apple-touch-icon.png',
+    '/about',
+    '/faq',
+    '/cantonese',
+    '/contact',
+    '/support',
+    '/updates',
+  ]);
+
   // ログインページ、認証関連ページ、APIルートは認証不要
   // 注意: /api/stripe/* の一部は認証が必要だが、get-eventは管理者用のため認証不要（後で認証チェックを追加）
-  if (request.nextUrl.pathname.startsWith('/login') || 
-      request.nextUrl.pathname.startsWith('/auth') ||
-      request.nextUrl.pathname.startsWith('/api/auth') ||
-      request.nextUrl.pathname.startsWith('/api/webhooks') || // Webhookエンドポイントは認証不要（Stripeから呼ばれる）
-      request.nextUrl.pathname.startsWith('/api/stripe/get-event') || // イベント詳細取得（管理者用、後で認証チェックを追加）
-      request.nextUrl.pathname.startsWith('/api/contact') ||
-      request.nextUrl.pathname.startsWith('/api/translate') ||
-      request.nextUrl.pathname.startsWith('/api/health-check') || // ヘルスチェックエンドポイントも認証不要
-      request.nextUrl.pathname.startsWith('/api/test') || // テストエンドポイントも認証不要
-      request.nextUrl.pathname.startsWith('/api/') || // APIは各ルートで認証する（307だと保存成功に見える）
-      request.nextUrl.pathname.startsWith('/_next') ||
-      request.nextUrl.pathname.startsWith('/slang-kana') ||
-      request.nextUrl.pathname.startsWith('/listen') ||
+  if (pathname.startsWith('/login') || 
+      pathname.startsWith('/auth') ||
+      pathname.startsWith('/api/auth') ||
+      pathname.startsWith('/api/webhooks') || // Webhookエンドポイントは認証不要（Stripeから呼ばれる）
+      pathname.startsWith('/api/stripe/get-event') || // イベント詳細取得（管理者用、後で認証チェックを追加）
+      pathname.startsWith('/api/contact') ||
+      pathname.startsWith('/api/translate') ||
+      pathname.startsWith('/api/health-check') || // ヘルスチェックエンドポイントも認証不要
+      pathname.startsWith('/api/test') || // テストエンドポイントも認証不要
+      pathname.startsWith('/api/') || // APIは各ルートで認証する（307だと保存成功に見える）
+      pathname.startsWith('/_next') ||
+      pathname.startsWith('/slang-kana') ||
+      pathname.startsWith('/listen') ||
+      pathname.startsWith('/learn') ||
+      pathname.startsWith('/quiz') ||
+      pathname.startsWith('/ranking') ||
+      pathname.startsWith('/diagnostic') ||
+      pathname.startsWith('/words') ||
+      pathname.startsWith('/lists') ||
+      pathname.startsWith('/articles') ||
+      pathname.startsWith('/teachers') ||
+      pathname.startsWith('/dashboard') ||
+      pathname.startsWith('/legal/') ||
+      publicExact.has(pathname) ||
       lineLookup ||
-      request.nextUrl.pathname === '/slang-dict.json' ||
-      (process.env.NODE_ENV === 'development' && request.nextUrl.pathname.startsWith('/dev-audio-player'))) {
+      pathname === '/slang-dict.json' ||
+      pathname === '/slang-word-readings.json' ||
+      (process.env.NODE_ENV === 'development' && pathname.startsWith('/dev-audio-player')) ||
+      (process.env.NODE_ENV === 'development' && pathname.startsWith('/dev-mail-preview'))) {
     return supabaseResponse
   }
 
-  // テスト環境では認証を完全にスキップ
-  // PlaywrightのUser-Agent、またはテスト用ヘッダー、または環境変数で検出
-  const userAgent = request.headers.get('user-agent') || '';
-  const isTestMode = userAgent.includes('Playwright') ||
-                     userAgent.includes('HeadlessChrome') ||
-                     request.headers.get('x-test-mode') === 'true' ||
-                     process.env.TEST_MODE === 'true' ||
-                     process.env.NODE_ENV === 'test';
-  
-  // テストモードの場合は認証を完全にスキップ
-  if (isTestMode) {
-    return supabaseResponse;
+  // ローカルはログインを飛ばしてメイン画面を出す。本番はヘッダや User-Agent では飛ばさない。
+  if (process.env.NODE_ENV === 'development') {
+    return supabaseResponse
   }
-  
+
   // 未認証の場合はログインページにリダイレクト
   if (!user) {
     const url = request.nextUrl.clone()
@@ -104,6 +126,6 @@ export const config = {
      * - favicon.ico (favicon file)
      * - public folder
      */
-    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp)$).*)',
+    '/((?!_next/static|_next/image|favicon.ico|.*\\.(?:svg|png|jpg|jpeg|gif|webp|xml|txt|webmanifest|ico)$).*)',
   ],
 }

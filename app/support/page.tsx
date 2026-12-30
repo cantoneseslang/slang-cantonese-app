@@ -12,6 +12,14 @@
  * このファイルを簡易版に戻したり、内容を削除しないでください。
  */
 
+import { pageMetadata } from '@/lib/seo';
+
+export const metadata = pageMetadata({
+  title: '広東語辞書のサポート',
+  description: 'スラング式カントン語音れんのサポート案内です。広東語辞書の使い方や不具合の連絡先を確認できます。',
+  path: '/support',
+});
+
 export default function SupportPage() {
   return (
     <div style={{ padding: '2rem', maxWidth: '800px', margin: '0 auto' }}>
