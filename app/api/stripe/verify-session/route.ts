@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { createClient } from '@supabase/supabase-js';
+import { createClient as createServerClient } from '@/lib/supabase/server';
+import { logSecurityEvent } from '@/lib/security-log';
 
 // ビルド時に環境変数が設定されていない場合でもエラーにならないようにする
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
@@ -13,6 +15,21 @@ const supabaseServiceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY!;
 
 export async function POST(request: NextRequest) {
   try {
+    const server = await createServerClient();
+    const { data: { user: sessionUser } } = await server.auth.getUser();
+    if (!sessionUser) {
+      await logSecurityEvent({
+        request,
+        eventType: 'unauthorized_api_access',
+        severity: 'warn',
+        detail: { reason: 'unauthenticated_verify_session' },
+      });
+      return NextResponse.json(
+        { error: 'ログインが必要です' },
+        { status: 401 }
+      );
+    }
+
     if (!stripe) {
       return NextResponse.json(
         { error: 'Stripe is not configured' },
@@ -64,6 +81,21 @@ export async function POST(request: NextRequest) {
       return NextResponse.json(
         { error: 'Missing metadata in session' },
         { status: 400 }
+      );
+    }
+
+    if (userId !== sessionUser.id) {
+      await logSecurityEvent({
+        request,
+        eventType: 'unauthorized_api_access',
+        severity: 'critical',
+        userId: sessionUser.id,
+        identifier: sessionUser.email,
+        detail: { reason: 'verify_session_userid_mismatch', sessionId: session.id, targetUserId: userId },
+      });
+      return NextResponse.json(
+        { error: 'Forbidden' },
+        { status: 403 }
       );
     }
 

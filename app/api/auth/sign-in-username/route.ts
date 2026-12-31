@@ -1,6 +1,7 @@
 import { createClient } from '@supabase/supabase-js';
 import { NextRequest, NextResponse } from 'next/server';
 import { findEmailByUsername } from '@/lib/username-directory';
+import { logSecurityEvent } from '@/lib/security-log';
 
 const NOT_FOUND = 'ユーザーネームまたはメールアドレスが見つかりません';
 
@@ -31,6 +32,13 @@ export async function POST(request: NextRequest) {
 
     const email = await findEmailByUsername(username);
     if (!email) {
+      await logSecurityEvent({
+        request,
+        eventType: 'login_failed',
+        severity: 'warn',
+        identifier: username,
+        detail: { method: 'username_password', reason: 'username_not_found' },
+      });
       return NextResponse.json({ error: NOT_FOUND }, { status: 404 });
     }
 
@@ -39,6 +47,13 @@ export async function POST(request: NextRequest) {
     });
     const { data, error } = await supabase.auth.signInWithPassword({ email, password });
     if (error || !data.session) {
+      await logSecurityEvent({
+        request,
+        eventType: 'login_failed',
+        severity: 'warn',
+        identifier: username,
+        detail: { method: 'username_password', reason: error?.message || 'invalid_password' },
+      });
       return NextResponse.json(
         { error: publicAuthError(error?.message || 'ログインに失敗しました') },
         { status: 401 }

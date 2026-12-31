@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;800&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=rec-hint-01" />
+    <link rel="stylesheet" href="styles.css?v=quota-01" />
   </head>
   <body>
     <header class="app-header">
@@ -21,6 +21,10 @@
         </div>
       </a>
       <div class="toolbar">
+        <div id="quotaBanner" class="quota-banner" hidden>
+          <span id="quotaBannerText" class="quota-banner-text"></span>
+          <button id="btnQuotaUpgrade" class="quota-upgrade-chip" type="button" hidden>有料プラン</button>
+        </div>
         <a href="/pronunciation" class="button" style="text-decoration:none;">← 説明ページ</a>
         <a href="/" class="button" style="text-decoration:none;">辞書トップ</a>
       </div>
@@ -142,6 +146,25 @@
       <div class="site-footer-copy">© 2024 LIFESUPPORT(HK)  All Right Reserved.</div>
     </footer>
 
+    <div id="upgradeModal" class="upgrade-modal" hidden role="dialog" aria-modal="true" aria-labelledby="upgradeModalTitle">
+      <div class="upgrade-modal-card">
+        <div class="upgrade-modal-badge">会員プランのご案内</div>
+        <h2 id="upgradeModalTitle" class="upgrade-modal-title">本日の無料回数に達しました</h2>
+        <p id="upgradeModalDesc" class="upgrade-modal-desc">
+          ブロンズ会員（無料）は1日5回まで発音チェックをご利用いただけます。有料プランなら発音チェックも10項目連続テストも無制限になります。
+        </p>
+        <div class="upgrade-modal-actions">
+          <a id="upgradeSilverLink" href="/?open=pricing&plan=subscription" class="upgrade-btn upgrade-btn-silver">
+            🥈 シルバー会員（月額 ¥1,980）で無制限にする
+          </a>
+          <a id="upgradeGoldLink" href="/?open=pricing&plan=lifetime" class="upgrade-btn upgrade-btn-gold">
+            🏆 ゴールド会員（年額 ¥19,800）を見る
+          </a>
+          <button id="btnCloseUpgradeModal" class="upgrade-btn-close" type="button">閉じる</button>
+        </div>
+      </div>
+    </div>
+
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
@@ -151,7 +174,7 @@
     <script src="practiceData.js?v=sak1-fix-01"></script>
     <script src="lib/katakana.js"></script>
     <script src="frozen/tone-heights.js"></script>
-    <script src="app.js?v=tone-yellow-green-01"></script>
+    <script src="app.js?v=quota-01"></script>
     <script src="camera-mode.js"></script>
     <script src="frozen/red-contour.js"></script>
     <script src="frozen/guard.js"></script>

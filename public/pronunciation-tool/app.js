@@ -142,6 +142,166 @@ let currentPracticeWord = null;
 let referenceDrawWord = null;
 const CANTONESE_TONE_STORE_KEY = "cantoneseToneCache_v1";
 
+const pronunciationQuota = {
+  enabled: false,
+  isPaid: true,
+  allowed: true,
+  testAllowed: true,
+  remaining: -1,
+  dailyCount: 0,
+  dailyLimit: 5,
+  membershipType: "free"
+};
+
+function renderQuotaBanner() {
+  if (typeof document === "undefined") {
+    return;
+  }
+  const banner = document.getElementById("quotaBanner");
+  const textEl = document.getElementById("quotaBannerText");
+  const btnEl = document.getElementById("btnQuotaUpgrade");
+  if (!banner || !textEl) {
+    return;
+  }
+  if (!pronunciationQuota.enabled) {
+    banner.hidden = true;
+    return;
+  }
+  banner.hidden = false;
+  banner.classList.toggle("is-paid", Boolean(pronunciationQuota.isPaid));
+  banner.classList.toggle("is-limit", !pronunciationQuota.isPaid && !pronunciationQuota.allowed);
+  if (pronunciationQuota.isPaid) {
+    const label = pronunciationQuota.membershipType === "lifetime" ? "🏆 ゴールド会員" : "🥈 シルバー会員";
+    textEl.textContent = `${label}：無制限`;
+    if (btnEl) {
+      btnEl.hidden = true;
+    }
+  } else {
+    textEl.textContent = `🥉 ブロンズ会員：本日あと ${pronunciationQuota.remaining} / ${pronunciationQuota.dailyLimit} 回`;
+    if (btnEl) {
+      btnEl.hidden = false;
+    }
+  }
+}
+
+function openUpgradeModal(reason) {
+  if (typeof document === "undefined") {
+    return;
+  }
+  const modal = document.getElementById("upgradeModal");
+  const titleEl = document.getElementById("upgradeModalTitle");
+  const descEl = document.getElementById("upgradeModalDesc");
+  if (!modal) {
+    window.location.href = "/?open=pricing&plan=subscription";
+    return;
+  }
+  if (reason === "test_paid_only") {
+    if (titleEl) titleEl.textContent = "10項目テストは有料会員限定です";
+    if (descEl) {
+      descEl.textContent = "シルバー会員（月額 ¥1,980）またはゴールド会員（年額 ¥19,800）にアップグレードすると、10項目連続テストも通常の発音チェックも無制限でお使いいただけます。";
+    }
+  } else {
+    if (titleEl) titleEl.textContent = "本日の無料発音チェック（5回）に達しました";
+    if (descEl) {
+      descEl.textContent = "ブロンズ会員（無料）は1日5回まで練習できます（毎日0時にリセット）。シルバー・ゴールド会員なら発音チェックも10項目連続テストも無制限です。";
+    }
+  }
+  modal.hidden = false;
+}
+
+function closeUpgradeModal() {
+  if (typeof document === "undefined") {
+    return;
+  }
+  const modal = document.getElementById("upgradeModal");
+  if (modal) {
+    modal.hidden = true;
+  }
+}
+
+function applyQuotaPayload(data) {
+  if (!data || typeof data !== "object") {
+    return;
+  }
+  pronunciationQuota.enabled = true;
+  pronunciationQuota.isPaid = Boolean(data.isPaid);
+  pronunciationQuota.allowed = data.allowed !== false;
+  pronunciationQuota.testAllowed = Boolean(data.testAllowed);
+  pronunciationQuota.remaining = typeof data.remaining === "number" ? data.remaining : -1;
+  pronunciationQuota.dailyCount = typeof data.dailyCount === "number" ? data.dailyCount : 0;
+  pronunciationQuota.dailyLimit = typeof data.dailyLimit === "number" && data.dailyLimit > 0 ? data.dailyLimit : 5;
+  pronunciationQuota.membershipType = String(data.membershipType || "free");
+  renderQuotaBanner();
+}
+
+async function initPronunciationQuota() {
+  if (typeof window === "undefined" || typeof fetch !== "function") {
+    return;
+  }
+  const loc = window.location;
+  if (!loc || loc.protocol === "file:" || loc.port === "8000") {
+    return;
+  }
+  try {
+    const closeBtn = document.getElementById("btnCloseUpgradeModal");
+    if (closeBtn) {
+      closeBtn.onclick = closeUpgradeModal;
+    }
+    const modal = document.getElementById("upgradeModal");
+    if (modal) {
+      modal.onclick = (event) => {
+        if (event.target === modal) closeUpgradeModal();
+      };
+    }
+    const upgradeChip = document.getElementById("btnQuotaUpgrade");
+    if (upgradeChip) {
+      upgradeChip.onclick = () => openUpgradeModal("daily_limit");
+    }
+    const res = await fetch("/api/pronunciation/quota", { credentials: "same-origin" });
+    if (res.status === 401) {
+      window.location.replace(`/login?redirect=${encodeURIComponent(loc.pathname + loc.search)}`);
+      return;
+    }
+    if (!res.ok) {
+      return;
+    }
+    const data = await res.json();
+    if (data && data.devBypass) {
+      return;
+    }
+    applyQuotaPayload(data);
+  } catch (err) {
+    /* ignore in offline/local preview */
+  }
+}
+
+async function recordPronunciationUsage(payload) {
+  if (!pronunciationQuota.enabled || typeof fetch !== "function") {
+    return;
+  }
+  try {
+    const res = await fetch("/api/pronunciation/quota", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      credentials: "same-origin",
+      body: JSON.stringify(payload || {})
+    });
+    if (res.status === 401) {
+      window.location.replace(`/login?redirect=${encodeURIComponent(window.location.pathname)}`);
+      return;
+    }
+    const data = await res.json().catch(() => null);
+    if (data) {
+      applyQuotaPayload(data);
+    }
+    if (res.status === 403) {
+      openUpgradeModal((data && data.reason) || "daily_limit");
+    }
+  } catch (err) {
+    /* noop */
+  }
+}
+
 const testMode = {
   active: false,
   running: false,
@@ -302,6 +462,10 @@ function exitTestMode(options) {
 }
 
 function enterTestMode(rowKind) {
+  if (pronunciationQuota.enabled && !pronunciationQuota.testAllowed) {
+    openUpgradeModal("test_paid_only");
+    return;
+  }
   const groups = getActivePracticeGroups();
   const targetIdx = resolveTestTargetGroupIndex(rowKind);
   if (targetIdx < 0 || !groups[targetIdx] || !groups[targetIdx].words || !groups[targetIdx].words.length) {
@@ -405,6 +569,15 @@ function finishTestMode() {
   }
   log(`テスト終了: ${summary.score}点（バッチリ:${summary.matchCount} おしい:${summary.closeCount} 直し:${summary.missCount}） 所要:${formatTestDuration(testMode.elapsedMs)}`);
   playQuizVerdictSfx(summary.score >= 70 ? "match" : "miss");
+  void recordPronunciationUsage({
+    action: "test_complete",
+    language: currentLanguage,
+    mode: "test",
+    targetText: testMode.rowKind || "test",
+    passed: summary.score >= 70,
+    score: summary.score,
+    durationMs: Math.round(testMode.elapsedMs)
+  });
 }
 
 function handleTestRecordingOutcome(resultObj) {
@@ -8051,6 +8224,18 @@ async function applyRecordingPitch(primary, fallback, options) {
     }
     if (testMode.active && testMode.running) {
       handleTestRecordingOutcome(evaluatedResult);
+    } else if (!testMode.active) {
+      const verdictVal = (evaluatedResult && evaluatedResult.verdict) || "miss";
+      const targetHanzi = (recWord && recWord.hanzi) || "";
+      const checkMode = (typeof getWordTones === "function" && recWord && getWordTones(recWord).length >= 2) ? "double" : "single";
+      void recordPronunciationUsage({
+        action: "check",
+        language: currentLanguage,
+        mode: checkMode,
+        targetText: targetHanzi,
+        passed: verdictVal === "match",
+        score: verdictVal === "match" ? 100 : (verdictVal === "close" ? 50 : 0)
+      });
     }
   } catch (error) {
     el.status.textContent = "完了";
@@ -8098,7 +8283,15 @@ async function startBtn() {
   }
   await armQuizVerdictSfx();
   if (testMode.active) {
+    if (pronunciationQuota.enabled && !pronunciationQuota.testAllowed) {
+      openUpgradeModal("test_paid_only");
+      return;
+    }
     startTestRun();
+    return;
+  }
+  if (pronunciationQuota.enabled && !pronunciationQuota.allowed) {
+    openUpgradeModal("daily_limit");
     return;
   }
   startRecording();
@@ -9480,6 +9673,11 @@ if (el.btnMandarin) {
 })();
 
 if (typeof document !== "undefined" && document.fonts) {
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => { void initPronunciationQuota(); });
+  } else {
+    void initPronunciationQuota();
+  }
   const redrawForRoundedFonts = () => {
     if (typeof dographs === "function") {
       dographs();

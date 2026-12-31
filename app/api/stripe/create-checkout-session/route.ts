@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
 import { createClient } from '@supabase/supabase-js';
+import { createClient as createServerClient } from '@/lib/supabase/server';
+import { logSecurityEvent } from '@/lib/security-log';
 
 // ビルド時に環境変数が設定されていない場合でもエラーにならないようにする
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
@@ -19,6 +21,21 @@ export async function POST(request: NextRequest) {
   let currency: string | undefined;
   
   try {
+    const server = await createServerClient();
+    const { data: { user: sessionUser } } = await server.auth.getUser();
+    if (!sessionUser) {
+      await logSecurityEvent({
+        request,
+        eventType: 'unauthorized_api_access',
+        severity: 'warn',
+        detail: { reason: 'unauthenticated_checkout' },
+      });
+      return NextResponse.json(
+        { error: 'ログインが必要です' },
+        { status: 401 }
+      );
+    }
+
     // 環境変数の確認
     if (!stripe) {
       console.error('STRIPE_SECRET_KEY is not set');
@@ -31,8 +48,23 @@ export async function POST(request: NextRequest) {
     const body = await request.json();
     plan = body.plan;
     currency = body.currency || 'jpy';
-    const userId = body.userId;
+    const userId = body.userId || sessionUser.id;
     const couponCode = body.couponCode;
+
+    if (userId !== sessionUser.id) {
+      await logSecurityEvent({
+        request,
+        eventType: 'unauthorized_api_access',
+        severity: 'critical',
+        userId: sessionUser.id,
+        identifier: sessionUser.email,
+        detail: { reason: 'checkout_userid_mismatch', targetUserId: userId },
+      });
+      return NextResponse.json(
+        { error: '本人アカウントでのみ決済できます' },
+        { status: 403 }
+      );
+    }
 
     if (!plan || !userId) {
       return NextResponse.json(

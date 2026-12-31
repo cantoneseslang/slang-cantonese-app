@@ -1,5 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import Stripe from 'stripe';
+import { createClient } from '@/lib/supabase/server';
+import { isAdminUser, logSecurityEvent } from '@/lib/security-log';
 
 // ビルド時に環境変数が設定されていない場合でもエラーにならないようにする
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
@@ -9,6 +11,29 @@ const stripe = stripeSecretKey ? new Stripe(stripeSecretKey, {
 
 export async function GET(request: NextRequest) {
   try {
+    const supabase = await createClient();
+    const { data: { user } } = await supabase.auth.getUser();
+    if (!user) {
+      await logSecurityEvent({
+        request,
+        eventType: 'unauthorized_api_access',
+        severity: 'warn',
+        detail: { reason: 'unauthenticated_stripe_get_event' },
+      });
+      return NextResponse.json({ error: 'Not authenticated' }, { status: 401 });
+    }
+    if (!isAdminUser(user)) {
+      await logSecurityEvent({
+        request,
+        eventType: 'unauthorized_admin_access',
+        severity: 'critical',
+        userId: user.id,
+        identifier: user.email,
+        detail: { reason: 'non_admin_stripe_get_event' },
+      });
+      return NextResponse.json({ error: 'Not authorized' }, { status: 403 });
+    }
+
     if (!stripe) {
       return NextResponse.json(
         { error: 'Stripe is not configured' },

@@ -328,7 +328,17 @@ function LoginForm() {
           error = retry.error;
         }
 
-        if (error) throw error;
+        if (error) {
+          fetch('/api/auth/login-event', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              identifier: loginEmail,
+              reason: error.message || 'invalid_credentials',
+            }),
+          }).catch(() => {});
+          throw error;
+        }
 
         if (data.user) {
           // リダイレクト先がある場合はそこに、なければホームに

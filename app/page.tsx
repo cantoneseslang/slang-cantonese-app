@@ -6018,13 +6018,33 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
   useEffect(() => {
     if (interpreterOpened.current) return;
     const params = new URLSearchParams(window.location.search);
-    if (params.get('open') !== 'interpreter') return;
-    interpreterOpened.current = true;
-    enterHiddenMode();
-    params.delete('open');
-    const next = params.toString();
-    router.replace(next ? `/?${next}` : '/', { scroll: false });
-  }, [router]);
+    const openTarget = params.get('open');
+    if (openTarget === 'interpreter') {
+      interpreterOpened.current = true;
+      enterHiddenMode();
+      params.delete('open');
+      const next = params.toString();
+      router.replace(next ? `/?${next}` : '/', { scroll: false });
+      return;
+    }
+    if (openTarget === 'pricing') {
+      if (!authChecked) return;
+      interpreterOpened.current = true;
+      const requestedPlan = params.get('plan') === 'lifetime' ? 'lifetime' : 'subscription';
+      if (!user) {
+        router.push(`/login?redirect=${encodeURIComponent(`/?open=pricing&plan=${requestedPlan}`)}`);
+        return;
+      }
+      setIsDowngrade(false);
+      setSelectedPlan(requestedPlan);
+      setUpgradeNotice('発音チェックを無制限＆テストモードも使い放題にするには有料プランをお選びください。');
+      setShowPricingModal(true);
+      params.delete('open');
+      params.delete('plan');
+      const next = params.toString();
+      router.replace(next ? `/?${next}` : '/', { scroll: false });
+    }
+  }, [router, authChecked, user]);
 
   const lineEntryStarted = useRef(false);
   const preserveLineEntry = useRef(false);
@@ -10469,7 +10489,7 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                       ? '0 2px 4px rgba(0,0,0,0.1)' 
                       : '0 2px 4px rgba(255,215,0,0.3)'
                   }}>
-                    {selectedPlan === 'free' ? '無料' : selectedPlan === 'subscription' ? '¥980' : '¥9,800'}
+                    {selectedPlan === 'free' ? '無料' : selectedPlan === 'subscription' ? (selectedCurrency === 'hkd' ? 'HK$100' : '¥1,980') : (selectedCurrency === 'hkd' ? 'HK$1,000' : '¥19,800')}
                   </div>
                   <div style={{
                     fontSize: '1rem',
@@ -10477,10 +10497,10 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                     marginTop: '0.5rem'
                   }}>
                     {selectedPlan === 'free' 
-                      ? '（お気に入り6個まで）' 
+                      ? '（お気に入り6個・発音チェック1日5回まで）' 
                       : selectedPlan === 'subscription' 
                       ? '月額（自動更新）' 
-                      : '買い切り（永久使用）'}
+                      : '年額（自動更新）'}
                   </div>
                 </div>
 
@@ -10498,10 +10518,8 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                     margin: 0
                   }}>
                     {(selectedPlan === 'free' 
-                      ? ['基本カテゴリーの単語へアクセス', 'お気に入り6個まで', '発音チェックゲーム']
-                      : selectedPlan === 'subscription'
-                      ? ['お気に入り無制限', 'モード切り替え (ノーマルモード・学習)', 'note 教科書自動更新', 'テキストOCR', '発音チェック', '発音チェックゲーム', '全カテゴリーの単語へアクセス', '音声速度調整', '広告なし']
-                      : ['お気に入り無制限', 'モード切り替え (ノーマルモード・学習)', 'note 教科書自動更新', 'テキストOCR', '発音チェック', '発音チェックゲーム', '全カテゴリーの単語へアクセス', '音声速度調整', '広告なし']
+                      ? ['基本カテゴリーの単語へアクセス', 'お気に入り6個まで', '発音チェック 1日5回まで（テスト不可）', '発音チェックゲーム']
+                      : ['お気に入り無制限', '発音チェック・10項目テスト 無制限', 'モード切り替え (ノーマルモード・学習)', 'note 教科書自動更新', 'テキストOCR', '発音チェックゲーム', '全カテゴリーの単語へアクセス', '音声速度調整', '広告なし']
                     ).map((benefit, idx) => (
                       <li key={idx} style={{
                         display: 'flex',
@@ -10648,10 +10666,10 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                   color: '#9ca3af'
                 }}>
                   {selectedPlan === 'free'
-                    ? 'お気に入りは6個までに制限されます'
+                    ? 'お気に入りは6個まで・発音チェックは1日5回までです'
                     : selectedPlan === 'subscription' 
                     ? 'いつでもキャンセル可能です' 
-                    : '一度のお支払いで永久に使用できます'}
+                    : '年間一括でお得にご利用いただけます'}
                 </div>
               </div>
             </div>

@@ -2,6 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 import { createClient } from '@/lib/supabase/server';
 import { createClient as createAdminClient } from '@supabase/supabase-js';
 import Stripe from 'stripe';
+import { isAdminUser, logSecurityEvent } from '@/lib/security-log';
 
 // ビルド時に環境変数が設定されていない場合でもエラーにならないようにする
 const stripeSecretKey = process.env.STRIPE_SECRET_KEY;
@@ -15,12 +16,12 @@ export async function GET(request: NextRequest) {
     const { data: { user } } = await supabase.auth.getUser();
     
     if (!user) {
+      await logSecurityEvent({ request, eventType: 'unauthorized_admin_access', severity: 'warn', detail: { reason: 'unauthenticated_admin_analytics' } });
       return NextResponse.json({ success: false, error: 'Not authenticated' }, { status: 401 });
     }
 
-    // 管理者チェック
-    const adminEmails = ['bestinksalesman@gmail.com'];
-    if (!adminEmails.includes(user.email || '')) {
+    if (!isAdminUser(user)) {
+      await logSecurityEvent({ request, eventType: 'unauthorized_admin_access', severity: 'critical', userId: user.id, identifier: user.email, detail: { reason: 'non_admin_analytics' } });
       return NextResponse.json({ success: false, error: 'Not authorized' }, { status: 403 });
     }
 

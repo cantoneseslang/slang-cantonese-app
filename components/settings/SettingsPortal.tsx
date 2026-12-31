@@ -216,7 +216,7 @@ const SettingsPortal: React.FC<SettingsPortalProps> = ({
           color: '#6b7280',
           fontWeight: '700'
         }}>
-          {type === 'subscription' ? '¥980/月' : '¥9,800'}
+          {type === 'subscription' ? '¥1,980/月' : '¥19,800/年'}
         </span>
       )}
     </button>
@@ -985,14 +985,14 @@ const SettingsPortal: React.FC<SettingsPortalProps> = ({
                               borderBottom: '1px solid #e5e7eb',
                               color: '#6b7280',
                               fontWeight: '600'
-                            }}>¥980/月</td>
+                            }}>¥1,980/月</td>
                             <td style={{
                               padding: '0.75rem',
                               textAlign: 'center',
                               borderBottom: '1px solid #e5e7eb',
                               color: '#d97706',
                               fontWeight: '600'
-                            }}>¥9,800</td>
+                            }}>¥19,800/年</td>
                           </tr>
                           <tr style={{ backgroundColor: '#f9fafb' }}>
                             <td style={{
@@ -1561,8 +1561,8 @@ const SettingsPortal: React.FC<SettingsPortalProps> = ({
                     margin: 0
                   }}>
                     {(selectedPlan === 'free' 
-                      ? ['基本カテゴリーの単語へアクセス', 'お気に入り登録 6個まで保存', 'ノーマルモードのみ', 'OCR→音声生成1000文字/10回まで', '通訳100回まで']
-                      : ['お気に入り登録 無制限', 'ノーマル/学習モード切り替え 可能', 'note 教科書の自動追加', 'OCR→音声生成 無制限', '全カテゴリーの単語にアクセス', '音声速度調整 可能（0.5x〜2.0x）', '通訳回数 無制限']
+                      ? ['基本カテゴリーの単語へアクセス', 'お気に入り登録 6個まで保存', '発音チェック 1日5回まで（テスト不可）', 'ノーマルモードのみ', 'OCR→音声生成1000文字/10回まで', '通訳100回まで']
+                      : ['お気に入り登録 無制限', '発音チェック・10項目テスト 無制限', 'ノーマル/学習モード切り替え 可能', 'note 教科書の自動追加', 'OCR→音声生成 無制限', '全カテゴリーの単語にアクセス', '音声速度調整 可能（0.5x〜2.0x）', '通訳回数 無制限']
                     ).map((benefit, idx) => (
                       <li key={benefit} style={{
                         display: 'flex',

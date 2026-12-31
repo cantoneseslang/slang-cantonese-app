@@ -254,6 +254,87 @@ export default function AdminPage() {
   const [confirmReadings, setConfirmReadings] = useState('');
   const [confirmJapanese, setConfirmJapanese] = useState('');
   const [confirmReviewId, setConfirmReviewId] = useState('');
+  const [pronAnalytics, setPronAnalytics] = useState<{
+    tableMissing: boolean;
+    summary: { totalChecks: number; todayChecks: number; totalTests: number; avgTestScore: number | null; activeUsers: number; passRate: number | null };
+    daily: Array<{ day: string; checks: number; tests: number; cumulative: number }>;
+    users: Array<{
+      user_id: string;
+      email: string;
+      membership_type: string;
+      checks_total: number;
+      checks_today: number;
+      cantonese_1_count: number;
+      cantonese_2_count: number;
+      mandarin_count: number;
+      pass_rate: number | null;
+      tests_completed: number;
+      avg_score: number | null;
+      best_score: number | null;
+      avg_duration_ms: number | null;
+      last_used_at: string | null;
+    }>;
+  }>({
+    tableMissing: false,
+    summary: { totalChecks: 0, todayChecks: 0, totalTests: 0, avgTestScore: null, activeUsers: 0, passRate: null },
+    daily: [],
+    users: [],
+  });
+  const [pronLoading, setPronLoading] = useState(false);
+  const [pronError, setPronError] = useState<string | null>(null);
+  const [pronListLimit, setPronListLimit] = useState(LIST_PAGE_SIZE);
+  const [securityStats, setSecurityStats] = useState<{
+    tableMissing: boolean;
+    posture: {
+      turnstileConfigured: boolean;
+      stripeWebhookProtected: boolean;
+      cancelOwnershipProtected: boolean;
+      pronunciationLoginRequired: boolean;
+      cronSecretConfigured: boolean;
+    };
+    summary: {
+      last24hTotal: number;
+      last7dTotal: number;
+      loginFailed24h: number;
+      turnstileFailed24h: number;
+      unauthorizedAdmin24h: number;
+      unauthorizedApi24h: number;
+      quotaLimitHit24h: number;
+    };
+    topIps: Array<{ ip_address: string; count: number; critical_count: number; last_seen: string; types: string[] }>;
+    recentEvents: Array<{
+      id: string;
+      event_type: string;
+      severity: 'info' | 'warn' | 'critical';
+      identifier: string | null;
+      ip_address: string;
+      path: string;
+      detail: Record<string, unknown>;
+      created_at: string;
+    }>;
+  }>({
+    tableMissing: false,
+    posture: {
+      turnstileConfigured: false,
+      stripeWebhookProtected: true,
+      cancelOwnershipProtected: true,
+      pronunciationLoginRequired: true,
+      cronSecretConfigured: true,
+    },
+    summary: {
+      last24hTotal: 0,
+      last7dTotal: 0,
+      loginFailed24h: 0,
+      turnstileFailed24h: 0,
+      unauthorizedAdmin24h: 0,
+      unauthorizedApi24h: 0,
+      quotaLimitHit24h: 0,
+    },
+    topIps: [],
+    recentEvents: [],
+  });
+  const [securityLoading, setSecurityLoading] = useState(false);
+  const [securityError, setSecurityError] = useState<string | null>(null);
 
   useEffect(() => {
     checkAdminAccess();
@@ -290,9 +371,58 @@ export default function AdminPage() {
       fetchAnalytics();
       fetchSupportMessages();
       fetchLookups();
+      fetchPronAnalytics();
+      fetchSecurityEvents();
     } catch (error) {
       console.error('管理者チェックエラー:', error);
       router.push('/login');
+    }
+  };
+
+  const fetchPronAnalytics = async () => {
+    try {
+      setPronLoading(true);
+      setPronError(null);
+      const res = await fetch('/api/admin/pronunciation-analytics');
+      const data = await res.json();
+      if (data.success) {
+        setPronAnalytics({
+          tableMissing: Boolean(data.tableMissing),
+          summary: data.summary,
+          daily: data.daily || [],
+          users: data.users || [],
+        });
+      } else {
+        setPronError(data.error || '発音統計を取得できませんでした');
+      }
+    } catch {
+      setPronError('発音統計を取得できませんでした');
+    } finally {
+      setPronLoading(false);
+    }
+  };
+
+  const fetchSecurityEvents = async () => {
+    try {
+      setSecurityLoading(true);
+      setSecurityError(null);
+      const res = await fetch('/api/admin/security-events');
+      const data = await res.json();
+      if (data.success) {
+        setSecurityStats({
+          tableMissing: Boolean(data.tableMissing),
+          posture: data.posture,
+          summary: data.summary,
+          topIps: data.topIps || [],
+          recentEvents: data.recentEvents || [],
+        });
+      } else {
+        setSecurityError(data.error || 'セキュリティログを取得できませんでした');
+      }
+    } catch {
+      setSecurityError('セキュリティログを取得できませんでした');
+    } finally {
+      setSecurityLoading(false);
     }
   };
 
@@ -944,6 +1074,265 @@ export default function AdminPage() {
         </div>
       </section>
 
+      <section className="adm-sec">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+          <h2 style={{ margin: 0 }}>🎙 発音チェック頻度・テスト結果</h2>
+          <button
+            type="button"
+            onClick={fetchPronAnalytics}
+            disabled={pronLoading}
+            style={{
+              padding: '0.5rem 1rem',
+              backgroundColor: pronLoading ? '#f0a29b' : '#e63b2f',
+              color: 'white',
+              border: 'none',
+              borderRadius: '999px',
+              minHeight: '40px',
+              cursor: pronLoading ? 'wait' : 'pointer',
+              fontSize: '0.875rem',
+              fontWeight: '600',
+            }}
+          >
+            {pronLoading ? '集計中...' : '集計更新'}
+          </button>
+        </div>
+        {pronError ? <div style={{ color: '#ef4444', marginBottom: '0.75rem' }}>{pronError}</div> : null}
+        {pronAnalytics.tableMissing ? (
+          <div style={{ padding: '0.9rem 1rem', borderRadius: '10px', backgroundColor: '#fffbeb', border: '1px solid #f59e0b', color: '#92400e', fontSize: '0.875rem', marginBottom: '1rem' }}>
+            Supabase に <code>pronunciation_usage</code> テーブルがまだ作成されていません。<code>database/migrations/20261231155000_pronunciation_and_security.sql</code> を Supabase SQL Editor で実行してください。
+          </div>
+        ) : null}
+        <div className="adm-stats" style={{ marginBottom: '1.25rem' }}>
+          <div className="adm-stat">
+            <p>総発音チェック回数</p>
+            <strong>{pronAnalytics.summary.totalChecks.toLocaleString()}</strong>
+            <span>利用人数 {pronAnalytics.summary.activeUsers}人</span>
+          </div>
+          <div className="adm-stat">
+            <p>本日のチェック（香港時間）</p>
+            <strong>{pronAnalytics.summary.todayChecks.toLocaleString()}</strong>
+            <span>合格率 {pronAnalytics.summary.passRate != null ? `${pronAnalytics.summary.passRate}%` : '-'}</span>
+          </div>
+          <div className="adm-stat">
+            <p>10項目テスト完了数</p>
+            <strong>{pronAnalytics.summary.totalTests.toLocaleString()}</strong>
+            <span>有料会員限定</span>
+          </div>
+          <div className="adm-stat">
+            <p>テスト平均点</p>
+            <strong>{pronAnalytics.summary.avgTestScore != null ? `${pronAnalytics.summary.avgTestScore}点` : '-'}</strong>
+            <span>100点満点</span>
+          </div>
+        </div>
+        {pronAnalytics.daily.length > 0 && (
+          <div className="adm-card" style={{ marginBottom: '1rem' }}>
+            <h3>直近30日の発音チェック・テスト推移</h3>
+            <ResponsiveContainer width="100%" height={260}>
+              <ComposedChart data={pronAnalytics.daily}>
+                <CartesianGrid strokeDasharray="3 3" />
+                <XAxis dataKey="day" minTickGap={18} tick={{ fontSize: 12, fill: 'currentColor' }} />
+                <YAxis yAxisId="left" allowDecimals={false} tick={{ fontSize: 12, fill: 'currentColor' }} />
+                <YAxis yAxisId="right" orientation="right" allowDecimals={false} tick={{ fontSize: 12, fill: 'currentColor' }} />
+                <Tooltip />
+                <Legend />
+                <Bar yAxisId="left" dataKey="checks" name="発音チェック" fill="#1db99a" />
+                <Bar yAxisId="left" dataKey="tests" name="10項目テスト" fill="#eab308" />
+                <Line yAxisId="right" dataKey="cumulative" name="累計" stroke="#e63b2f" dot={false} strokeWidth={2} />
+              </ComposedChart>
+            </ResponsiveContainer>
+          </div>
+        )}
+        <div style={{ overflowX: 'auto' }}>
+          <table style={{ width: 'max-content', minWidth: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
+            <thead>
+              <tr style={{ backgroundColor: '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
+                {['Email', '会員種別', '総チェック', '本日', '広東1語', '広東2語', '中国語', '合格率', 'テスト完了', '平均点', '最高点', '平均時間', '最終利用'].map((label) => (
+                  <th key={label} style={memberTh}>{label}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {pronAnalytics.users.length === 0 ? (
+                <tr>
+                  <td colSpan={13} style={{ ...memberTd, textAlign: 'center', color: 'var(--adm-dim)' }}>まだ発音チェック履歴がありません</td>
+                </tr>
+              ) : (
+                pronAnalytics.users.slice(0, pronListLimit).map((row, idx) => (
+                  <tr key={row.user_id} style={{ backgroundColor: idx % 2 === 0 ? 'white' : '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
+                    <td style={memberTd}>{row.email}</td>
+                    <td style={memberTd}><span className={`adm-tier adm-tier-${row.membership_type || 'free'}`}>{getMembershipLabel(row.membership_type)}</span></td>
+                    <td className="num" style={memberTd}>{row.checks_total}</td>
+                    <td className="num" style={memberTd}>{row.checks_today}</td>
+                    <td className="num" style={memberTd}>{row.cantonese_1_count}</td>
+                    <td className="num" style={memberTd}>{row.cantonese_2_count}</td>
+                    <td className="num" style={memberTd}>{row.mandarin_count}</td>
+                    <td className="num" style={memberTd}>{row.pass_rate != null ? `${row.pass_rate}%` : '-'}</td>
+                    <td className="num" style={memberTd}>{row.tests_completed}</td>
+                    <td className="num" style={memberTd}>{row.avg_score != null ? `${row.avg_score}点` : '-'}</td>
+                    <td className="num" style={memberTd}>{row.best_score != null ? `${row.best_score}点` : '-'}</td>
+                    <td className="num" style={memberTd}>{row.avg_duration_ms != null ? `${(row.avg_duration_ms / 1000).toFixed(1)}秒` : '-'}</td>
+                    <td style={{ ...memberTd, color: 'var(--adm-dim)' }}>{row.last_used_at ? formatCompactDateTime(row.last_used_at) : '-'}</td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+          <ExpandListButton
+            shown={Math.min(pronListLimit, pronAnalytics.users.length)}
+            total={pronAnalytics.users.length}
+            onExpand={() => setPronListLimit((current) => current + LIST_PAGE_SIZE)}
+            onCollapse={() => setPronListLimit(LIST_PAGE_SIZE)}
+          />
+        </div>
+      </section>
+
+      <section className="adm-sec">
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1rem' }}>
+          <h2 style={{ margin: 0 }}>🛡️ 不正ログイン・攻撃・セキュリティ監視</h2>
+          <button
+            type="button"
+            onClick={fetchSecurityEvents}
+            disabled={securityLoading}
+            style={{
+              padding: '0.5rem 1rem',
+              backgroundColor: securityLoading ? '#f0a29b' : '#0f7663',
+              color: 'white',
+              border: 'none',
+              borderRadius: '999px',
+              minHeight: '40px',
+              cursor: securityLoading ? 'wait' : 'pointer',
+              fontSize: '0.875rem',
+              fontWeight: '600',
+            }}
+          >
+            {securityLoading ? '確認中...' : '監視ログ更新'}
+          </button>
+        </div>
+        {securityError ? <div style={{ color: '#ef4444', marginBottom: '0.75rem' }}>{securityError}</div> : null}
+        {securityStats.tableMissing ? (
+          <div style={{ padding: '0.9rem 1rem', borderRadius: '10px', backgroundColor: '#fffbeb', border: '1px solid #f59e0b', color: '#92400e', fontSize: '0.875rem', marginBottom: '1rem' }}>
+            Supabase に <code>security_events</code> テーブルがまだ作成されていません。<code>database/migrations/20261231155000_pronunciation_and_security.sql</code> を Supabase SQL Editor で実行すると不正ログイン・攻撃ログが蓄積されます。
+          </div>
+        ) : null}
+        <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.5rem', marginBottom: '1rem' }}>
+          {[
+            ['Cloudflare Turnstile', securityStats.posture.turnstileConfigured],
+            ['Stripe管理API保護', securityStats.posture.stripeWebhookProtected],
+            ['解約API本人検証', securityStats.posture.cancelOwnershipProtected],
+            ['発音ツール認証必須', securityStats.posture.pronunciationLoginRequired],
+            ['Cronシークレット', securityStats.posture.cronSecretConfigured],
+          ].map(([label, ok]) => (
+            <span
+              key={String(label)}
+              style={{
+                padding: '0.35rem 0.75rem',
+                borderRadius: '999px',
+                fontSize: '0.8rem',
+                fontWeight: 700,
+                backgroundColor: ok ? '#ecfdf5' : '#fef2f2',
+                color: ok ? '#065f46' : '#991b1b',
+                border: `1px solid ${ok ? '#6ee7b7' : '#fca5a5'}`,
+              }}
+            >
+              {ok ? '✅' : '⚠️'} {String(label)}
+            </span>
+          ))}
+        </div>
+        <div className="adm-stats" style={{ marginBottom: '1.25rem' }}>
+          <div className="adm-stat">
+            <p>24時間のログイン失敗</p>
+            <strong>{securityStats.summary.loginFailed24h}</strong>
+            <span>直近7日イベント総数 {securityStats.summary.last7dTotal}件</span>
+          </div>
+          <div className="adm-stat">
+            <p>24時間のBot(Turnstile)失敗</p>
+            <strong>{securityStats.summary.turnstileFailed24h}</strong>
+            <span>異常検知数（24h計） {securityStats.summary.last24hTotal}件</span>
+          </div>
+          <div className="adm-stat">
+            <p>管理APIへの不正アクセス</p>
+            <strong style={{ color: securityStats.summary.unauthorizedAdmin24h > 0 ? '#dc2626' : undefined }}>{securityStats.summary.unauthorizedAdmin24h}</strong>
+            <span>非管理者/未認証アクセス遮断</span>
+          </div>
+          <div className="adm-stat">
+            <p>API不正試行・上限到達</p>
+            <strong>{securityStats.summary.unauthorizedApi24h} / {securityStats.summary.quotaLimitHit24h}</strong>
+            <span>不正試行 / 無料上限到達</span>
+          </div>
+        </div>
+        {securityStats.topIps.length > 0 && (
+          <div style={{ marginBottom: '1.25rem', overflowX: 'auto' }}>
+            <h3 style={{ margin: '0 0 0.5rem' }}>高頻度アクセスIP（直近7日）</h3>
+            <table style={{ width: 'max-content', minWidth: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
+              <thead>
+                <tr style={{ backgroundColor: '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
+                  {['IPアドレス', '異常回数', '重要警報', '検知種別', '最終検知'].map((label) => (
+                    <th key={label} style={memberTh}>{label}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {securityStats.topIps.map((ip, idx) => (
+                  <tr key={ip.ip_address} style={{ backgroundColor: idx % 2 === 0 ? 'white' : '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
+                    <td style={{ ...memberTd, fontFamily: 'monospace' }}>{ip.ip_address}</td>
+                    <td className="num" style={{ ...memberTd, fontWeight: ip.count >= 5 ? 800 : 500, color: ip.count >= 5 ? '#dc2626' : undefined }}>{ip.count}</td>
+                    <td className="num" style={{ ...memberTd, color: ip.critical_count > 0 ? '#dc2626' : undefined }}>{ip.critical_count}</td>
+                    <td style={memberTd}>{ip.types.join(', ')}</td>
+                    <td style={{ ...memberTd, color: 'var(--adm-dim)' }}>{formatCompactDateTime(ip.last_seen)}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        <div style={{ overflowX: 'auto' }}>
+          <h3 style={{ margin: '0 0 0.5rem' }}>直近のセキュリティイベント</h3>
+          <table style={{ width: 'max-content', minWidth: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
+            <thead>
+              <tr style={{ backgroundColor: '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
+                {['日時', '重要度', '種別', '対象ID/Email', 'IPアドレス', 'アクセス先', '詳細'].map((label) => (
+                  <th key={label} style={memberTh}>{label}</th>
+                ))}
+              </tr>
+            </thead>
+            <tbody>
+              {securityStats.recentEvents.length === 0 ? (
+                <tr>
+                  <td colSpan={7} style={{ ...memberTd, textAlign: 'center', color: 'var(--adm-dim)' }}>直近7日間の異常・攻撃ログはありません</td>
+                </tr>
+              ) : (
+                securityStats.recentEvents.map((ev, idx) => (
+                  <tr key={ev.id} style={{ backgroundColor: idx % 2 === 0 ? 'white' : '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
+                    <td style={{ ...memberTd, color: 'var(--adm-dim)' }}>{formatCompactDateTime(ev.created_at)}</td>
+                    <td style={memberTd}>
+                      <span
+                        style={{
+                          padding: '2px 8px',
+                          borderRadius: '999px',
+                          fontSize: '0.75rem',
+                          fontWeight: 700,
+                          backgroundColor: ev.severity === 'critical' ? '#fee2e2' : ev.severity === 'warn' ? '#fef3c7' : '#e0f2fe',
+                          color: ev.severity === 'critical' ? '#991b1b' : ev.severity === 'warn' ? '#92400e' : '#075985',
+                        }}
+                      >
+                        {ev.severity}
+                      </span>
+                    </td>
+                    <td style={{ ...memberTd, fontFamily: 'monospace' }}>{ev.event_type}</td>
+                    <td style={memberTd}>{ev.identifier || '-'}</td>
+                    <td style={{ ...memberTd, fontFamily: 'monospace' }}>{ev.ip_address}</td>
+                    <td style={{ ...memberTd, fontFamily: 'monospace' }}>{ev.path || '-'}</td>
+                    <td style={{ ...memberTd, maxWidth: '280px', overflow: 'hidden', textOverflow: 'ellipsis' }} title={JSON.stringify(ev.detail || {})}>
+                      {JSON.stringify(ev.detail || {})}
+                    </td>
+                  </tr>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </section>
+
         {/* 会員情報一覧 */}
         <div style={{ marginTop: '2rem' }}>
           <div style={{
@@ -960,7 +1349,7 @@ export default function AdminPage() {
               会員情報一覧
             </h2>
             <button
-              onClick={() => { fetchUsers(); fetchFavoritesCount(); fetchButtonAnalytics(); fetchAnalytics(); fetchSupportMessages(); }}
+              onClick={() => { fetchUsers(); fetchFavoritesCount(); fetchButtonAnalytics(); fetchAnalytics(); fetchSupportMessages(); fetchPronAnalytics(); fetchSecurityEvents(); }}
               style={{
                 padding: '0.5rem 1rem',
                 backgroundColor: '#e63b2f',
