@@ -59,8 +59,10 @@ export default function PronunciationStartPage() {
             <h1 className="home-hero-title">
               押すだけ。
               <br />
-              <span className="hl">すぐ発音できる</span>
-              <span className="tc">廣東話</span>。
+              <span className="pronunciation-hero-line2">
+                <span className="hl">すぐ発音できる</span>
+                <span className="tc">廣東話</span>。
+              </span>
             </h1>
             <p className="home-lead">
               覚えなくて大丈夫。言葉を選んで、<strong>録音ボタンを押すだけ</strong>。

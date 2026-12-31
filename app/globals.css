@@ -3354,3 +3354,18 @@ html[data-theme="light"] .pronunciation-cta-note {
   }
 }
 
+.pronunciation-page .home-hero-title {
+  font-size: clamp(27px, 7.6vw, 46px);
+}
+
+.pronunciation-hero-line2 {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+@media (min-width: 720px) {
+  .pronunciation-page .home-hero-title {
+    font-size: clamp(38px, 4.9vw, 56px);
+  }
+}
+
