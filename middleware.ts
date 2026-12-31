@@ -69,7 +69,6 @@ export async function middleware(request: NextRequest) {
       pathname.startsWith('/api/') || // APIは各ルートで認証する（307だと保存成功に見える）
       pathname.startsWith('/_next') ||
       pathname.startsWith('/slang-kana') ||
-      pathname.startsWith('/pronunciation') ||
       pathname.startsWith('/listen') ||
       pathname.startsWith('/learn') ||
       pathname.startsWith('/quiz') ||
@@ -99,6 +98,13 @@ export async function middleware(request: NextRequest) {
   if (!user) {
     const url = request.nextUrl.clone()
     url.pathname = '/login'
+    const nextTarget = `${request.nextUrl.pathname}${request.nextUrl.search}`
+    if (nextTarget && nextTarget !== '/') {
+      url.searchParams.set('redirect', nextTarget)
+    }
+    if (pathname.startsWith('/pronunciation-tool')) {
+      url.searchParams.set('message', '発音チェックのご利用には無料会員登録・ログインが必要です。')
+    }
     return NextResponse.redirect(url)
   }
 

@@ -1,4 +1,12 @@
 export const LINE_ENTRY_KEY = 'onren-line-entry';
+export const POST_LOGIN_REDIRECT_KEY = 'onren-post-login-redirect';
+
+export function safeRedirectPath(value: string | null | undefined) {
+  if (!value) return null;
+  const trimmed = value.trim();
+  if (!trimmed.startsWith('/') || trimmed.startsWith('//')) return null;
+  return trimmed;
+}
 
 export function lineEntryPath(q: string) {
   return '/?entry=line&q=' + encodeURIComponent(q.trim().slice(0, 80));

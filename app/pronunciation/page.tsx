@@ -97,7 +97,7 @@ export default function PronunciationStartPage() {
                 <span aria-hidden="true">→</span>
               </a>
               <span className="pronunciation-cta-note">
-                広東語 九声六調・中国語 四声 対応（無料・登録不要）
+                広東語 九声六調・中国語 四声 対応（無料会員登録・ログインが必要です）
               </span>
             </div>
           </section>

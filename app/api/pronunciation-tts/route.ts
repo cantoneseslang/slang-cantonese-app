@@ -1,9 +1,24 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { createClient } from '@/lib/supabase/server';
 
 const GOOGLE_API_KEY = process.env.GOOGLE_API_KEY;
 
 export async function POST(request: NextRequest) {
   try {
+    if (process.env.NODE_ENV !== 'development') {
+      const supabase = await createClient();
+      const {
+        data: { user },
+        error: authError,
+      } = await supabase.auth.getUser();
+      if (authError || !user) {
+        return NextResponse.json(
+          { error: 'ご利用にはログインが必要です' },
+          { status: 401 }
+        );
+      }
+    }
+
     if (!GOOGLE_API_KEY) {
       return NextResponse.json(
         { error: 'GOOGLE_API_KEY is not configured' },

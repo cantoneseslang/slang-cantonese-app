@@ -7,7 +7,7 @@ import { getInAppBrowserBlockMessage } from '@/lib/in-app-browser';
 import { parseResponseJson } from '@/lib/parse-response-json';
 import { canonicalizeEmail, isGmailAddress } from '@/lib/gmail';
 import TurnstileCheck from '@/components/login/TurnstileCheck';
-import { readRememberedLineEntry, rememberLineEntry, safeLineEntryPath } from '@/lib/line-entry';
+import { POST_LOGIN_REDIRECT_KEY, readRememberedLineEntry, rememberLineEntry, safeLineEntryPath, safeRedirectPath } from '@/lib/line-entry';
 
 function LoginForm() {
   const [username, setUsername] = useState('');
@@ -36,6 +36,28 @@ function LoginForm() {
   
   const redirectPath = searchParams.get('redirect');
   const redirectMessage = searchParams.get('message');
+
+  const navigateAfterAuth = (replace = false) => {
+    const target =
+      safeLineEntryPath(redirectPath) ||
+      readRememberedLineEntry() ||
+      safeRedirectPath(redirectPath) ||
+      '/';
+    if (target.startsWith('/pronunciation-tool')) {
+      if (replace) {
+        window.location.replace(target);
+      } else {
+        window.location.assign(target);
+      }
+      return;
+    }
+    if (replace) {
+      router.replace(target);
+    } else {
+      router.push(target);
+      router.refresh();
+    }
+  };
   
   // 日本の都道府県リスト
   const prefectures = [
@@ -68,7 +90,7 @@ function LoginForm() {
       const { data: { user } } = await sb.auth.getUser();
       if (cancelled || !user) return;
       if (user.user_metadata?.survey_completed === true || !wantsSurvey) {
-        router.replace(safeLineEntryPath(redirectPath) || readRememberedLineEntry() || redirectPath || '/');
+        navigateAfterAuth(true);
         return;
       }
       setSignUpUserId(user.id);
@@ -203,6 +225,8 @@ function LoginForm() {
         // ユーザーネーム必須チェック
         if (!username.trim()) {
           setError('ユーザーネームを入力してください');
+          setCaptchaToken('');
+          resetCaptchaRef.current?.();
           setLoading(false);
           return;
         }
@@ -211,6 +235,8 @@ function LoginForm() {
         const passwordValidation = validatePassword(password);
         if (passwordValidation) {
           setPasswordError(passwordValidation);
+          setCaptchaToken('');
+          resetCaptchaRef.current?.();
           setLoading(false);
           return;
         }
@@ -273,6 +299,8 @@ function LoginForm() {
           }>(response);
           if (!response.ok || !data?.access_token || !data?.refresh_token) {
             setError(data?.error || 'ユーザーネームまたはメールアドレスが見つかりません');
+            setCaptchaToken('');
+            resetCaptchaRef.current?.();
             setLoading(false);
             return;
           }
@@ -281,8 +309,7 @@ function LoginForm() {
             refresh_token: data.refresh_token,
           });
           if (sessionError) throw sessionError;
-          router.push(safeLineEntryPath(redirectPath) || readRememberedLineEntry() || redirectPath || '/');
-          router.refresh();
+          navigateAfterAuth();
           return;
         } else {
           loginEmail = canonicalizeEmail(loginEmail);
@@ -305,8 +332,7 @@ function LoginForm() {
 
         if (data.user) {
           // リダイレクト先がある場合はそこに、なければホームに
-          router.push(safeLineEntryPath(redirectPath) || readRememberedLineEntry() || redirectPath || '/');
-          router.refresh();
+          navigateAfterAuth();
         }
       }
     } catch (err: any) {
@@ -376,6 +402,11 @@ function LoginForm() {
       if (remembered) {
         const q = new URL(remembered, window.location.origin).searchParams.get('q') || '';
         if (q) rememberLineEntry(q);
+      } else {
+        const safeNext = safeRedirectPath(redirectPath);
+        if (safeNext) {
+          document.cookie = `${POST_LOGIN_REDIRECT_KEY}=${encodeURIComponent(safeNext)}; path=/; max-age=1800; samesite=lax`;
+        }
       }
       const { error } = await supabase.auth.signInWithOAuth({
         provider: 'google',
@@ -463,9 +494,9 @@ function LoginForm() {
       setSignUpUserId(null);
 
       if (oauthProvider === 'google' || confirmed) {
+        document.cookie = `${POST_LOGIN_REDIRECT_KEY}=; path=/; max-age=0; samesite=lax`;
         setMessage('登録が完了しました。');
-        router.push(safeLineEntryPath(redirectPath) || readRememberedLineEntry() || redirectPath || '/');
-        router.refresh();
+        navigateAfterAuth();
       } else {
         setMessage('確認メールを送信しました。メールボックスを確認してください。');
       }

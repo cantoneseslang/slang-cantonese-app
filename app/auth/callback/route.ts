@@ -1,12 +1,18 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
-import { LINE_ENTRY_KEY, safeLineEntryPath } from '@/lib/line-entry'
+import { LINE_ENTRY_KEY, POST_LOGIN_REDIRECT_KEY, safeLineEntryPath, safeRedirectPath } from '@/lib/line-entry'
 import { notifyFreshMember } from '@/lib/member-signup-notice'
 
 function rememberedEntry(request: Request) {
   const cookie = request.headers.get('cookie') || ''
   const match = cookie.match(new RegExp(`(?:^|; )${LINE_ENTRY_KEY}=([^;]+)`))
   return safeLineEntryPath(match ? decodeURIComponent(match[1]) : null)
+}
+
+function rememberedRedirect(request: Request) {
+  const cookie = request.headers.get('cookie') || ''
+  const match = cookie.match(new RegExp(`(?:^|; )${POST_LOGIN_REDIRECT_KEY}=([^;]+)`))
+  return safeRedirectPath(match ? decodeURIComponent(match[1]) : null)
 }
 
 function oauthErrorMessage(error: string, description: string): string {
@@ -29,7 +35,7 @@ export async function GET(request: Request) {
   const oauthError = requestUrl.searchParams.get('error')
   const errorDescription = requestUrl.searchParams.get('error_description') || ''
 
-  const entryPath = rememberedEntry(request)
+  const entryPath = rememberedEntry(request) || rememberedRedirect(request)
   const homeUrl = new URL(entryPath || '/', requestUrl.origin)
   const loginUrl = new URL('/login', requestUrl.origin)
   if (entryPath) loginUrl.searchParams.set('redirect', entryPath)
@@ -58,6 +64,7 @@ export async function GET(request: Request) {
     if (user?.user_metadata?.survey_completed === true) {
       const response = NextResponse.redirect(homeUrl)
       response.cookies.set(LINE_ENTRY_KEY, '', { path: '/', maxAge: 0 })
+      response.cookies.set(POST_LOGIN_REDIRECT_KEY, '', { path: '/', maxAge: 0 })
       return response
     }
     if (user) {
