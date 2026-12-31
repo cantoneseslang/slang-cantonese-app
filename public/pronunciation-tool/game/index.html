@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no, viewport-fit=cover" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <title>発音シェイプチェッカー - Pronunciation Shape Game</title>
+    <link rel="stylesheet" href="game.css" />
+  </head>
+  <body>
+    <!-- スタート画面 -->
+    <div id="startScreen" class="screen">
+      <div class="screen-content">
+        <h1 class="game-title">発音シェイプチェッカー</h1>
+        <p class="game-subtitle">正しく発音して壁を突破しよう！</p>
+        
+        <!-- カメラプレビュー -->
+        <div class="camera-preview-container">
+          <video id="cameraPreview" autoplay playsinline muted></video>
+          <div class="camera-overlay">
+            <p>📹 カメラプレビュー</p>
+          </div>
+        </div>
+        
+        <div class="selection-group">
+          <h2>カテゴリーを選択</h2>
+          <div class="category-scroll-container">
+            <div class="category-scroll-wrapper" id="categoryScrollWrapper">
+              <div class="category-buttons" id="categoryButtons">
+                <!-- カテゴリーボタンはJSで動的に生成 -->
+              </div>
+            </div>
+            <div class="scroll-indicator scroll-left" id="scrollLeftIndicator" style="display: none;">◀</div>
+            <div class="scroll-indicator scroll-right" id="scrollRightIndicator">⏩</div>
+          </div>
+        </div>
+        
+        <button id="startGameBtn" class="start-button">ゲーム開始</button>
+        
+        <div class="game-rules">
+          <h3>🎮 ゲームルール</h3>
+          <ul>
+            <li>制限時間は60秒</li>
+            <li>壁に書かれた文字を正しく発音しましょう</li>
+            <li>正解すると、オブジェクトの形が変形して壁を通過できます</li>
+            <li>ゲームプレイは自動録画されます📹</li>
+            <li>できるだけ多くの壁をクリアしましょう！</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <!-- ゲーム画面 -->
+    <div id="gameScreen" class="screen" style="display: none;">
+      <!-- セルフィーカメラ背景 -->
+      <video id="gameCamera" class="game-camera-bg" autoplay playsinline muted></video>
+      
+      <!-- ゲームコンテンツオーバーレイ -->
+      <div class="game-overlay">
+        <!-- ヘッダー（スコア・タイマー表示） -->
+        <div class="game-header">
+          <div class="score-display">
+            <span class="label">スコア:</span>
+            <span id="scoreValue" class="value">0</span>
+          </div>
+          <div class="timer-display">
+            <span class="label">残り:</span>
+            <span id="timerValue" class="value">60</span>
+            <span class="label">秒</span>
+          </div>
+          <div class="recording-badge" id="recordingBadge">
+            <span class="rec-dot"></span>
+            <span class="rec-text">REC</span>
+          </div>
+        </div>
+
+        <div class="combo-display" id="comboDisplay" style="display: none;">
+          <span class="combo-value" id="comboValue">0</span>
+          <span class="combo-label">COMBO!</span>
+        </div>
+
+        <!-- ゲームキャンバス（ベルトコンベアと壁） -->
+        <div class="game-canvas-container">
+          <canvas id="gameCanvas"></canvas>
+        </div>
+        
+        <!-- マイクインジケーター（常時ON） -->
+        <div class="mic-button-container">
+          <div class="mic-indicator active">
+            <span class="mic-icon">🎤</span>
+            <span class="mic-label">マイク ON</span>
+            <div class="pulse-ring"></div>
+          </div>
+          <div class="mic-status">
+            <span>話してください</span>
+          </div>
+        </div>
+        
+        <!-- 現在の壁の情報表示 -->
+        <div id="currentWallInfo" class="wall-info" style="display: none;">
+          <div class="wall-text" id="wallText">再見</div>
+          <div class="wall-pronunciation" id="wallPronunciation">zoi3 gin3</div>
+        </div>
+        
+        <!-- デバッグ表示（音声認識プロセス） -->
+        <div class="debug-panel">
+          <div class="debug-line">
+            <span class="debug-label">📝 認識中:</span>
+            <span id="debugInterim" class="debug-value">---</span>
+          </div>
+          <div class="debug-line">
+            <span class="debug-label">✅ 確定:</span>
+            <span id="debugFinal" class="debug-value">---</span>
+          </div>
+          <div class="debug-line">
+            <span class="debug-label">🎯 判定:</span>
+            <span id="debugResult" class="debug-value">---</span>
+          </div>
+        </div>
+        
+        <!-- フィードバック表示 -->
+        <div id="feedback" class="feedback" style="display: none;"></div>
+      </div>
+
+      <!-- カウントダウン表示 -->
+      <div id="countdown" class="countdown" style="display: none;">
+        <div class="countdown-number">3</div>
+      </div>
+    </div>
+
+    <!-- 結果画面 -->
+    <div id="resultScreen" class="screen" style="display: none;">
+      <div class="screen-content">
+        <h1 class="result-title">ゲーム終了！</h1>
+        
+        <div class="result-stats">
+          <div class="stat-item">
+            <div class="stat-label">クリアした壁</div>
+            <div class="stat-value" id="finalScore">0</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">正答率</div>
+            <div class="stat-value" id="accuracyRate">0%</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-label">最大コンボ</div>
+            <div class="stat-value" id="maxCombo">0</div>
+          </div>
+        </div>
+        
+        <div class="rank-display">
+          <div class="rank-label">ランク</div>
+          <div class="rank-value" id="rankValue">C</div>
+        </div>
+        
+        <!-- 録画プレビュー -->
+        <div id="videoPreview" class="video-preview" style="display: none;">
+          <h3>📹 録画されたゲームプレイ</h3>
+          <video id="recordedVideo" controls playsinline></video>
+          <div class="video-actions">
+            <button id="downloadVideoBtn" class="action-button download-btn">
+              📥 ダウンロード
+            </button>
+            <button id="shareVideoBtn" class="action-button share-btn">
+              📤 シェア
+            </button>
+          </div>
+        </div>
+        
+        <div class="button-group">
+          <button id="retryBtn" class="action-button">もう一度</button>
+          <button id="backToMenuBtn" class="action-button">メニューに戻る</button>
+        </div>
+      </div>
+    </div>
+
+    <script src="gameData.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

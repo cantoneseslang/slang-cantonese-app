@@ -38,8 +38,10 @@ export default function SubpageFrame({
             </Link>
           </div>
           <nav className="home-nav" aria-label="メインメニュー">
+            <Link href="/quiz">クイズ</Link>
             <Link href="/#dict">辞書</Link>
-            <Link href="/#tones">六聲</Link>
+            <Link href="/#tones">六声</Link>
+            <Link href="/pronunciation">発音チェック</Link>
             <Link href="/#food">茶餐廳</Link>
             <Link href="/?open=interpreter">同時通訳</Link>
             <Link href="/">料金</Link>

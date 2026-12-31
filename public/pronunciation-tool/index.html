@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ja">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <title>スラング式カントン語音れん-発音編</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎤</text></svg>" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;800&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css?v=rec-hint-01" />
+  </head>
+  <body>
+    <header class="app-header">
+      <a href="/pronunciation" class="brand" style="text-decoration:none;color:inherit;">
+        <div class="brand-badge" aria-hidden="true">音</div>
+        <div class="brand-text">
+          <div class="title">スラング式カントン語音れん-<span>発音編</span></div>
+          <div class="brand-sub">SLANG CANTONESE · OTO REN</div>
+        </div>
+      </a>
+      <div class="toolbar">
+        <a href="/pronunciation" class="button" style="text-decoration:none;">← 説明ページ</a>
+        <a href="/" class="button" style="text-decoration:none;">辞書トップ</a>
+      </div>
+    </header>
+    <main class="app-main">
+      <div class="practice-check-tools">
+        <div class="practice-tools-row">
+          <div class="language-toggle">
+            <button id="btnCantonese" class="button button-language active" title="広東語"><span class="lang-flag" aria-hidden="true">🇭🇰</span><span class="lang-label">広東語-九声六調</span></button>
+            <button id="btnMandarin" class="button button-language" title="北京語"><span class="lang-flag" aria-hidden="true">🇨🇳</span><span class="lang-label">中国語-四声</span></button>
+          </div>
+          <div class="mode-toggle">
+            <button id="btnMicMode" class="button button-mode active" title="マイクモード">🎤</button>
+            <button id="btnCameraMode" class="button button-mode" title="カメラモード">📹</button>
+          </div>
+          <div class="gender-tabs" style="display: none;">
+            <button id="btnVoiceMale" class="gender-tab" type="button">男</button>
+            <button id="btnVoiceFemale" class="gender-tab" type="button">女</button>
+          </div>
+        </div>
+        <div id="groupTabs" class="practice-tools-row practice-tools-row--single group-tabs"></div>
+        <div id="groupTabsRow2" class="practice-tools-row practice-tools-row--secondary"></div>
+      </div>
+      <div id="practicePanel" class="practice-panel" style="display: none;">
+        <div id="practiceWords" class="practice-words"></div>
+      </div>
+
+      <div id="cameraPanel" class="camera-panel" style="display: none;">
+        <div class="camera-split-container">
+          <div class="camera-view">
+            <div class="camera-label">あなた</div>
+            <div class="camera-container">
+              <video id="cameraVideo" autoplay playsinline muted></video>
+              <canvas id="cameraCanvas"></canvas>
+            </div>
+          </div>
+          <div class="camera-view">
+            <div class="camera-label">お手本</div>
+            <div class="camera-container">
+              <video id="demoVideo" autoplay playsinline loop muted style="display: none;"></video>
+              <canvas id="demoCanvas"></canvas>
+              <div class="demo-placeholder">
+                <p>お手本映像を読み込む</p>
+                <input type="file" id="demoVideoInput" accept="video/*" style="display: none;">
+                <button id="btnLoadDemo" class="button button-small">動画を選択</button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="camera-controls">
+          <button id="btnToggleLandmarks" class="button button-small">ランドマーク表示</button>
+          <button id="btnToggleAutoZoom" class="button button-small active">口を追尾</button>
+        </div>
+      </div>
+
+      <section id="wgraph" class="graph">
+        <canvas id="wcanvas"></canvas>
+      </section>
+      <section id="pgraph" class="graph">
+        <button id="btnRecord" class="pitch-record" type="button">録音</button>
+        <canvas id="pcanvas"></canvas>
+        <button id="btnPlayMine" class="pitch-caption-btn" type="button" hidden>あなたの発音</button>
+        <button id="btnPlayRef" class="pitch-caption-btn" type="button" hidden>基準の発音</button>
+      </section>
+      <div class="graph-tools-dock">
+        <button id="btnToggleGraphTools" class="button" type="button">操作を表示</button>
+        <div id="graphTools" class="graph-tools">
+          <button id="btnToggleWaveform" class="button" type="button">波形を隠す</button>
+          <button id="btnTogglePitchDots" class="button" type="button">点を表示</button>
+          <button id="btnReset" class="button" disabled>Reset</button>
+          <button id="btnZoomIn" class="icon" title="Zoom In">＋</button>
+          <button id="btnZoomOut" class="icon" title="Zoom Out">－</button>
+          <button id="btnScrollLeft" class="icon" title="Scroll Left">◀</button>
+          <button id="btnScrollRight" class="icon" title="Scroll Right">▶</button>
+          <button id="btnPlay" class="button" disabled>RePlay</button>
+          <div class="fxrange">
+            <span class="label">Fx:</span>
+            <input id="fxMin" class="num" type="number" min="0" max="1000" step="1" value="0" />
+            <span class="sep">-</span>
+            <input id="fxMax" class="num" type="number" min="10" max="1000" step="1" value="500" />
+            <label class="chk"><input id="fxLock" type="checkbox" checked /> Lock</label>
+          </div>
+          <div class="viewtog">
+            <span class="label">Dots:</span>
+            <label class="chk"><input id="chkRedDots" type="checkbox" /> Red</label>
+            <label class="chk"><input id="chkWhiteDots" type="checkbox" checked /> White</label>
+          </div>
+          <div class="segmode">
+            <span class="label">Segments:</span>
+            <label class="chk"><input id="segAuto" type="checkbox" checked /> Auto</label>
+            <label class="chk"><input id="segManual" type="checkbox" /> Manual</label>
+            <button id="segClear" class="button button-small" disabled>Clear</button>
+          </div>
+          <div class="thresh-group">
+            <label class="chk"><span>Voiced THRESH:</span><input id="voiceThresh" type="number" step="0.05" min="0" max="1" value="0.3" /></label>
+            <label class="chk"><span>Energy ENTHRESH:</span><input id="energyThresh" type="number" step="1" min="-120" max="0" value="-35" /></label>
+          </div>
+        </div>
+      </div>
+      <div class="status" id="status">マイクから録音して解析します</div>
+      <div class="log-panel" id="logPanel"></div>
+    </main>
+    <footer class="site-footer">
+      <div class="site-footer-links">
+        <a href="https://slang-cantonese-app.vercel.app/cantonese" target="_blank" rel="noopener noreferrer">カントン語（広東語）ってなに？</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://slang-cantonese-app.vercel.app/about" target="_blank" rel="noopener noreferrer">カントン語音れんって何？</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://x.com/cantonese_slang" target="_blank" rel="noopener noreferrer">X (Twitter)</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://slang-cantonese-app.vercel.app/updates" target="_blank" rel="noopener noreferrer">更新情報</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://slang-cantonese-app.vercel.app/faq" target="_blank" rel="noopener noreferrer">FAQ</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://slang-cantonese-app.vercel.app/contact" target="_blank" rel="noopener noreferrer">お問い合わせ</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href="https://slang-cantonese-app.vercel.app/legal/terms" target="_blank" rel="noopener noreferrer">利用規約</a>
+      </div>
+      <div class="site-footer-copy">© 2024 LIFESUPPORT(HK)  All Right Reserved.</div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+    
+    <script src="lib/filter.js"></script>
+    <script src="practiceData.js?v=sak1-fix-01"></script>
+    <script src="lib/katakana.js"></script>
+    <script src="frozen/tone-heights.js"></script>
+    <script src="app.js?v=tone-yellow-green-01"></script>
+    <script src="camera-mode.js"></script>
+    <script src="frozen/red-contour.js"></script>
+    <script src="frozen/guard.js"></script>
+    <script src="frozen/tone-heights-guard.js"></script>
+  </body>
+</html>

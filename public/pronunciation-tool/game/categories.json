@@ -1,0 +1,4776 @@
+[
+  {
+    "id": "pronunciation",
+    "name": "発音表記について",
+    "introContent": "\n<h1>カントン語発音早速練習してみよう！</h1>\n\n<p>まずはカントン語の一番の肝！基礎からはじめよう！</p>\n\n<p>広東語の<strong>声調（せいちょう）＝トーン</strong>は<strong>9声6調</strong>つまり９種類ということになります。</p>\n\n<p>まずその9声6調とはどんなもんなのか一回聞いてみましょう！</p>\n\n<p>数字で発音してみます3 9 4 0 5 2とここまでが1-6声。</p>\n\n<p><div style=\"margin: 2rem 0; padding: 1.5rem; background-color: #f9fafb; border-radius: 8px; border: 1px solid #e5e7eb;\"><div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 0.75rem; margin-bottom: 1rem;\"><button class=\"tone-audio-btn\" data-text=\"3\" data-jyutping=\"saam1\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">3<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">saam1</small></button><button class=\"tone-audio-btn\" data-text=\"9\" data-jyutping=\"gau2\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">9<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">gau2</small></button><button class=\"tone-audio-btn\" data-text=\"4\" data-jyutping=\"sei3\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">4<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">sei3</small></button><button class=\"tone-audio-btn\" data-text=\"0\" data-jyutping=\"ling4\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">0<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">ling4</small></button><button class=\"tone-audio-btn\" data-text=\"5\" data-jyutping=\"ng5\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">5<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">ng5</small></button><button class=\"tone-audio-btn\" data-text=\"2\" data-jyutping=\"ji6\" style=\"padding: 0.75rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: 500; transition: background-color 0.2s;\">2<br/><small style=\"font-size: 0.8rem; opacity: 0.9;\">ji6</small></button></div><button class=\"tone-sequence-btn\" data-sequence=\"3 9 4 0 5 2\" style=\"width: 100%; padding: 1rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border: none; border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: background-color 0.2s;\">3 9 4 0 5 2（連続発音）</button></div><p>そして！7,8,6これらが7〜9声になります！</p><div style=\"margin: 2rem 0; padding: 1.5rem; background-color: #f9fafb; border-radius: 8px; border: 1px solid #e5e7eb;\"><div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: center; margin: 1rem 0;\">\n  <div style=\"display: flex; flex-direction: column; align-items: center; gap: 0.5rem;\">\n    <span style=\"font-size: 0.95rem; font-weight: 600; color: #4b5563;\">ロッ(ク)</span>\n    <button class=\"tone-audio-btn\" data-text=\"6\" data-jyutping=\"luk6\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">6<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">luk6</small></button>\n  </div>\n  <div style=\"display: flex; flex-direction: column; align-items: center; gap: 0.5rem;\">\n    <span style=\"font-size: 0.95rem; font-weight: 600; color: #4b5563;\">チャッ(トゥ)</span>\n    <button class=\"tone-audio-btn\" data-text=\"7\" data-jyutping=\"cat1\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">7<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">cat1</small></button>\n  </div>\n  <div style=\"display: flex; flex-direction: column; align-items: center; gap: 0.5rem;\">\n    <span style=\"font-size: 0.95rem; font-weight: 600; color: #4b5563;\">バッ(トゥ)</span>\n    <button class=\"tone-audio-btn\" data-text=\"8\" data-jyutping=\"baat3\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">8<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">baat3</small></button>\n  </div>\n</div><button class=\"tone-sequence-btn\" data-sequence=\"7,8,6\" style=\"width: 100%; padding: 1rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 6px; cursor: pointer; font-weight: bold; font-size: 1rem; transition: background-color 0.2s;\">7、8、6（連続発音）</button></div><p>簡単ですね！ってそんな訳は無いですね！</p>\n\n<p>でもこれ全然難しく無いんです！その理由を今から説明します！</p>\n\n<p>まずこちらの図をみてください！先ほど9種類あると言いましたが</p>\n\n<p>1〜6声は<strong>平らに発音するのは3個</strong></p>\n\n<p>1〜6声は平らに発音するのは3個です。</p>\n\n<p>一声、三声、六声がこの平らな声調にあたります。</p>\n\n<p>粵拼やカタカナの後ろにある数字は、この声調をあらわしています。</p>\n\n<img src=\"/images/tones/tone-flat.png\" alt=\"平らに発音する3個の声調\" style=\"width: 100%; max-width: 600px; height: auto; margin: 1rem auto; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);\" />\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: stretch; margin: 1rem 0;\"><button class=\"tone-audio-btn\" data-text=\"3\" data-jyutping=\"saam1\" style=\"padding: 0.85rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">3<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">saam1</small></button><button class=\"tone-audio-btn\" data-text=\"4\" data-jyutping=\"sei3\" style=\"padding: 0.85rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">4<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">sei3</small></button><button class=\"tone-audio-btn\" data-text=\"2\" data-jyutping=\"ji6\" style=\"padding: 0.85rem; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">2<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">ji6</small></button></div>\n\n<p><strong>上がるのは2個</strong></p>\n\n<p>上がるのは二声、五声の2種類です。</p>\n\n<img src=\"/images/tones/tone-rising.png\" alt=\"上がる2個の声調\" style=\"width: 100%; max-width: 600px; height: auto; margin: 1rem auto; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);\" />\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: center; margin: 1rem 0;\"><button class=\"tone-audio-btn\" data-text=\"9\" data-jyutping=\"gau2\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">9<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">gau2</small></button><button class=\"tone-audio-btn\" data-text=\"5\" data-jyutping=\"ng5\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">5<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">ng5</small></button></div>\n\n<p><strong>落ちるのが1個</strong></p>\n\n<p>落ちる声調は四声のみです。</p>\n\n<img src=\"/images/tones/tone-falling.png\" alt=\"落ちる1個の声調\" style=\"width: 100%; max-width: 600px; height: auto; margin: 1rem auto; display: block; border-radius: 8px; box-shadow: 0 2px 8px rgba(0,0,0,0.1);\" />\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: center; margin: 1rem 0;\"><button class=\"tone-audio-btn\" data-text=\"0\" data-jyutping=\"ling4\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">0<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">ling4</small></button></div>\n\n<p>つまり<strong>平らか上がるか落ちるの3種類しか無い</strong>と言う事なんです！</p>\n\n<h3 style=\"font-size: 1.125rem; font-weight: 800; margin-top: 1.5rem;\">入声</h3>\n\n<p>そして7、8、9声は正式名称は<strong>「入声」</strong>と言うのですがもう1回発音しますね！</p>\n\n<p>6、7、8っとこのカタカナ表記を見ていただくと分かり易いと思います。</p>\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: center; margin: 1rem 0;\"><button class=\"tone-audio-btn\" data-text=\"6\" data-jyutping=\"luk6\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">6<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">luk6</small></button><button class=\"tone-audio-btn\" data-text=\"7\" data-jyutping=\"cat1\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">7<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">cat1</small></button><button class=\"tone-audio-btn\" data-text=\"8\" data-jyutping=\"baat3\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">8<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">baat3</small></button></div>\n\n<p>みなさんにとっては馴染み深い<strong>日本語の「促音」と同じ仕組みの音</strong>なんです。</p>\n\n<p>促音ってなんだ？っという事でも全然モウマンタイ！</p>\n\n<p>例えばカタカナで「<strong>カップ</strong>」、「<strong>キット</strong>」、「<strong>ダック</strong>」これ言えますよね？</p>\n\n<div style=\"display: grid; grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 0.75rem; justify-items: center; margin: 1rem 0;\"><button class=\"tone-audio-btn\" data-text=\"吸\" data-jyutping=\"kap1\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">カップ<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">kap1 / 吸</small></button><button class=\"tone-audio-btn\" data-text=\"揭\" data-jyutping=\"kit3\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">キット<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">kit3 / 揭</small></button><button class=\"tone-audio-btn\" data-text=\"德\" data-jyutping=\"dak1\" style=\"padding: 0.85rem; min-width: 140px; background-color: #ffffff; color: #111827; border: 1px solid #e5e7eb; box-shadow: 0 1px 3px rgba(0,0,0,0.1); border-radius: 8px; cursor: pointer; font-weight: 600; transition: background-color 0.2s; font-size: 1.1rem;\">ダック<br/><small style=\"display: block; margin-top: 0.35rem; font-size: 0.85rem; opacity: 0.9; font-weight: 500; color: #4b5563;\">dak1 / 德</small></button></div>\n\n<p>広東語ではこの最後のプ、ト、クを発音は日本語のように発音はせずにその口の形をして発音が終わる様にするのが入声の発音なんです。</p>\n\n<p>実際やってみますね！<strong>カッ（プ）</strong>、<strong>キッ（ト）</strong>、<strong>ダッ（ク）</strong>少し慣れが必要ですが！簡単ですね！<strong>kap1、kit3、dak1</strong></p>\n\n<p><strong>吸、揭、德</strong></p>\n\n<p>ここで日本語と広東語の大きな違いがあります！日本語の特徴は母音つまりこのカタカナをそのまま発音します</p>\n\n<p>（プ）オの母音の口の形で終わる</p>\n\n<p>（ト）オの母音の口の形で終わる</p>\n\n<p>（ク）ウの母音の口の形で終わる。</p>\n\n<p>文字通り発音しますが、広東語はこの文字母音を発音せずに発音した最後の音の時に軽く口を閉じてその音をほとんど出さない！ここの違いがあります。</p>\n\n<p>日本人ですとどうしても発音記号のkip,kit,kick このkをクと発音してしまいがちですが、これを発音しないように気をつけると本当の広東語の音になります。</p>\n\n<p>これ習うより慣れろということで今回のスラング式音れんを用意したのはこれを何度でも人目を憚らず、時間もきにせずいくらでも練習できることを目的につくっております。</p>\n\n<p>皆さん一緒にがんばっていきましょう！<strong>我地一齊加油！💪</strong></p>\n\n<p>先ずは広東語の「広東語| 広東語超基礎「9声6調」」この動画をみてイメージを掴んでみてください：</p>\n<iframe src=\"https://www.youtube.com/embed/RAWZAJUrvOU\" frameborder=\"0\" allow=\"accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture\" allowfullscreen style=\"width: 100%; max-width: 560px; aspect-ratio: 16 / 9; height: auto; margin: 1rem auto; display: block;\"></iframe>\n\n<h1>広東語の発音表記について</h1>\n\n<p>広東語の発音表記は統一されておらず、書籍や地域によって異なる表記が用いられています。</p>\n<ul>\n  <li>イェール式：香港の英語書籍で比較的多く使用。</li>\n  <li>IPA（国際音声記号）：香港の字書や中国大陸の教育機関で多く使用。</li>\n  <li>教院式：香港の教育機関で使用。</li>\n  <li>粤拼（ユッぺン）：香港言語学会の方式で、近年広がりを見せています。</li>\n  <li>千島式：日本で使用されることがあります。</li>\n  <li><strong>本書では粤拼（ユッペン）とスラング先生独自のカタカナルールを採用。</strong></li>\n</ul>\n\n<h1>声調の例</h1>\n\n<p>例：「si」の音</p>\n<ul>\n  <li>si1：詩（詩）</li>\n  <li>si2：史（歴史）</li>\n  <li>si3：試（試す）</li>\n  <li>si4：時（時間）</li>\n  <li>si5：市（市場）</li>\n  <li>si6：事（事柄）</li>\n</ul>\n<p>1-6声と入声(p,t,k)の練習例も記載されています。</p>\n\n<h1>広東語の声調練習例</h1>\n\n<p>これらの練習例は、広東語の6つの声調と入声（-p、-t、-kで終わる音節）を練習するためのものです。各行の発音を繰り返し練習することで、広東語の声調を習得することができます。</p>\n",
+    "practiceGroups": [
+      {
+        "name": "練習①",
+        "words": [
+          {
+            "chinese": "詩",
+            "japanese": "si1"
+          },
+          {
+            "chinese": "史",
+            "japanese": "si2"
+          },
+          {
+            "chinese": "試",
+            "japanese": "si3"
+          },
+          {
+            "chinese": "時",
+            "japanese": "si4"
+          },
+          {
+            "chinese": "市",
+            "japanese": "si5"
+          },
+          {
+            "chinese": "事",
+            "japanese": "si6"
+          },
+          {
+            "chinese": "濕",
+            "japanese": "sap1"
+          },
+          {
+            "chinese": "失",
+            "japanese": "sat1"
+          },
+          {
+            "chinese": "噻",
+            "japanese": "sek3"
+          },
+          {
+            "chinese": "詩、史、試、時、市、事、濕、失、噻",
+            "japanese": "si1、si2、si3、si4、si5、si6、sap1、sat1、sek3"
+          }
+        ]
+      },
+      {
+        "name": "練習②",
+        "words": [
+          {
+            "chinese": "夫",
+            "japanese": "fu1"
+          },
+          {
+            "chinese": "苦",
+            "japanese": "fu2"
+          },
+          {
+            "chinese": "富",
+            "japanese": "fu3"
+          },
+          {
+            "chinese": "乎",
+            "japanese": "fu4"
+          },
+          {
+            "chinese": "婦",
+            "japanese": "fu5"
+          },
+          {
+            "chinese": "父",
+            "japanese": "fu6"
+          },
+          {
+            "chinese": "10",
+            "japanese": "sap6"
+          },
+          {
+            "chinese": "7",
+            "japanese": "cat1"
+          },
+          {
+            "chinese": "6",
+            "japanese": "luk6"
+          },
+          {
+            "chinese": "3、9、4、同、5、2、10、7、6",
+            "japanese": "saam1、gau2、sei3、tung4、ng5、ji6、sap6、cat1、luk6"
+          }
+        ]
+      },
+      {
+        "name": "練習③",
+        "words": [
+          {
+            "chinese": "3",
+            "japanese": "saam1"
+          },
+          {
+            "chinese": "9",
+            "japanese": "gau2"
+          },
+          {
+            "chinese": "4",
+            "japanese": "sei3"
+          },
+          {
+            "chinese": "同",
+            "japanese": "tung4"
+          },
+          {
+            "chinese": "5",
+            "japanese": "ng5"
+          },
+          {
+            "chinese": "2",
+            "japanese": "ji6"
+          },
+          {
+            "chinese": "10",
+            "japanese": "sap6"
+          },
+          {
+            "chinese": "7",
+            "japanese": "cat1"
+          },
+          {
+            "chinese": "6",
+            "japanese": "luk6"
+          },
+          {
+            "chinese": "3、9、4、同、5、2、10、7、6",
+            "japanese": "saam1、gau2、sei3、tung4、ng5、ji6、sap6、cat1、luk6"
+          }
+        ]
+      },
+      {
+        "name": "練習④",
+        "words": [
+          {
+            "chinese": "7",
+            "japanese": "cat1"
+          },
+          {
+            "chinese": "9",
+            "japanese": "gau2"
+          },
+          {
+            "chinese": "8",
+            "japanese": "baat3"
+          },
+          {
+            "chinese": "同",
+            "japanese": "tung4"
+          },
+          {
+            "chinese": "5",
+            "japanese": "ng5"
+          },
+          {
+            "chinese": "6",
+            "japanese": "luk6"
+          },
+          {
+            "chinese": "10",
+            "japanese": "sap6"
+          },
+          {
+            "chinese": "7",
+            "japanese": "cat1"
+          },
+          {
+            "chinese": "6",
+            "japanese": "luk6"
+          },
+          {
+            "chinese": "7、9、8、同、5、6、10、7、6",
+            "japanese": "cat1、gau2、baat3、tung4、ng5、luk6、sap6、cat1、luk6"
+          }
+        ]
+      },
+      {
+        "name": "練習⑤",
+        "words": [
+          {
+            "chinese": "香",
+            "japanese": "hoeng1"
+          },
+          {
+            "chinese": "港",
+            "japanese": "gong2"
+          },
+          {
+            "chinese": "腳",
+            "japanese": "goek3"
+          },
+          {
+            "chinese": "唔",
+            "japanese": "m4"
+          },
+          {
+            "chinese": "美",
+            "japanese": "mei5"
+          },
+          {
+            "chinese": "麗",
+            "japanese": "lai6"
+          },
+          {
+            "chinese": "急",
+            "japanese": "gap1"
+          },
+          {
+            "chinese": "襪",
+            "japanese": "mat6"
+          },
+          {
+            "chinese": "着",
+            "japanese": "zoek3"
+          },
+          {
+            "chinese": "香、港、腳、唔、美、麗、急、襪、着",
+            "japanese": "hoeng1、gong2、goek3、m4、mei5、lai6、gap1、mat6、zoek3"
+          }
+        ]
+      },
+      {
+        "name": "練習⑥",
+        "words": [
+          {
+            "chinese": "風",
+            "japanese": "fung1"
+          },
+          {
+            "chinese": "水",
+            "japanese": "seoi2"
+          },
+          {
+            "chinese": "到",
+            "japanese": "dou3"
+          },
+          {
+            "chinese": "時",
+            "japanese": "si4"
+          },
+          {
+            "chinese": "我",
+            "japanese": "ngo5"
+          },
+          {
+            "chinese": "順",
+            "japanese": "seon6"
+          },
+          {
+            "chinese": "劫",
+            "japanese": "gip3"
+          },
+          {
+            "chinese": "發",
+            "japanese": "faat3"
+          },
+          {
+            "chinese": "赤",
+            "japanese": "cek3"
+          },
+          {
+            "chinese": "風、水、到、時、我、順、劫、發、赤",
+            "japanese": "fung1、seoi2、dou3、si4、ngo5、seon6、gip3、faat3、cek3"
+          }
+        ]
+      },
+      {
+        "name": "練習⑦",
+        "words": [
+          {
+            "chinese": "三碗細牛腩麵不吃辣",
+            "japanese": "saam1 wun2 sai3 ngau4 naai5 min6 bat1 hek3 laat6"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "numbers",
+    "name": "🔢 数字",
+    "words": [
+      {
+        "chinese": "零",
+        "japanese": "0"
+      },
+      {
+        "chinese": "一",
+        "japanese": "1"
+      },
+      {
+        "chinese": "二",
+        "japanese": "2"
+      },
+      {
+        "chinese": "三",
+        "japanese": "3"
+      },
+      {
+        "chinese": "四",
+        "japanese": "4"
+      },
+      {
+        "chinese": "五",
+        "japanese": "5"
+      },
+      {
+        "chinese": "六",
+        "japanese": "6"
+      },
+      {
+        "chinese": "七",
+        "japanese": "7"
+      },
+      {
+        "chinese": "八",
+        "japanese": "8"
+      },
+      {
+        "chinese": "九",
+        "japanese": "9"
+      },
+      {
+        "chinese": "十",
+        "japanese": "10"
+      },
+      {
+        "chinese": "零一二三四五六七八九十",
+        "japanese": "0〜10"
+      },
+      {
+        "chinese": "一百",
+        "japanese": "100"
+      },
+      {
+        "chinese": "一千",
+        "japanese": "1000"
+      },
+      {
+        "chinese": "一萬",
+        "japanese": "10000"
+      }
+    ]
+  },
+  {
+    "id": "kowloon_walled_city_characters",
+    "name": "決戦九龍城砦",
+    "style": "color: #FF3366; font-weight: bold; text-shadow: 0 0 5px #FF3366, 0 0 10px #FF8866, 0 0 15px #FFC0CB;",
+    "words": [
+      {
+        "chinese": "龍捲風",
+        "jyutping": "lung4 gyun2 fung1",
+        "japanese": "古天樂"
+      },
+      {
+        "chinese": "陳洛軍",
+        "jyutping": "can4 lok3 gwan1",
+        "japanese": "林峯"
+      },
+      {
+        "chinese": "信一",
+        "jyutping": "seon3 jat1",
+        "japanese": "劉俊謙"
+      },
+      {
+        "chinese": "十二少",
+        "jyutping": "sap6 ji6 siu3",
+        "japanese": "胡子彤"
+      },
+      {
+        "chinese": "四仔",
+        "jyutping": "sei3 zai2",
+        "japanese": "張文傑"
+      },
+      {
+        "chinese": "大老闆",
+        "jyutping": "daai6 lou5 baan2",
+        "japanese": "洪金寶"
+      },
+      {
+        "chinese": "王九",
+        "jyutping": "wong4 gau2",
+        "japanese": "伍允龍"
+      },
+      {
+        "chinese": "冷叔",
+        "jyutping": "laang5 suk1",
+        "japanese": "羅永昌"
+      },
+      {
+        "chinese": "龍躉叔",
+        "jyutping": "lung4 dan2 suk1",
+        "japanese": "廖駿雄"
+      },
+      {
+        "chinese": "西瓜叔",
+        "jyutping": "sai1 gwaa1 suk1",
+        "japanese": "金來群"
+      },
+      {
+        "chinese": "陳占",
+        "jyutping": "can4 zim1",
+        "japanese": "郭富城"
+      },
+      {
+        "chinese": "狄秋",
+        "jyutping": "dik6 cau1",
+        "japanese": "任賢齊"
+      },
+      {
+        "chinese": "Tiger哥",
+        "jyutping": "Tiger go1",
+        "japanese": "黃德斌"
+      },
+      {
+        "chinese": "阿頭",
+        "jyutping": "aa3 tau4",
+        "japanese": "張松枝"
+      },
+      {
+        "chinese": "蘇玉儀",
+        "jyutping": "sou1 juk6 ji4",
+        "japanese": "蔡思韵"
+      },
+      {
+        "chinese": "羅金蘭",
+        "jyutping": "lo4 gam1 laan4",
+        "japanese": "李清心"
+      },
+      {
+        "chinese": "阿七",
+        "jyutping": "aa3 cat1",
+        "japanese": "喬靖夫"
+      },
+      {
+        "chinese": "燕芬姐",
+        "jyutping": "jin3 fan1 ze2",
+        "japanese": "廖子妤"
+      },
+      {
+        "chinese": "九索",
+        "jyutping": "gau2 sok3",
+        "japanese": "朱栢康"
+      },
+      {
+        "chinese": "九索女友",
+        "jyutping": "gau2 sok3 neoi5 jau5",
+        "japanese": "李紫僖"
+      },
+      {
+        "chinese": "魚蛋妹",
+        "jyutping": "jyu4 daan2 mui6",
+        "japanese": "王尹菁"
+      },
+      {
+        "chinese": "妓女",
+        "jyutping": "gei6 neoi5",
+        "japanese": "李芷瑩"
+      },
+      {
+        "chinese": "三姑",
+        "jyutping": "saam1 gu1",
+        "japanese": "彭凱筠"
+      },
+      {
+        "chinese": "婆仔Mary",
+        "jyutping": "po4 zai2 Mary",
+        "japanese": "楊依依"
+      },
+      {
+        "chinese": "胖廚子",
+        "jyutping": "bun6 cyu4 zi2",
+        "japanese": "陳富勝"
+      },
+      {
+        "chinese": "福利社東主",
+        "jyutping": "fuk1 lei6 se5 dung1 zyu2",
+        "japanese": "麥洛新"
+      }
+    ]
+  },
+  {
+    "id": "greetings",
+    "name": "🙋 挨拶",
+    "words": [
+      {
+        "chinese": "早晨",
+        "japanese": "おはよう"
+      },
+      {
+        "chinese": "午安",
+        "japanese": "こんにちは"
+      },
+      {
+        "chinese": "早唞",
+        "japanese": "おやすみ"
+      },
+      {
+        "chinese": "再見",
+        "japanese": "さようなら"
+      },
+      {
+        "chinese": "拜拜",
+        "japanese": "バイバイ"
+      },
+      {
+        "chinese": "好高興認識你",
+        "japanese": "はじめまして"
+      },
+      {
+        "chinese": "唔該",
+        "japanese": "お願いします"
+      },
+      {
+        "chinese": "多謝",
+        "japanese": "ありがとう"
+      },
+      {
+        "chinese": "唔使客氣",
+        "japanese": "どういたしまして"
+      },
+      {
+        "chinese": "唔好意思",
+        "japanese": "すみません"
+      },
+      {
+        "chinese": "對唔住",
+        "japanese": "ごめんなさい"
+      }
+    ]
+  },
+  {
+    "id": "gratitude",
+    "name": "🤝 謝意",
+    "words": [
+      {
+        "chinese": "多謝",
+        "japanese": "ありがとう"
+      },
+      {
+        "chinese": "唔該",
+        "japanese": "すみません(呼びかけ/感謝)"
+      },
+      {
+        "chinese": "唔使客氣",
+        "japanese": "ご遠慮なく"
+      },
+      {
+        "chinese": "唔該曬",
+        "japanese": "ありがとうございました"
+      },
+      {
+        "chinese": "當然啦",
+        "japanese": "当たり前の事したまでです"
+      }
+    ]
+  },
+  {
+    "id": "questions",
+    "name": "❓ 質問",
+    "words": [
+      {
+        "chinese": "邊個啊？",
+        "japanese": "どれですか?"
+      },
+      {
+        "chinese": "邊度啊？",
+        "japanese": "どこですか?"
+      },
+      {
+        "chinese": "咩嚟嘎？",
+        "japanese": "なんですか?"
+      },
+      {
+        "chinese": "邊位啊？",
+        "japanese": "どなたですか?"
+      },
+      {
+        "chinese": "點解啊？",
+        "japanese": "何でですか?"
+      }
+    ]
+  },
+  {
+    "id": "taxi-conversation",
+    "name": "🚕タクシーでの会話",
+    "words": [
+      {
+        "chinese": "唔該去天星碼頭",
+        "japanese": "スターフェリーに行ってください"
+      },
+      {
+        "chinese": "呢度啱唔啱？",
+        "japanese": "こちらで合っていますか？"
+      },
+      {
+        "chinese": "麻煩去九龍酒店",
+        "japanese": "カオルンホテルまでお願いします"
+      },
+      {
+        "chinese": "可唔可以調低D下冷氣？",
+        "japanese": "エアコンの温度を下げてもらえますか？"
+      },
+      {
+        "chinese": "可唔可以冷氣風調細D？",
+        "japanese": "エアコンの風弱めてもらえますか？"
+      },
+      {
+        "chinese": "呢度轉右",
+        "japanese": "ここで右に曲がってください"
+      },
+      {
+        "chinese": "呢度轉左",
+        "japanese": "ここで左に曲がってください"
+      },
+      {
+        "chinese": "呢度就得",
+        "japanese": "ここで止まってください"
+      },
+      {
+        "chinese": "前面的士站就得了",
+        "japanese": "前のタクシースタンドでおろして"
+      },
+      {
+        "chinese": "唔該行紅隧",
+        "japanese": "ホンハムトンネルを経由して"
+      },
+      {
+        "chinese": "唔該行東隧",
+        "japanese": "東トンネルを経由して"
+      },
+      {
+        "chinese": "唔該行西隧",
+        "japanese": "西トンネルを経由して"
+      },
+      {
+        "chinese": "呢度落車得唔得？",
+        "japanese": "ここで降ろしてください"
+      },
+      {
+        "chinese": "唔好意思只有五百蚊紙",
+        "japanese": "すみません、五百ドル札しかないです"
+      },
+      {
+        "chinese": "過唔過海嘎？",
+        "japanese": "海の向こう側行きますか？"
+      },
+      {
+        "chinese": "唔使找錢",
+        "japanese": "お釣りは不要です"
+      },
+      {
+        "chinese": "多謝晒",
+        "japanese": "ありがとうございました"
+      },
+      {
+        "chinese": "我好似漏咗啲嘢喺車度",
+        "japanese": "荷物を車内に忘れてしまいました"
+      },
+      {
+        "chinese": "我講錯咗目的地",
+        "japanese": "違う目的地を指定してしまいました"
+      },
+      {
+        "chinese": "需要幾耐？",
+        "japanese": "何分くらいかかりますか？"
+      },
+      {
+        "chinese": "可唔可以放行李喺後座？",
+        "japanese": "後部座席に荷物を置いてもいいですか？"
+      },
+      {
+        "chinese": "可唔可以放行李喺車尾？",
+        "japanese": "荷物をトランクに置いてもいいですか？"
+      }
+    ]
+  },
+  {
+    "id": "minibus",
+    "name": "🚌ミニバス掛け声",
+    "words": [
+      {
+        "chinese": "呢度有落",
+        "japanese": "ここで降ります"
+      },
+      {
+        "chinese": "前面路口有落",
+        "japanese": "前の交差点で降ります"
+      },
+      {
+        "chinese": "巴士站有落",
+        "japanese": "バス停で降ります"
+      },
+      {
+        "chinese": "前面麥當勞有落",
+        "japanese": "前のマクドナルドで降ります"
+      },
+      {
+        "chinese": "前面銀行有落",
+        "japanese": "前の銀行で降ります"
+      },
+      {
+        "chinese": "前面紅綠燈有落",
+        "japanese": "前の信号機で降ります"
+      },
+      {
+        "chinese": "交叉交叉大廈有落",
+        "japanese": "前のXXビルで降ります"
+      },
+      {
+        "chinese": "前面轉左彎有落",
+        "japanese": "前を左に曲がったら降ります"
+      },
+      {
+        "chinese": "去唔去交叉交叉",
+        "japanese": "XXに行きますか？"
+      },
+      {
+        "chinese": "呢度係唔係終點站",
+        "japanese": "ここは終点ですか？"
+      }
+    ]
+  },
+  {
+    "id": "dont_understand",
+    "name": "🤷 分からない",
+    "words": [
+      {
+        "chinese": "唔識聽唔識講廣東話",
+        "japanese": "広東語が分からない"
+      },
+      {
+        "chinese": "唔明你講乜嘢",
+        "japanese": "何を言ってるか分からない"
+      },
+      {
+        "chinese": "可唔可以講慢啲",
+        "japanese": "ゆっくり話して"
+      },
+      {
+        "chinese": "可唔可以講多次",
+        "japanese": "もう１回言って"
+      },
+      {
+        "chinese": "可唔可以寫喺度",
+        "japanese": "ここに書いて"
+      }
+    ]
+  },
+  {
+    "id": "shopping",
+    "name": "🛒 買い物",
+    "words": [
+      {
+        "chinese": "平啲啦",
+        "japanese": "やすくして"
+      },
+      {
+        "chinese": "好貴啊",
+        "japanese": "たかい"
+      },
+      {
+        "chinese": "幾多錢",
+        "japanese": "いくら？"
+      },
+      {
+        "chinese": "畀個袋",
+        "japanese": "袋ちょうだい"
+      },
+      {
+        "chinese": "唔要袋",
+        "japanese": "袋いらない"
+      }
+    ]
+  },
+  {
+    "id": "drink_order",
+    "name": "🥤 飲み物注文",
+    "words": [
+      {
+        "chinese": "熱嘅",
+        "japanese": "ホット"
+      },
+      {
+        "chinese": "凍嘅",
+        "japanese": "冷たいの"
+      },
+      {
+        "chinese": "走冰",
+        "japanese": "氷なし"
+      },
+      {
+        "chinese": "少甜",
+        "japanese": "甘さ控えめ"
+      },
+      {
+        "chinese": "走甜",
+        "japanese": "ノンシュガー"
+      },
+      {
+        "chinese": "走奶",
+        "japanese": "ノンミルク"
+      }
+    ]
+  },
+  {
+    "id": "drink_types",
+    "name": "🍹 飲み物種類",
+    "words": [
+      {
+        "chinese": "咖啡",
+        "japanese": "コーヒー"
+      },
+      {
+        "chinese": "奶茶",
+        "japanese": "ミルクティー"
+      },
+      {
+        "chinese": "鴛鴦",
+        "japanese": "コーヒーミルクティー"
+      },
+      {
+        "chinese": "檸檬茶",
+        "japanese": "レモンティー"
+      },
+      {
+        "chinese": "珍珠奶茶",
+        "japanese": "タピオカミルクティー"
+      },
+      {
+        "chinese": "啤酒",
+        "japanese": "ビール"
+      },
+      {
+        "chinese": "可樂",
+        "japanese": "コーラ"
+      },
+      {
+        "chinese": "雪碧",
+        "japanese": "スプライト"
+      },
+      {
+        "chinese": "橙汁",
+        "japanese": "オレンジジュース"
+      },
+      {
+        "chinese": "熱朱古力",
+        "japanese": "ホットチョコレート"
+      },
+      {
+        "chinese": "紅豆冰",
+        "japanese": "小豆ミルク"
+      },
+      {
+        "chinese": "阿華田",
+        "japanese": "オバルチン"
+      }
+    ]
+  },
+  {
+    "id": "money",
+    "name": "💰 お金(香港ドル)",
+    "words": [
+      {
+        "chinese": "一蚊",
+        "japanese": "1ドル"
+      },
+      {
+        "chinese": "兩蚊",
+        "japanese": "2ドル"
+      },
+      {
+        "chinese": "三蚊",
+        "japanese": "3ドル"
+      },
+      {
+        "chinese": "四蚊",
+        "japanese": "4ドル"
+      },
+      {
+        "chinese": "五蚊",
+        "japanese": "5ドル"
+      },
+      {
+        "chinese": "六蚊",
+        "japanese": "6ドル"
+      },
+      {
+        "chinese": "七蚊",
+        "japanese": "7ドル"
+      },
+      {
+        "chinese": "八蚊",
+        "japanese": "8ドル"
+      },
+      {
+        "chinese": "九蚊",
+        "japanese": "9ドル"
+      },
+      {
+        "chinese": "十蚊",
+        "japanese": "10ドル"
+      },
+      {
+        "chinese": "一百蚊",
+        "japanese": "100ドル"
+      },
+      {
+        "chinese": "五百蚊",
+        "japanese": "500ドル"
+      },
+      {
+        "chinese": "一千蚊",
+        "japanese": "1000ドル"
+      },
+      {
+        "chinese": "一千一百蚊",
+        "japanese": "1100ドル"
+      },
+      {
+        "chinese": "九千七百六蚊",
+        "japanese": "9876ドル"
+      },
+      {
+        "chinese": "一萬蚊",
+        "japanese": "10000ドル"
+      }
+    ]
+  },
+  {
+    "id": "taste",
+    "name": "👅 味覚/食覚",
+    "words": [
+      {
+        "chinese": "甜",
+        "japanese": "甘い"
+      },
+      {
+        "chinese": "辣",
+        "japanese": "辛い"
+      },
+      {
+        "chinese": "苦",
+        "japanese": "苦い"
+      },
+      {
+        "chinese": "咸",
+        "japanese": "塩っぱい"
+      },
+      {
+        "chinese": "酸",
+        "japanese": "酸っぱい"
+      },
+      {
+        "chinese": "酸酸甜甜",
+        "japanese": "甘酸っぱい"
+      },
+      {
+        "chinese": "熱",
+        "japanese": "熱い"
+      },
+      {
+        "chinese": "凍",
+        "japanese": "冷たい"
+      },
+      {
+        "chinese": "常溫",
+        "japanese": "常温"
+      },
+      {
+        "chinese": "硬",
+        "japanese": "硬い"
+      },
+      {
+        "chinese": "腍",
+        "japanese": "軟かい"
+      },
+      {
+        "chinese": "臭",
+        "japanese": "臭い"
+      },
+      {
+        "chinese": "腥",
+        "japanese": "生臭い"
+      },
+      {
+        "chinese": "好辣",
+        "japanese": "ゲキ辛"
+      },
+      {
+        "chinese": "Q彈",
+        "japanese": "歯ごたえがある"
+      },
+      {
+        "chinese": "爽",
+        "japanese": "シャキシャキ"
+      },
+      {
+        "chinese": "好食",
+        "japanese": "美味い(食べ物)"
+      },
+      {
+        "chinese": "好飲",
+        "japanese": "美味い(飲み物)"
+      }
+    ]
+  },
+  {
+    "id": "actions",
+    "name": "🏃 動作",
+    "words": [
+      {
+        "chinese": "行",
+        "japanese": "歩く"
+      },
+      {
+        "chinese": "跑",
+        "japanese": "走る"
+      },
+      {
+        "chinese": "郁",
+        "japanese": "動く"
+      },
+      {
+        "chinese": "趴",
+        "japanese": "這う"
+      },
+      {
+        "chinese": "跳",
+        "japanese": "跳ねる"
+      },
+      {
+        "chinese": "瞓覺",
+        "japanese": "寝る"
+      },
+      {
+        "chinese": "傾計",
+        "japanese": "喋る"
+      },
+      {
+        "chinese": "打",
+        "japanese": "叩く"
+      },
+      {
+        "chinese": "撳",
+        "japanese": "指で押す"
+      },
+      {
+        "chinese": "推",
+        "japanese": "押す"
+      },
+      {
+        "chinese": "㧬",
+        "japanese": "強く押す"
+      },
+      {
+        "chinese": "踢",
+        "japanese": "蹴る"
+      },
+      {
+        "chinese": "聞",
+        "japanese": "嗅ぐ"
+      },
+      {
+        "chinese": "飲",
+        "japanese": "飲む"
+      },
+      {
+        "chinese": "食",
+        "japanese": "食べる"
+      }
+    ]
+  },
+  {
+    "id": "roast_meats",
+    "name": "🍖 燒味",
+    "words": [
+      {
+        "chinese": "叉燒",
+        "japanese": "チャーシュー"
+      },
+      {
+        "chinese": "燒肉",
+        "japanese": "カリカリ豚肉"
+      },
+      {
+        "chinese": "乳豬",
+        "japanese": "豚丸焼き"
+      },
+      {
+        "chinese": "燒鵝",
+        "japanese": "ガチョウ"
+      },
+      {
+        "chinese": "燒鴨",
+        "japanese": "アヒル"
+      },
+      {
+        "chinese": "白切雞",
+        "japanese": "茹で鶏"
+      },
+      {
+        "chinese": "醬油雞",
+        "japanese": "醤油漬け鶏"
+      }
+    ]
+  },
+  {
+    "id": "cha_chaan_teng",
+    "name": "🍽️ 茶餐廳",
+    "words": [
+      {
+        "chinese": "揚州炒飯",
+        "japanese": "チャーハン"
+      },
+      {
+        "chinese": "福建炒飯",
+        "japanese": "あんかけチャーハン"
+      },
+      {
+        "chinese": "西炒飯",
+        "japanese": "ケチャップチャーハン"
+      },
+      {
+        "chinese": "星洲炒米",
+        "japanese": "カレー味の焼きビーフン"
+      },
+      {
+        "chinese": "肉絲炒麵",
+        "japanese": "細切り肉のカリカリ面"
+      },
+      {
+        "chinese": "乾炒牛河",
+        "japanese": "牛肉の炒めフォー"
+      },
+      {
+        "chinese": "洋蔥豬排飯",
+        "japanese": "豚テキたまねぎ飯"
+      },
+      {
+        "chinese": "撈丁",
+        "japanese": "混ぜ出前一丁"
+      },
+      {
+        "chinese": "出前一丁",
+        "japanese": "出前一丁"
+      },
+      {
+        "chinese": "雞髀",
+        "japanese": "鶏モモ"
+      },
+      {
+        "chinese": "炸雞翼",
+        "japanese": "手羽先"
+      },
+      {
+        "chinese": "西吐司",
+        "japanese": "フレンチトースト"
+      },
+      {
+        "chinese": "波蘿包",
+        "japanese": "パイナップルパン"
+      },
+      {
+        "chinese": "蛋撻",
+        "japanese": "タルト"
+      },
+      {
+        "chinese": "炸薯條",
+        "japanese": "フレンチフライ"
+      },
+      {
+        "chinese": "三明治",
+        "japanese": "サンドイッチ"
+      },
+      {
+        "chinese": "粥",
+        "japanese": "お粥"
+      },
+      {
+        "chinese": "油條",
+        "japanese": "揚げパン"
+      },
+      {
+        "chinese": "通粉",
+        "japanese": "マカロニ"
+      },
+      {
+        "chinese": "米線",
+        "japanese": "米線"
+      },
+      {
+        "chinese": "咖哩",
+        "japanese": "カレー"
+      }
+    ]
+  },
+  {
+    "id": "dim_sum",
+    "name": "🥟 飲茶",
+    "words": [
+      {
+        "chinese": "蝦餃",
+        "japanese": "えびぎょうざ"
+      },
+      {
+        "chinese": "燒賣",
+        "japanese": "しゅうまい"
+      },
+      {
+        "chinese": "叉燒包",
+        "japanese": "チャーシュー饅頭"
+      },
+      {
+        "chinese": "蘿蔔糕",
+        "japanese": "大根餅"
+      },
+      {
+        "chinese": "腸粉",
+        "japanese": "腸粉"
+      },
+      {
+        "chinese": "馬拉糕",
+        "japanese": "馬拉糕"
+      },
+      {
+        "chinese": "鳳爪",
+        "japanese": "鶏の爪"
+      },
+      {
+        "chinese": "春卷",
+        "japanese": "春卷"
+      },
+      {
+        "chinese": "皮蛋瘦肉粥",
+        "japanese": "ピータン粥"
+      },
+      {
+        "chinese": "豉汁排骨",
+        "japanese": "蒸しスペアリブ"
+      },
+      {
+        "chinese": "炒飯",
+        "japanese": "チャーハン"
+      },
+      {
+        "chinese": "小籠包",
+        "japanese": "ショウロンポウ"
+      }
+    ]
+  },
+  {
+    "id": "tea",
+    "name": "🍵 お茶",
+    "words": [
+      {
+        "chinese": "鐵觀音",
+        "japanese": "鉄観音"
+      },
+      {
+        "chinese": "香片",
+        "japanese": "ジャスミン"
+      },
+      {
+        "chinese": "壽眉",
+        "japanese": "ショーメイ"
+      },
+      {
+        "chinese": "水仙",
+        "japanese": "黒ウーロン茶"
+      },
+      {
+        "chinese": "菊花",
+        "japanese": "菊茶"
+      },
+      {
+        "chinese": "普洱",
+        "japanese": "プーアル"
+      },
+      {
+        "chinese": "菊普",
+        "japanese": "菊・プーアル"
+      }
+    ]
+  },
+  {
+    "id": "tableware_condiments",
+    "name": "🍴 食器/調味料",
+    "words": [
+      {
+        "chinese": "筷子",
+        "japanese": "箸"
+      },
+      {
+        "chinese": "匙羹",
+        "japanese": "スプーン/レンゲ"
+      },
+      {
+        "chinese": "茶杯",
+        "japanese": "お茶コップ"
+      },
+      {
+        "chinese": "細碟",
+        "japanese": "小皿"
+      },
+      {
+        "chinese": "細碗",
+        "japanese": "小さいお椀"
+      },
+      {
+        "chinese": "牙籤",
+        "japanese": "爪楊枝"
+      },
+      {
+        "chinese": "叉",
+        "japanese": "フォーク"
+      },
+      {
+        "chinese": "刀",
+        "japanese": "ナイフ"
+      },
+      {
+        "chinese": "紙巾",
+        "japanese": "ティッシュ"
+      },
+      {
+        "chinese": "豉油",
+        "japanese": "醤油"
+      },
+      {
+        "chinese": "喼汁",
+        "japanese": "ウスターソース"
+      },
+      {
+        "chinese": "蠔油",
+        "japanese": "牡蠣ソース"
+      },
+      {
+        "chinese": "茄汁",
+        "japanese": "ケチャップ"
+      },
+      {
+        "chinese": "鹽",
+        "japanese": "塩"
+      },
+      {
+        "chinese": "胡椒粉",
+        "japanese": "コショウ"
+      },
+      {
+        "chinese": "白糖",
+        "japanese": "白砂糖"
+      },
+      {
+        "chinese": "咖啡糖",
+        "japanese": "コーヒー砂糖"
+      },
+      {
+        "chinese": "红醋",
+        "japanese": "赤酢"
+      },
+      {
+        "chinese": "黑醋",
+        "japanese": "黒酢"
+      }
+    ]
+  },
+  {
+    "id": "ingredients",
+    "name": "🥬 食材",
+    "words": [
+      {
+        "chinese": "豬肉",
+        "japanese": "豚肉"
+      },
+      {
+        "chinese": "牛肉",
+        "japanese": "牛肉"
+      },
+      {
+        "chinese": "雞肉",
+        "japanese": "鶏肉"
+      },
+      {
+        "chinese": "魚",
+        "japanese": "魚"
+      },
+      {
+        "chinese": "蝦",
+        "japanese": "エビ"
+      },
+      {
+        "chinese": "蟹",
+        "japanese": "カニ"
+      },
+      {
+        "chinese": "蛋",
+        "japanese": "卵"
+      },
+      {
+        "chinese": "飯",
+        "japanese": "ご飯"
+      },
+      {
+        "chinese": "麵",
+        "japanese": "麺"
+      },
+      {
+        "chinese": "菜",
+        "japanese": "野菜"
+      },
+      {
+        "chinese": "豆腐",
+        "japanese": "豆腐"
+      },
+      {
+        "chinese": "冬菇",
+        "japanese": "椎茸"
+      },
+      {
+        "chinese": "洋蔥",
+        "japanese": "玉ねぎ"
+      },
+      {
+        "chinese": "蒜",
+        "japanese": "ニンニク"
+      },
+      {
+        "chinese": "薑",
+        "japanese": "ショウガ"
+      },
+      {
+        "chinese": "蔥",
+        "japanese": "ネギ"
+      },
+      {
+        "chinese": "辣椒",
+        "japanese": "唐辛子"
+      },
+      {
+        "chinese": "紅蘿蔔",
+        "japanese": "ニンジン"
+      },
+      {
+        "chinese": "薯仔",
+        "japanese": "ジャガイモ"
+      },
+      {
+        "chinese": "蕃茄",
+        "japanese": "トマト"
+      },
+      {
+        "chinese": "青瓜",
+        "japanese": "キュウリ"
+      },
+      {
+        "chinese": "生菜",
+        "japanese": "レタス"
+      },
+      {
+        "chinese": "椰菜",
+        "japanese": "キャベツ"
+      },
+      {
+        "chinese": "茄子",
+        "japanese": "ナス"
+      },
+      {
+        "chinese": "芽菜",
+        "japanese": "もやし"
+      },
+      {
+        "chinese": "粟米",
+        "japanese": "トウモロコシ"
+      },
+      {
+        "chinese": "南瓜",
+        "japanese": "カボチャ"
+      },
+      {
+        "chinese": "西蘭花",
+        "japanese": "ブロッコリー"
+      },
+      {
+        "chinese": "椰菜花",
+        "japanese": "カリフラワー"
+      },
+      {
+        "chinese": "菠菜",
+        "japanese": "ホウレンソウ"
+      },
+      {
+        "chinese": "西芹",
+        "japanese": "セロリ"
+      },
+      {
+        "chinese": "豆",
+        "japanese": "豆"
+      },
+      {
+        "chinese": "花生",
+        "japanese": "ピーナッツ"
+      },
+      {
+        "chinese": "蘋果",
+        "japanese": "リンゴ"
+      },
+      {
+        "chinese": "橙",
+        "japanese": "オレンジ"
+      },
+      {
+        "chinese": "香蕉",
+        "japanese": "バナナ"
+      },
+      {
+        "chinese": "西瓜",
+        "japanese": "スイカ"
+      },
+      {
+        "chinese": "提子",
+        "japanese": "ブドウ"
+      },
+      {
+        "chinese": "士多啤梨",
+        "japanese": "イチゴ"
+      },
+      {
+        "chinese": "桃",
+        "japanese": "モモ"
+      },
+      {
+        "chinese": "梨",
+        "japanese": "ナシ"
+      },
+      {
+        "chinese": "菠蘿",
+        "japanese": "パイナップル"
+      },
+      {
+        "chinese": "芒果",
+        "japanese": "マンゴー"
+      },
+      {
+        "chinese": "奇異果",
+        "japanese": "キウイ"
+      },
+      {
+        "chinese": "檸檬",
+        "japanese": "レモン"
+      },
+      {
+        "chinese": "車厘子",
+        "japanese": "サクランボ"
+      },
+      {
+        "chinese": "榴槤",
+        "japanese": "ドリアン"
+      }
+    ]
+  },
+  {
+    "id": "cooking_methods",
+    "name": "👨‍🍳 調理法",
+    "words": [
+      {
+        "chinese": "炒",
+        "japanese": "炒める"
+      },
+      {
+        "chinese": "炸",
+        "japanese": "揚げる"
+      },
+      {
+        "chinese": "煲",
+        "japanese": "煮る"
+      },
+      {
+        "chinese": "蒸",
+        "japanese": "蒸す"
+      },
+      {
+        "chinese": "燒",
+        "japanese": "焼く"
+      },
+      {
+        "chinese": "燉",
+        "japanese": "煮込む"
+      },
+      {
+        "chinese": "生",
+        "japanese": "生"
+      },
+      {
+        "chinese": "熟",
+        "japanese": "火が通った"
+      },
+      {
+        "chinese": "全熟",
+        "japanese": "よく火が通った"
+      },
+      {
+        "chinese": "半熟",
+        "japanese": "半分火が通った"
+      },
+      {
+        "chinese": "半生",
+        "japanese": "レア"
+      }
+    ]
+  },
+  {
+    "id": "time",
+    "name": "⏰ 時間",
+    "words": [
+      {
+        "chinese": "朝早",
+        "japanese": "朝"
+      },
+      {
+        "chinese": "中午",
+        "japanese": "昼"
+      },
+      {
+        "chinese": "下晝",
+        "japanese": "午後"
+      },
+      {
+        "chinese": "夜晚",
+        "japanese": "夜"
+      },
+      {
+        "chinese": "半夜",
+        "japanese": "深夜"
+      },
+      {
+        "chinese": "而家",
+        "japanese": "今"
+      },
+      {
+        "chinese": "遲啲",
+        "japanese": "後で"
+      },
+      {
+        "chinese": "之前",
+        "japanese": "前に"
+      },
+      {
+        "chinese": "之後",
+        "japanese": "後に"
+      },
+      {
+        "chinese": "今日",
+        "japanese": "今日"
+      },
+      {
+        "chinese": "聽日",
+        "japanese": "明日"
+      },
+      {
+        "chinese": "尋日",
+        "japanese": "昨日"
+      },
+      {
+        "chinese": "後日",
+        "japanese": "明後日"
+      },
+      {
+        "chinese": "前日",
+        "japanese": "一昨日"
+      },
+      {
+        "chinese": "今個禮拜",
+        "japanese": "今週"
+      },
+      {
+        "chinese": "下個禮拜",
+        "japanese": "来週"
+      },
+      {
+        "chinese": "上個禮拜",
+        "japanese": "先週"
+      },
+      {
+        "chinese": "今個月",
+        "japanese": "今月"
+      },
+      {
+        "chinese": "下個月",
+        "japanese": "来月"
+      },
+      {
+        "chinese": "上個月",
+        "japanese": "先月"
+      },
+      {
+        "chinese": "今年",
+        "japanese": "今年"
+      },
+      {
+        "chinese": "下年",
+        "japanese": "来年"
+      },
+      {
+        "chinese": "舊年",
+        "japanese": "去年"
+      }
+    ]
+  },
+  {
+    "id": "days_of_week",
+    "name": "📅 曜日",
+    "words": [
+      {
+        "chinese": "星期一",
+        "japanese": "月曜日"
+      },
+      {
+        "chinese": "星期二",
+        "japanese": "火曜日"
+      },
+      {
+        "chinese": "星期三",
+        "japanese": "水曜日"
+      },
+      {
+        "chinese": "星期四",
+        "japanese": "木曜日"
+      },
+      {
+        "chinese": "星期五",
+        "japanese": "金曜日"
+      },
+      {
+        "chinese": "星期六",
+        "japanese": "土曜日"
+      },
+      {
+        "chinese": "星期日",
+        "japanese": "日曜日"
+      }
+    ]
+  },
+  {
+    "id": "months",
+    "name": "📆 月",
+    "words": [
+      {
+        "chinese": "一月",
+        "japanese": "1月"
+      },
+      {
+        "chinese": "二月",
+        "japanese": "2月"
+      },
+      {
+        "chinese": "三月",
+        "japanese": "3月"
+      },
+      {
+        "chinese": "四月",
+        "japanese": "4月"
+      },
+      {
+        "chinese": "五月",
+        "japanese": "5月"
+      },
+      {
+        "chinese": "六月",
+        "japanese": "6月"
+      },
+      {
+        "chinese": "七月",
+        "japanese": "7月"
+      },
+      {
+        "chinese": "八月",
+        "japanese": "8月"
+      },
+      {
+        "chinese": "九月",
+        "japanese": "9月"
+      },
+      {
+        "chinese": "十月",
+        "japanese": "10月"
+      },
+      {
+        "chinese": "十一月",
+        "japanese": "11月"
+      },
+      {
+        "chinese": "十二月",
+        "japanese": "12月"
+      }
+    ]
+  },
+  {
+    "id": "directions",
+    "name": "🧭 方向",
+    "words": [
+      {
+        "chinese": "上",
+        "japanese": "上"
+      },
+      {
+        "chinese": "下",
+        "japanese": "下"
+      },
+      {
+        "chinese": "左",
+        "japanese": "左"
+      },
+      {
+        "chinese": "右",
+        "japanese": "右"
+      },
+      {
+        "chinese": "前",
+        "japanese": "前"
+      },
+      {
+        "chinese": "後",
+        "japanese": "後ろ"
+      },
+      {
+        "chinese": "入面",
+        "japanese": "中"
+      },
+      {
+        "chinese": "出面",
+        "japanese": "外"
+      },
+      {
+        "chinese": "北",
+        "japanese": "北"
+      },
+      {
+        "chinese": "南",
+        "japanese": "南"
+      },
+      {
+        "chinese": "東",
+        "japanese": "東"
+      },
+      {
+        "chinese": "西",
+        "japanese": "西"
+      }
+    ]
+  },
+  {
+    "id": "places",
+    "name": "📍 場所",
+    "words": [
+      {
+        "chinese": "呢度",
+        "japanese": "ここ"
+      },
+      {
+        "chinese": "嗰度",
+        "japanese": "そこ"
+      },
+      {
+        "chinese": "屋企",
+        "japanese": "家"
+      },
+      {
+        "chinese": "學校",
+        "japanese": "学校"
+      },
+      {
+        "chinese": "辦公室",
+        "japanese": "オフィス"
+      },
+      {
+        "chinese": "醫院",
+        "japanese": "病院"
+      },
+      {
+        "chinese": "餐廳",
+        "japanese": "レストラン"
+      },
+      {
+        "chinese": "超級市場",
+        "japanese": "スーパ"
+      },
+      {
+        "chinese": "車站",
+        "japanese": "駅"
+      },
+      {
+        "chinese": "機場",
+        "japanese": "空港"
+      },
+      {
+        "chinese": "銀行",
+        "japanese": "銀行"
+      },
+      {
+        "chinese": "郵局",
+        "japanese": "郵便局"
+      },
+      {
+        "chinese": "圖書館",
+        "japanese": "図書館"
+      },
+      {
+        "chinese": "公園",
+        "japanese": "公園"
+      },
+      {
+        "chinese": "沙灘",
+        "japanese": "ビーチ"
+      },
+      {
+        "chinese": "山",
+        "japanese": "山"
+      },
+      {
+        "chinese": "河",
+        "japanese": "川"
+      },
+      {
+        "chinese": "海",
+        "japanese": "海"
+      },
+      {
+        "chinese": "城市",
+        "japanese": "都市"
+      },
+      {
+        "chinese": "鄉下",
+        "japanese": "田舎"
+      }
+    ]
+  },
+  {
+    "id": "transportation",
+    "name": "🚇 交通",
+    "words": [
+      {
+        "chinese": "巴士",
+        "japanese": "バス"
+      },
+      {
+        "chinese": "火車",
+        "japanese": "電車"
+      },
+      {
+        "chinese": "地鐵",
+        "japanese": "地下鉄"
+      },
+      {
+        "chinese": "的士",
+        "japanese": "タクシー"
+      },
+      {
+        "chinese": "車",
+        "japanese": "車"
+      },
+      {
+        "chinese": "單車",
+        "japanese": "自転車"
+      },
+      {
+        "chinese": "電單車",
+        "japanese": "バイク"
+      },
+      {
+        "chinese": "船",
+        "japanese": "船"
+      },
+      {
+        "chinese": "飛機",
+        "japanese": "飛行機"
+      },
+      {
+        "chinese": "行路",
+        "japanese": "歩く"
+      }
+    ]
+  },
+  {
+    "id": "weather",
+    "name": "☀️ 天気",
+    "words": [
+      {
+        "chinese": "晴",
+        "japanese": "晴れ"
+      },
+      {
+        "chinese": "陰",
+        "japanese": "曇り"
+      },
+      {
+        "chinese": "落雨",
+        "japanese": "雨"
+      },
+      {
+        "chinese": "落雪",
+        "japanese": "雪"
+      },
+      {
+        "chinese": "大風",
+        "japanese": "風"
+      },
+      {
+        "chinese": "熱",
+        "japanese": "暑い"
+      },
+      {
+        "chinese": "凍",
+        "japanese": "寒い"
+      },
+      {
+        "chinese": "濕",
+        "japanese": "湿気"
+      },
+      {
+        "chinese": "乾",
+        "japanese": "乾燥"
+      },
+      {
+        "chinese": "雷雨",
+        "japanese": "雷雨"
+      },
+      {
+        "chinese": "大霧",
+        "japanese": "霧"
+      },
+      {
+        "chinese": "颱風",
+        "japanese": "台風"
+      }
+    ]
+  },
+  {
+    "id": "colors",
+    "name": "🎨 色",
+    "words": [
+      {
+        "chinese": "紅色",
+        "japanese": "赤"
+      },
+      {
+        "chinese": "藍色",
+        "japanese": "青"
+      },
+      {
+        "chinese": "黃色",
+        "japanese": "黄"
+      },
+      {
+        "chinese": "綠色",
+        "japanese": "緑"
+      },
+      {
+        "chinese": "橙色",
+        "japanese": "オレンジ"
+      },
+      {
+        "chinese": "紫色",
+        "japanese": "紫"
+      },
+      {
+        "chinese": "粉紅色",
+        "japanese": "ピンク"
+      },
+      {
+        "chinese": "啡色",
+        "japanese": "茶色"
+      },
+      {
+        "chinese": "黑色",
+        "japanese": "黒"
+      },
+      {
+        "chinese": "白色",
+        "japanese": "白"
+      },
+      {
+        "chinese": "灰色",
+        "japanese": "灰色"
+      },
+      {
+        "chinese": "金色",
+        "japanese": "金"
+      },
+      {
+        "chinese": "銀色",
+        "japanese": "銀"
+      }
+    ]
+  },
+  {
+    "id": "family",
+    "name": "👨‍👩‍👧‍👦 家族",
+    "words": [
+      {
+        "chinese": "爸爸",
+        "japanese": "父"
+      },
+      {
+        "chinese": "媽媽",
+        "japanese": "母"
+      },
+      {
+        "chinese": "哥哥",
+        "japanese": "兄"
+      },
+      {
+        "chinese": "姐姐",
+        "japanese": "姉"
+      },
+      {
+        "chinese": "弟弟",
+        "japanese": "弟"
+      },
+      {
+        "chinese": "妹妹",
+        "japanese": "妹"
+      },
+      {
+        "chinese": "老公",
+        "japanese": "夫"
+      },
+      {
+        "chinese": "老婆",
+        "japanese": "妻"
+      },
+      {
+        "chinese": "仔",
+        "japanese": "息子"
+      },
+      {
+        "chinese": "女",
+        "japanese": "娘"
+      },
+      {
+        "chinese": "爺爺",
+        "japanese": "祖父"
+      },
+      {
+        "chinese": "嫲嫲",
+        "japanese": "祖母"
+      },
+      {
+        "chinese": "叔叔",
+        "japanese": "叔父"
+      },
+      {
+        "chinese": "阿姨",
+        "japanese": "叔母"
+      },
+      {
+        "chinese": "表哥",
+        "japanese": "いとこ"
+      }
+    ]
+  },
+  {
+    "id": "jobs",
+    "name": "👔 職業",
+    "words": [
+      {
+        "chinese": "老師",
+        "japanese": "先生"
+      },
+      {
+        "chinese": "醫生",
+        "japanese": "医者"
+      },
+      {
+        "chinese": "護士",
+        "japanese": "看護師"
+      },
+      {
+        "chinese": "工程師",
+        "japanese": "エンジニア"
+      },
+      {
+        "chinese": "程序員",
+        "japanese": "プログラマー"
+      },
+      {
+        "chinese": "廚師",
+        "japanese": "シェフ"
+      },
+      {
+        "chinese": "警察",
+        "japanese": "警察官"
+      },
+      {
+        "chinese": "消防員",
+        "japanese": "消防士"
+      },
+      {
+        "chinese": "律師",
+        "japanese": "弁護士"
+      },
+      {
+        "chinese": "會計師",
+        "japanese": "会計士"
+      },
+      {
+        "chinese": "銷售員",
+        "japanese": "営業マン"
+      },
+      {
+        "chinese": "經理",
+        "japanese": "マネージャー"
+      },
+      {
+        "chinese": "藝術家",
+        "japanese": "アーティスト"
+      },
+      {
+        "chinese": "音樂家",
+        "japanese": "ミュージシャン"
+      },
+      {
+        "chinese": "演員",
+        "japanese": "俳優"
+      }
+    ]
+  },
+  {
+    "id": "animals",
+    "name": "🐶 動物",
+    "words": [
+      {
+        "chinese": "狗",
+        "japanese": "犬"
+      },
+      {
+        "chinese": "貓",
+        "japanese": "猫"
+      },
+      {
+        "chinese": "雀仔",
+        "japanese": "鳥"
+      },
+      {
+        "chinese": "魚",
+        "japanese": "魚"
+      },
+      {
+        "chinese": "兔仔",
+        "japanese": "ウサギ"
+      },
+      {
+        "chinese": "馬",
+        "japanese": "馬"
+      },
+      {
+        "chinese": "牛",
+        "japanese": "牛"
+      },
+      {
+        "chinese": "豬",
+        "japanese": "豚"
+      },
+      {
+        "chinese": "雞",
+        "japanese": "鶏"
+      },
+      {
+        "chinese": "鴨",
+        "japanese": "アヒル"
+      },
+      {
+        "chinese": "鵝",
+        "japanese": "ガチョウ"
+      },
+      {
+        "chinese": "羊",
+        "japanese": "羊"
+      },
+      {
+        "chinese": "馬騮",
+        "japanese": "猿"
+      },
+      {
+        "chinese": "老虎",
+        "japanese": "トラ"
+      },
+      {
+        "chinese": "獅子",
+        "japanese": "ライオン"
+      },
+      {
+        "chinese": "大笨象",
+        "japanese": "象"
+      },
+      {
+        "chinese": "長頸鹿",
+        "japanese": "キリン"
+      },
+      {
+        "chinese": "企鵝",
+        "japanese": "ペンギン"
+      },
+      {
+        "chinese": "熊",
+        "japanese": "クマ"
+      },
+      {
+        "chinese": "熊貓",
+        "japanese": "パンダ"
+      }
+    ]
+  },
+  {
+    "id": "body_parts",
+    "name": "🦵 体の部位",
+    "words": [
+      {
+        "chinese": "頭",
+        "japanese": "頭"
+      },
+      {
+        "chinese": "面",
+        "japanese": "顔"
+      },
+      {
+        "chinese": "眼",
+        "japanese": "目"
+      },
+      {
+        "chinese": "鼻",
+        "japanese": "鼻"
+      },
+      {
+        "chinese": "口",
+        "japanese": "口"
+      },
+      {
+        "chinese": "耳",
+        "japanese": "耳"
+      },
+      {
+        "chinese": "頭髮",
+        "japanese": "髪"
+      },
+      {
+        "chinese": "頸",
+        "japanese": "首"
+      },
+      {
+        "chinese": "膊頭",
+        "japanese": "肩"
+      },
+      {
+        "chinese": "手臂",
+        "japanese": "腕"
+      },
+      {
+        "chinese": "手",
+        "japanese": "手"
+      },
+      {
+        "chinese": "手指",
+        "japanese": "指"
+      },
+      {
+        "chinese": "胸",
+        "japanese": "胸"
+      },
+      {
+        "chinese": "背脊",
+        "japanese": "背中"
+      },
+      {
+        "chinese": "肚",
+        "japanese": "お腹"
+      },
+      {
+        "chinese": "腳",
+        "japanese": "足"
+      },
+      {
+        "chinese": "膝頭",
+        "japanese": "膝"
+      },
+      {
+        "chinese": "腳板",
+        "japanese": "足"
+      },
+      {
+        "chinese": "腳趾",
+        "japanese": "つま先"
+      }
+    ]
+  },
+  {
+    "id": "emotions",
+    "name": "😊 感情",
+    "words": [
+      {
+        "chinese": "開心",
+        "japanese": "嬉しい"
+      },
+      {
+        "chinese": "傷心",
+        "japanese": "悲しい"
+      },
+      {
+        "chinese": "嬲",
+        "japanese": "怒っている"
+      },
+      {
+        "chinese": "驚",
+        "japanese": "怖い"
+      },
+      {
+        "chinese": "嚇一跳",
+        "japanese": "驚いた"
+      },
+      {
+        "chinese": "攰",
+        "japanese": "疲れた"
+      },
+      {
+        "chinese": "悶",
+        "japanese": "退屈"
+      },
+      {
+        "chinese": "興奮",
+        "japanese": "興奮した"
+      },
+      {
+        "chinese": "緊張",
+        "japanese": "緊張した"
+      },
+      {
+        "chinese": "放鬆",
+        "japanese": "リラックスした"
+      },
+      {
+        "chinese": "混亂",
+        "japanese": "混乱した"
+      },
+      {
+        "chinese": "自豪",
+        "japanese": "誇りに思う"
+      },
+      {
+        "chinese": "妒忌",
+        "japanese": "嫉妬深い"
+      },
+      {
+        "chinese": "孤單",
+        "japanese": "寂しい"
+      },
+      {
+        "chinese": "感恩",
+        "japanese": "感謝している"
+      }
+    ]
+  },
+  {
+    "id": "adjectives",
+    "name": "📝 形容詞",
+    "words": [
+      {
+        "chinese": "大",
+        "japanese": "大きい"
+      },
+      {
+        "chinese": "細",
+        "japanese": "小さい"
+      },
+      {
+        "chinese": "高",
+        "japanese": "高い"
+      },
+      {
+        "chinese": "矮",
+        "japanese": "低い"
+      },
+      {
+        "chinese": "長",
+        "japanese": "長い"
+      },
+      {
+        "chinese": "短",
+        "japanese": "短い"
+      },
+      {
+        "chinese": "闊",
+        "japanese": "広い"
+      },
+      {
+        "chinese": "窄",
+        "japanese": "狭い"
+      },
+      {
+        "chinese": "重",
+        "japanese": "重い"
+      },
+      {
+        "chinese": "輕",
+        "japanese": "軽い"
+      },
+      {
+        "chinese": "快",
+        "japanese": "速い"
+      },
+      {
+        "chinese": "慢",
+        "japanese": "遅い"
+      },
+      {
+        "chinese": "新",
+        "japanese": "新しい"
+      },
+      {
+        "chinese": "舊",
+        "japanese": "古い"
+      },
+      {
+        "chinese": "好",
+        "japanese": "良い"
+      },
+      {
+        "chinese": "差",
+        "japanese": "悪い"
+      },
+      {
+        "chinese": "靚",
+        "japanese": "美しい"
+      },
+      {
+        "chinese": "醜",
+        "japanese": "醜い"
+      },
+      {
+        "chinese": "容易",
+        "japanese": "簡単"
+      },
+      {
+        "chinese": "難",
+        "japanese": "難しい"
+      }
+    ]
+  },
+  {
+    "id": "pronouns",
+    "name": "👤 代名詞",
+    "words": [
+      {
+        "chinese": "我",
+        "japanese": "私"
+      },
+      {
+        "chinese": "你",
+        "japanese": "あなた"
+      },
+      {
+        "chinese": "佢",
+        "japanese": "彼"
+      },
+      {
+        "chinese": "佢",
+        "japanese": "彼女"
+      },
+      {
+        "chinese": "佢",
+        "japanese": "それ"
+      },
+      {
+        "chinese": "我哋",
+        "japanese": "私たち"
+      },
+      {
+        "chinese": "你哋",
+        "japanese": "あなたたち"
+      },
+      {
+        "chinese": "佢哋",
+        "japanese": "彼ら"
+      },
+      {
+        "chinese": "呢個",
+        "japanese": "これ"
+      },
+      {
+        "chinese": "嗰個",
+        "japanese": "それ"
+      },
+      {
+        "chinese": "呢啲",
+        "japanese": "これら"
+      },
+      {
+        "chinese": "嗰啲",
+        "japanese": "それら"
+      }
+    ]
+  },
+  {
+    "id": "question_words",
+    "name": "❓ 疑問詞",
+    "words": [
+      {
+        "chinese": "邊個",
+        "japanese": "誰"
+      },
+      {
+        "chinese": "乜嘢",
+        "japanese": "何"
+      },
+      {
+        "chinese": "幾時",
+        "japanese": "いつ"
+      },
+      {
+        "chinese": "邊度",
+        "japanese": "どこ"
+      },
+      {
+        "chinese": "點解",
+        "japanese": "なぜ"
+      },
+      {
+        "chinese": "點樣",
+        "japanese": "どのように"
+      },
+      {
+        "chinese": "邊個",
+        "japanese": "どれ"
+      },
+      {
+        "chinese": "幾多",
+        "japanese": "いくつ"
+      },
+      {
+        "chinese": "幾多錢",
+        "japanese": "いくら"
+      }
+    ]
+  },
+  {
+    "id": "conjunctions",
+    "name": "🔗 接続詞",
+    "words": [
+      {
+        "chinese": "同",
+        "japanese": "と"
+      },
+      {
+        "chinese": "但係",
+        "japanese": "しかし"
+      },
+      {
+        "chinese": "定",
+        "japanese": "または"
+      },
+      {
+        "chinese": "因為",
+        "japanese": "なぜなら"
+      },
+      {
+        "chinese": "所以",
+        "japanese": "だから"
+      },
+      {
+        "chinese": "如果",
+        "japanese": "もし"
+      },
+      {
+        "chinese": "當",
+        "japanese": "〜の時"
+      },
+      {
+        "chinese": "當...嘅時候",
+        "japanese": "〜の間"
+      },
+      {
+        "chinese": "之前",
+        "japanese": "〜の前に"
+      },
+      {
+        "chinese": "之後",
+        "japanese": "〜の後に"
+      }
+    ]
+  },
+  {
+    "id": "adverbs",
+    "name": "📊 副詞",
+    "words": [
+      {
+        "chinese": "好",
+        "japanese": "とても"
+      },
+      {
+        "chinese": "真係",
+        "japanese": "本当に"
+      },
+      {
+        "chinese": "成日",
+        "japanese": "いつも"
+      },
+      {
+        "chinese": "經常",
+        "japanese": "よく"
+      },
+      {
+        "chinese": "有時",
+        "japanese": "時々"
+      },
+      {
+        "chinese": "從來冇",
+        "japanese": "決して〜ない"
+      },
+      {
+        "chinese": "快啲",
+        "japanese": "速く"
+      },
+      {
+        "chinese": "慢慢",
+        "japanese": "ゆっくり"
+      },
+      {
+        "chinese": "小心",
+        "japanese": "注意深く"
+      },
+      {
+        "chinese": "大聲",
+        "japanese": "大声で"
+      }
+    ]
+  },
+  {
+    "id": "prepositions",
+    "name": "🔗 前置詞",
+    "words": [
+      {
+        "chinese": "喺...入面",
+        "japanese": "〜の中に"
+      },
+      {
+        "chinese": "喺...上面",
+        "japanese": "〜の上に"
+      },
+      {
+        "chinese": "喺...下面",
+        "japanese": "〜の下に"
+      },
+      {
+        "chinese": "喺...前面",
+        "japanese": "〜の前に"
+      },
+      {
+        "chinese": "喺...後面",
+        "japanese": "〜の後ろに"
+      },
+      {
+        "chinese": "喺...隔籬",
+        "japanese": "〜の隣に"
+      },
+      {
+        "chinese": "喺...之間",
+        "japanese": "〜の間に"
+      },
+      {
+        "chinese": "喺",
+        "japanese": "〜で"
+      },
+      {
+        "chinese": "去",
+        "japanese": "〜へ"
+      },
+      {
+        "chinese": "由",
+        "japanese": "〜から"
+      }
+    ]
+  },
+  {
+    "id": "quantifiers",
+    "name": "🔢 数量詞",
+    "words": [
+      {
+        "chinese": "好多",
+        "japanese": "たくさん"
+      },
+      {
+        "chinese": "好少",
+        "japanese": "少し"
+      },
+      {
+        "chinese": "一啲",
+        "japanese": "いくつかの"
+      },
+      {
+        "chinese": "全部",
+        "japanese": "全ての"
+      },
+      {
+        "chinese": "冇",
+        "japanese": "何も〜ない"
+      },
+      {
+        "chinese": "多啲",
+        "japanese": "もっと"
+      },
+      {
+        "chinese": "少啲",
+        "japanese": "より少なく"
+      },
+      {
+        "chinese": "夠",
+        "japanese": "十分"
+      },
+      {
+        "chinese": "太多",
+        "japanese": "多すぎる"
+      },
+      {
+        "chinese": "太少",
+        "japanese": "少なすぎる"
+      }
+    ]
+  },
+  {
+    "id": "opinions",
+    "name": "💭 意見表現",
+    "words": [
+      {
+        "chinese": "我覺得",
+        "japanese": "私は思う"
+      },
+      {
+        "chinese": "我嘅意見係",
+        "japanese": "私の意見では"
+      },
+      {
+        "chinese": "我同意",
+        "japanese": "私は賛成です"
+      },
+      {
+        "chinese": "我唔同意",
+        "japanese": "私は反対です"
+      },
+      {
+        "chinese": "我鍾意",
+        "japanese": "私は好きです"
+      },
+      {
+        "chinese": "我唔鍾意",
+        "japanese": "私は嫌いです"
+      },
+      {
+        "chinese": "我寧願",
+        "japanese": "私は〜の方が好きです"
+      },
+      {
+        "chinese": "我建議",
+        "japanese": "私は提案します"
+      },
+      {
+        "chinese": "我推薦",
+        "japanese": "私はおすすめします"
+      },
+      {
+        "chinese": "我諗",
+        "japanese": "私は疑問に思います"
+      }
+    ]
+  },
+  {
+    "id": "permissions",
+    "name": "🚫 許可・禁止表現",
+    "words": [
+      {
+        "chinese": "可唔可以",
+        "japanese": "〜してもいいですか"
+      },
+      {
+        "chinese": "請",
+        "japanese": "お願いします"
+      },
+      {
+        "chinese": "准許",
+        "japanese": "許可されている"
+      },
+      {
+        "chinese": "唔准許",
+        "japanese": "許可されていない"
+      },
+      {
+        "chinese": "一定要",
+        "japanese": "〜しなければならない"
+      },
+      {
+        "chinese": "應該",
+        "japanese": "〜すべきだ"
+      },
+      {
+        "chinese": "唔應該",
+        "japanese": "〜すべきではない"
+      },
+      {
+        "chinese": "必要",
+        "japanese": "必要"
+      },
+      {
+        "chinese": "唔需要",
+        "japanese": "不必要"
+      },
+      {
+        "chinese": "禁止",
+        "japanese": "禁止"
+      }
+    ]
+  },
+  {
+    "id": "exclamations",
+    "name": "😮 感嘆表現",
+    "words": [
+      {
+        "chinese": "嘩",
+        "japanese": "わあ"
+      },
+      {
+        "chinese": "咦",
+        "japanese": "あら"
+      },
+      {
+        "chinese": "黐線",
+        "japanese": "バカ"
+      },
+      {
+        "chinese": "好煩",
+        "japanese": "ウザイ"
+      },
+      {
+        "chinese": "好犀利啊",
+        "japanese": "すごい"
+      },
+      {
+        "chinese": "咁都得",
+        "japanese": "ひどい"
+      },
+      {
+        "chinese": "勁",
+        "japanese": "すばらしい"
+      },
+      {
+        "chinese": "唔敢相信",
+        "japanese": "信じられない"
+      },
+      {
+        "chinese": "恭喜",
+        "japanese": "おめでとう"
+      },
+      {
+        "chinese": "哎呀",
+        "japanese": "おっと"
+      },
+      {
+        "chinese": "好彩",
+        "japanese": "よかった"
+      },
+      {
+        "chinese": "唔係啊嘛",
+        "japanese": "おやまあ"
+      }
+    ]
+  },
+  {
+    "id": "slang",
+    "name": "🔥 スラング表現\n（⚠️成人向け・学習用）",
+    "style": "color: #FF1493; font-weight: bold;",
+    "words": [
+      {
+        "chinese": "屌",
+        "japanese": "くそ（強い怒り）"
+      },
+      {
+        "chinese": "鳩",
+        "japanese": "バカ"
+      },
+      {
+        "chinese": "撚",
+        "japanese": "くそ（軽い怒り）"
+      },
+      {
+        "chinese": "柒",
+        "japanese": "間抜け"
+      },
+      {
+        "chinese": "閪",
+        "japanese": "バカ野郎"
+      },
+      {
+        "chinese": "仆街",
+        "japanese": "くたばれ"
+      },
+      {
+        "chinese": "冚家剷",
+        "japanese": "一族皆殺し"
+      },
+      {
+        "chinese": "你老母",
+        "japanese": "お前の母ちゃん"
+      },
+      {
+        "chinese": "戇鳩",
+        "japanese": "大バカ野郎"
+      },
+      {
+        "chinese": "粉腸",
+        "japanese": "クズ野郎"
+      },
+      {
+        "chinese": "多鳩餘",
+        "japanese": "余計なお世話"
+      },
+      {
+        "chinese": "屌你老母,冚家剷,仆街，你條撚樣，笨柒，傻閪，多鳩餘",
+        "japanese": "スラング悪口オールスター"
+      }
+    ]
+  },
+  {
+    "id": "emergency",
+    "name": "🚨 緊急表現",
+    "words": [
+      {
+        "chinese": "救命",
+        "japanese": "助けて"
+      },
+      {
+        "chinese": "停",
+        "japanese": "止まれ"
+      },
+      {
+        "chinese": "報警",
+        "japanese": "警察を呼んで"
+      },
+      {
+        "chinese": "非禮啊",
+        "japanese": "痴漢だ"
+      },
+      {
+        "chinese": "搶嘢啊",
+        "japanese": "ひったくりだ"
+      },
+      {
+        "chinese": "叫救護車",
+        "japanese": "救急車を呼んで"
+      },
+      {
+        "chinese": "火燭",
+        "japanese": "火事"
+      },
+      {
+        "chinese": "危險",
+        "japanese": "危険"
+      },
+      {
+        "chinese": "緊急情況",
+        "japanese": "緊急事態"
+      },
+      {
+        "chinese": "小心",
+        "japanese": "気をつけて"
+      },
+      {
+        "chinese": "小心啲",
+        "japanese": "注意して"
+      },
+      {
+        "chinese": "快啲走",
+        "japanese": "逃げろ"
+      }
+    ]
+  },
+  {
+    "id": "hong_kong_hospitals_west",
+    "name": "港島西-公立病院",
+    "words": [
+      {
+        "chinese": "瑪麗醫院",
+        "japanese": "クイーンメアリー病院"
+      },
+      {
+        "chinese": "東華醫院",
+        "japanese": "トンワー病院"
+      },
+      {
+        "chinese": "東華三院馮堯敬醫院",
+        "japanese": "トンワーサンユエン・フンイウキン病院"
+      },
+      {
+        "chinese": "大口環根德公爵夫人兒童醫院",
+        "japanese": "ダッチェス・オブ・ケント子供病院"
+      },
+      {
+        "chinese": "麥理浩復康院",
+        "japanese": "マクレホーリハビリテーション病院"
+      },
+      {
+        "chinese": "葛量洪醫院",
+        "japanese": "グラントン病院"
+      },
+      {
+        "chinese": "贊育醫院",
+        "japanese": "トワイフォー病院"
+      }
+    ]
+  },
+  {
+    "id": "hong_kong_hospitals_east",
+    "name": "港島東-公立病院",
+    "words": [
+      {
+        "chinese": "東區尤德夫人那打素醫院",
+        "japanese": "パメラ・ユーデ・ネザーソル東区病院"
+      },
+      {
+        "chinese": "律敦治醫院",
+        "japanese": "ルッツェン病院"
+      },
+      {
+        "chinese": "鄧肇堅醫院",
+        "japanese": "タンシュウキン病院"
+      },
+      {
+        "chinese": "東華東院",
+        "japanese": "トンワー東病院"
+      },
+      {
+        "chinese": "黃竹坑醫院",
+        "japanese": "ウォンチュクハン病院"
+      },
+      {
+        "chinese": "舂磡角慈氏護養院",
+        "japanese": "チュンハムコック養護院"
+      },
+      {
+        "chinese": "長洲醫院",
+        "japanese": "チョンチョウ病院"
+      }
+    ]
+  },
+  {
+    "id": "kowloon_central",
+    "name": "九龍中-公立病院",
+    "words": [
+      {
+        "chinese": "伊利沙伯醫院",
+        "japanese": "クイーンエリザベス病院"
+      },
+      {
+        "chinese": "九龍醫院",
+        "japanese": "カオルーン病院"
+      },
+      {
+        "chinese": "廣華醫院",
+        "japanese": "クワンワー病院"
+      },
+      {
+        "chinese": "聖母醫院",
+        "japanese": "聖母病院"
+      },
+      {
+        "chinese": "東華三院黃大仙醫院",
+        "japanese": "トンワーサンユエン・ウォンタイシン病院"
+      },
+      {
+        "chinese": "香港佛教醫院",
+        "japanese": "香港仏教病院"
+      },
+      {
+        "chinese": "香港眼科醫院",
+        "japanese": "香港眼科病院"
+      },
+      {
+        "chinese": "香港紅十字會輸血服務中心",
+        "japanese": "香港赤十字輸血サービスセンター"
+      },
+      {
+        "chinese": "香港兒童醫院",
+        "japanese": "香港小児病院"
+      },
+      {
+        "chinese": "啟德醫院",
+        "japanese": "カイタック病院"
+      },
+      {
+        "chinese": "神經科學專科卓越醫療中心",
+        "japanese": "神経科学専門医療センター"
+      }
+    ]
+  },
+  {
+    "id": "kowloon_west",
+    "name": "九龍西-公立病院",
+    "words": [
+      {
+        "chinese": "瑪嘉烈醫院",
+        "japanese": "クイーンマーガレット病院"
+      },
+      {
+        "chinese": "明愛醫院",
+        "japanese": "カリタス病院"
+      },
+      {
+        "chinese": "仁濟醫院",
+        "japanese": "ヤンチー病院"
+      },
+      {
+        "chinese": "葵涌醫院",
+        "japanese": "クワイチュン病院"
+      },
+      {
+        "chinese": "北大嶼山醫院",
+        "japanese": "北ランタオ病院"
+      }
+    ]
+  },
+  {
+    "id": "kowloon_east",
+    "name": "九龍東-公立病院",
+    "words": [
+      {
+        "chinese": "基督教聯合醫院",
+        "japanese": "ユナイテッドクリスチャン病院"
+      },
+      {
+        "chinese": "將軍澳醫院",
+        "japanese": "チョンクンオー病院"
+      },
+      {
+        "chinese": "靈實醫院",
+        "japanese": "ヘイブン・オブ・ホープ病院"
+      }
+    ]
+  },
+  {
+    "id": "new_territories_east",
+    "name": "新界東-公立病院",
+    "words": [
+      {
+        "chinese": "威爾斯親王醫院",
+        "japanese": "プリンス・オブ・ウェールズ病院"
+      },
+      {
+        "chinese": "雅麗氏何妙齡那打素醫院",
+        "japanese": "アリス・ホーミュウリン・ネザーソル病院"
+      },
+      {
+        "chinese": "北區醫院",
+        "japanese": "ノースディストリクト病院"
+      },
+      {
+        "chinese": "沙田醫院",
+        "japanese": "シャーティン病院"
+      },
+      {
+        "chinese": "大埔醫院",
+        "japanese": "タイポー病院"
+      },
+      {
+        "chinese": "沙田慈氏護養院",
+        "japanese": "シャーティン養護院"
+      },
+      {
+        "chinese": "白普理寧養中心",
+        "japanese": "ブラッドベリーホスピス"
+      }
+    ]
+  },
+  {
+    "id": "new_territories_west",
+    "name": "新界西-公立病院",
+    "words": [
+      {
+        "chinese": "屯門醫院",
+        "japanese": "トゥンムン病院"
+      },
+      {
+        "chinese": "博愛醫院",
+        "japanese": "ポクオイ病院"
+      },
+      {
+        "chinese": "天水圍醫院",
+        "japanese": "ティンシュイワイ病院"
+      },
+      {
+        "chinese": "青山醫院",
+        "japanese": "キャッスルピーク病院"
+      },
+      {
+        "chinese": "小欖醫院",
+        "japanese": "シウラム病院"
+      }
+    ]
+  },
+  {
+    "id": "hong_kong_private",
+    "name": "香港區-私立醫院",
+    "words": [
+      {
+        "chinese": "嘉諾撒醫院",
+        "japanese": "カノッサ病院"
+      },
+      {
+        "chinese": "香港港安醫院－司徒拔道",
+        "japanese": "香港アドベンチスト病院－スタッブスロード"
+      },
+      {
+        "chinese": "養和醫院",
+        "japanese": "サナトリウム病院"
+      },
+      {
+        "chinese": "明德國際醫院",
+        "japanese": "マテイルダ国際病院"
+      },
+      {
+        "chinese": "聖保祿醫院",
+        "japanese": "セントポール病院"
+      },
+      {
+        "chinese": "港怡醫院",
+        "japanese": "グレンイーグルス病院"
+      }
+    ]
+  },
+  {
+    "id": "kowloon_private",
+    "name": "九龍區-私立醫院",
+    "words": [
+      {
+        "chinese": "聖德肋撒醫院",
+        "japanese": "セントテレサ病院"
+      },
+      {
+        "chinese": "香港浸信會醫院",
+        "japanese": "香港バプティスト病院"
+      },
+      {
+        "chinese": "播道醫院",
+        "japanese": "エバンジェリカル病院"
+      },
+      {
+        "chinese": "寶血醫院(明愛)",
+        "japanese": "プレシャスブラッド病院（カリタス）"
+      }
+    ]
+  },
+  {
+    "id": "new_territories_private",
+    "name": "新界區-私立醫院",
+    "words": [
+      {
+        "chinese": "香港港安醫院－荃灣",
+        "japanese": "香港アドベンチスト病院－チュン・ワン"
+      },
+      {
+        "chinese": "仁安醫院",
+        "japanese": "ユニオン病院"
+      },
+      {
+        "chinese": "香港中文大學醫院",
+        "japanese": "香港中文大学病院"
+      }
+    ]
+  },
+  {
+    "id": "chinese_medicine",
+    "name": "中医病院",
+    "words": [
+      {
+        "chinese": "香港中醫醫院",
+        "japanese": "香港中医病院"
+      }
+    ]
+  },
+  {
+    "id": "celebrities",
+    "name": "香港有名芸能人126名",
+    "words": [
+      {
+        "chinese": "黎民偉",
+        "japanese": "黎民偉"
+      },
+      {
+        "chinese": "林楚楚",
+        "japanese": "林楚楚"
+      },
+      {
+        "chinese": "胡蝶",
+        "japanese": "胡蝶"
+      },
+      {
+        "chinese": "邵逸夫",
+        "japanese": "サー・ラン・ラン・ショー"
+      },
+      {
+        "chinese": "黃曼梨",
+        "japanese": "黃曼梨"
+      },
+      {
+        "chinese": "朱石麟",
+        "japanese": "朱石麟"
+      },
+      {
+        "chinese": "曹達華",
+        "japanese": "チョウ・ダーワー"
+      },
+      {
+        "chinese": "盧敦",
+        "japanese": "盧敦"
+      },
+      {
+        "chinese": "岳楓",
+        "japanese": "ユエ・フォン"
+      },
+      {
+        "chinese": "關德興",
+        "japanese": "クワン・タッヒン"
+      },
+      {
+        "chinese": "吳楚帆",
+        "japanese": "ング・チョーファン"
+      },
+      {
+        "chinese": "新馬師曾",
+        "japanese": "サン・マーシーチャン"
+      },
+      {
+        "chinese": "白燕",
+        "japanese": "白燕"
+      },
+      {
+        "chinese": "周璇",
+        "japanese": "周璇"
+      },
+      {
+        "chinese": "張瑛",
+        "japanese": "チョン・イン"
+      },
+      {
+        "chinese": "李鐵",
+        "japanese": "李鐵"
+      },
+      {
+        "chinese": "胡鵬",
+        "japanese": "胡鵬"
+      },
+      {
+        "chinese": "任劍輝",
+        "japanese": "ヤム・キムファイ"
+      },
+      {
+        "chinese": "石堅",
+        "japanese": "シー・キエン"
+      },
+      {
+        "chinese": "李麗華",
+        "japanese": "リー・リーホァ"
+      },
+      {
+        "chinese": "白光",
+        "japanese": "バイ・クァン"
+      },
+      {
+        "chinese": "吳回",
+        "japanese": "吳回"
+      },
+      {
+        "chinese": "白雪仙",
+        "japanese": "白雪仙"
+      },
+      {
+        "chinese": "紅線女",
+        "japanese": "ホン・シンノイ"
+      },
+      {
+        "chinese": "秦劍",
+        "japanese": "秦劍"
+      },
+      {
+        "chinese": "于素秋",
+        "japanese": "于素秋"
+      },
+      {
+        "chinese": "梁醒波",
+        "japanese": "リョン・シンボ"
+      },
+      {
+        "chinese": "鄧寄塵",
+        "japanese": "鄧寄塵"
+      },
+      {
+        "chinese": "鄧碧雲",
+        "japanese": "鄧碧雲"
+      },
+      {
+        "chinese": "芳艷芬",
+        "japanese": "フォン・イムファン"
+      },
+      {
+        "chinese": "夏夢",
+        "japanese": "シア・モン"
+      },
+      {
+        "chinese": "林黛",
+        "japanese": "リン・ダイ"
+      },
+      {
+        "chinese": "胡楓",
+        "japanese": "ウー・フォン"
+      },
+      {
+        "chinese": "尤敏",
+        "japanese": "ユー・ミン"
+      },
+      {
+        "chinese": "謝賢",
+        "japanese": "パトリック・チュー"
+      },
+      {
+        "chinese": "李翰祥",
+        "japanese": "リー・ハンシャン"
+      },
+      {
+        "chinese": "陸運濤",
+        "japanese": "ロク・ワントー"
+      },
+      {
+        "chinese": "喬宏",
+        "japanese": "ロイ・チャオ"
+      },
+      {
+        "chinese": "林鳳",
+        "japanese": "ラム・フォン"
+      },
+      {
+        "chinese": "張徹",
+        "japanese": "チャン・チェ"
+      },
+      {
+        "chinese": "楚原",
+        "japanese": "チュー・ユアン"
+      },
+      {
+        "chinese": "胡金銓",
+        "japanese": "キン・フー"
+      },
+      {
+        "chinese": "凌波",
+        "japanese": "リン・ポー"
+      },
+      {
+        "chinese": "陳寶珠",
+        "japanese": "陳寶珠"
+      },
+      {
+        "chinese": "蕭芳芳",
+        "japanese": "ジョセフィーン・シャオ"
+      },
+      {
+        "chinese": "馮寶寶",
+        "japanese": "フォン・ボーボー"
+      },
+      {
+        "chinese": "王羽",
+        "japanese": "ジミー・ウォン"
+      },
+      {
+        "chinese": "狄龍",
+        "japanese": "ティ・ロン"
+      },
+      {
+        "chinese": "姜大衛",
+        "japanese": "デビッド・チャン"
+      },
+      {
+        "chinese": "何冠昌",
+        "japanese": "レナード・ホー"
+      },
+      {
+        "chinese": "鄒文懷",
+        "japanese": "レイモンド・チョウ"
+      },
+      {
+        "chinese": "李小龍",
+        "japanese": "ブルース・リー"
+      },
+      {
+        "chinese": "吳思遠",
+        "japanese": "ン・シーユン"
+      },
+      {
+        "chinese": "許冠文",
+        "japanese": "マイケル・ホイ"
+      },
+      {
+        "chinese": "許冠傑",
+        "japanese": "サミュエル・ホイ"
+      },
+      {
+        "chinese": "林青霞",
+        "japanese": "ブリジット・リン"
+      },
+      {
+        "chinese": "洪金寶",
+        "japanese": "サモ・ハン"
+      },
+      {
+        "chinese": "成龍",
+        "japanese": "ジャッキー・チェン"
+      },
+      {
+        "chinese": "吳宇森",
+        "japanese": "ジョン・ウー"
+      },
+      {
+        "chinese": "袁和平",
+        "japanese": "ユエン・ウーピン"
+      },
+      {
+        "chinese": "許鞍華",
+        "japanese": "アン・ホイ"
+      },
+      {
+        "chinese": "徐克",
+        "japanese": "ツイ・ハーク"
+      },
+      {
+        "chinese": "周潤發",
+        "japanese": "チョウ・ユンファ"
+      },
+      {
+        "chinese": "張國榮",
+        "japanese": "レスリー・チャン"
+      },
+      {
+        "chinese": "劉德華",
+        "japanese": "アンディ・ラウ"
+      },
+      {
+        "chinese": "李連杰",
+        "japanese": "ジェット・リー"
+      },
+      {
+        "chinese": "張曼玉",
+        "japanese": "マギー・チャン"
+      },
+      {
+        "chinese": "梅艷芳",
+        "japanese": "アニタ・ムイ"
+      },
+      {
+        "chinese": "梁朝偉",
+        "japanese": "トニー・レオン"
+      },
+      {
+        "chinese": "楊紫瓊",
+        "japanese": "ミシェル・ヨー"
+      },
+      {
+        "chinese": "王家衛",
+        "japanese": "ウォン・カーウァイ"
+      },
+      {
+        "chinese": "周星馳",
+        "japanese": "スティーヴン・チョウ"
+      },
+      {
+        "chinese": "紫羅蓮",
+        "japanese": "紫羅蓮"
+      },
+      {
+        "chinese": "王天林",
+        "japanese": "王天林"
+      },
+      {
+        "chinese": "鮑方",
+        "japanese": "バウ・フォン"
+      },
+      {
+        "chinese": "劉家良",
+        "japanese": "ラウ・カーリョン"
+      },
+      {
+        "chinese": "石慧",
+        "japanese": "石慧"
+      },
+      {
+        "chinese": "傅奇",
+        "japanese": "フー・チー"
+      },
+      {
+        "chinese": "葛蘭",
+        "japanese": "グレース・チャン"
+      },
+      {
+        "chinese": "嘉玲",
+        "japanese": "嘉玲"
+      },
+      {
+        "chinese": "關山",
+        "japanese": "クワン・サン"
+      },
+      {
+        "chinese": "羅維",
+        "japanese": "ロー・ウェイ"
+      },
+      {
+        "chinese": "唐佳",
+        "japanese": "タン・チア"
+      },
+      {
+        "chinese": "倪匡",
+        "japanese": "ニー・クァン"
+      },
+      {
+        "chinese": "黃霑",
+        "japanese": "ジェームズ・ウォン"
+      },
+      {
+        "chinese": "麥嘉",
+        "japanese": "カール・マッカ"
+      },
+      {
+        "chinese": "曾志偉",
+        "japanese": "エリック・ツァン"
+      },
+      {
+        "chinese": "張叔平",
+        "japanese": "ウィリアム・チャン"
+      },
+      {
+        "chinese": "梁家輝",
+        "japanese": "レオン・カーフェイ"
+      },
+      {
+        "chinese": "黃秋生",
+        "japanese": "アンソニー・ウォン"
+      },
+      {
+        "chinese": "張栢芝",
+        "japanese": "セシリア・チャン"
+      },
+      {
+        "chinese": "黎北海",
+        "japanese": "黎北海"
+      },
+      {
+        "chinese": "曾江",
+        "japanese": "曾江"
+      },
+      {
+        "chinese": "張艾嘉",
+        "japanese": "シルヴィア・チャン"
+      },
+      {
+        "chinese": "張學友",
+        "japanese": "ジャッキー・チュン"
+      },
+      {
+        "chinese": "劉青雲",
+        "japanese": "劉青雲"
+      },
+      {
+        "chinese": "郭富城",
+        "japanese": "アーロン・クオック"
+      },
+      {
+        "chinese": "鞏俐",
+        "japanese": "コン・リー"
+      },
+      {
+        "chinese": "黎明",
+        "japanese": "レオン・ライ"
+      },
+      {
+        "chinese": "葉德嫻",
+        "japanese": "ディニー・イップ"
+      },
+      {
+        "chinese": "任達華",
+        "japanese": "サイモン・ヤム"
+      },
+      {
+        "chinese": "惠英紅",
+        "japanese": "クララ・ウェイ"
+      },
+      {
+        "chinese": "古天樂",
+        "japanese": "ルイス・クー"
+      },
+      {
+        "chinese": "謝霆鋒",
+        "japanese": "ニコラス・ツェー"
+      },
+      {
+        "chinese": "葉童",
+        "japanese": "葉童"
+      },
+      {
+        "chinese": "鄭裕玲",
+        "japanese": "鄭裕玲"
+      },
+      {
+        "chinese": "袁詠儀",
+        "japanese": "アニタ・ユン"
+      },
+      {
+        "chinese": "吳君如",
+        "japanese": "吳君如"
+      },
+      {
+        "chinese": "羅蘭",
+        "japanese": "羅蘭"
+      },
+      {
+        "chinese": "鮑起靜",
+        "japanese": "鮑起靜"
+      },
+      {
+        "chinese": "楊千嬅",
+        "japanese": "楊千嬅"
+      },
+      {
+        "chinese": "毛舜筠",
+        "japanese": "毛舜筠"
+      },
+      {
+        "chinese": "容祖兒",
+        "japanese": "ジョイ・ヨン"
+      },
+      {
+        "chinese": "陳奕迅",
+        "japanese": "イーソン・チャン"
+      },
+      {
+        "chinese": "鄭中基",
+        "japanese": "ロナルド・チェン"
+      },
+      {
+        "chinese": "陳慧琳",
+        "japanese": "ケリー・チャン"
+      },
+      {
+        "chinese": "鄧紫棋",
+        "japanese": "G.E.M."
+      },
+      {
+        "chinese": "李治廷",
+        "japanese": "アーリフ・リー"
+      },
+      {
+        "chinese": "郭晶晶",
+        "japanese": "グォ・ジンジン"
+      },
+      {
+        "chinese": "曾華倩",
+        "japanese": "チャン・ワーチン"
+      },
+      {
+        "chinese": "陳凱琳",
+        "japanese": "グレース・チャン"
+      },
+      {
+        "chinese": "陳偉霆",
+        "japanese": "ウィリアム・チャン"
+      },
+      {
+        "chinese": "張智霖",
+        "japanese": "ジュリアン・チョン"
+      },
+      {
+        "chinese": "鍾欣潼",
+        "japanese": "ジリアン・チョン"
+      },
+      {
+        "chinese": "蔡卓妍",
+        "japanese": "シャーリーン・チョイ"
+      },
+      {
+        "chinese": "李蕙敏",
+        "japanese": "アマンダ・リー"
+      },
+      {
+        "chinese": "李逸朗",
+        "japanese": "デリック・リー"
+      }
+    ]
+  },
+  {
+    "id": "east_rail_line",
+    "name": "地下鉄駅名-東鐵綫",
+    "words": [
+      {
+        "chinese": "東鐵綫",
+        "japanese": "ドン・ティッ(トゥ)ライン"
+      },
+      {
+        "chinese": "落馬洲",
+        "japanese": "ロック・マー・チャウ"
+      },
+      {
+        "chinese": "羅湖",
+        "japanese": "ロー・ウー"
+      },
+      {
+        "chinese": "上水",
+        "japanese": "シェオン・シェオイ"
+      },
+      {
+        "chinese": "粉嶺",
+        "japanese": "ファン・レン"
+      },
+      {
+        "chinese": "太和",
+        "japanese": "タイ・ウォー"
+      },
+      {
+        "chinese": "大埔墟",
+        "japanese": "ダーイ・ボウ・ヘェオイ"
+      },
+      {
+        "chinese": "大學",
+        "japanese": "ダーイ・ホック"
+      },
+      {
+        "chinese": "馬場",
+        "japanese": "マー・チェオーン"
+      },
+      {
+        "chinese": "火炭",
+        "japanese": "フォー・タン"
+      },
+      {
+        "chinese": "沙田",
+        "japanese": "シャー・ティーン"
+      },
+      {
+        "chinese": "大圍",
+        "japanese": "ダーイ・ワイ"
+      },
+      {
+        "chinese": "九龍塘",
+        "japanese": "ガウ・ロン・トン"
+      },
+      {
+        "chinese": "旺角東",
+        "japanese": "ウォーン・ゴック・ドン"
+      },
+      {
+        "chinese": "紅磡",
+        "japanese": "ホン・ハム"
+      },
+      {
+        "chinese": "會展",
+        "japanese": "ウーイ・ジーン"
+      },
+      {
+        "chinese": "金鐘",
+        "japanese": "ガム・ジォン"
+      }
+    ]
+  },
+  {
+    "id": "kwun_tong_line",
+    "name": "地下鉄駅名-觀塘綫",
+    "words": [
+      {
+        "chinese": "觀塘綫",
+        "japanese": "グーン・トーンライン"
+      },
+      {
+        "chinese": "調景嶺",
+        "japanese": "ティーウ・ゲーン・レン"
+      },
+      {
+        "chinese": "油塘",
+        "japanese": "ヤウ・トン"
+      },
+      {
+        "chinese": "藍田",
+        "japanese": "ラム・ティーン"
+      },
+      {
+        "chinese": "觀塘",
+        "japanese": "グーン・トン"
+      },
+      {
+        "chinese": "牛頭角",
+        "japanese": "アウ・タウ・ゴッ(ク)"
+      },
+      {
+        "chinese": "九龍灣",
+        "japanese": "ガウ・ロン・ワン"
+      },
+      {
+        "chinese": "彩虹",
+        "japanese": "チェオーイ・ホン"
+      },
+      {
+        "chinese": "鑽石山",
+        "japanese": "ジューン・セック・サーン"
+      },
+      {
+        "chinese": "黃大仙",
+        "japanese": "ウォーン・ダーイ・シーン"
+      },
+      {
+        "chinese": "樂富",
+        "japanese": "ロック・フー"
+      },
+      {
+        "chinese": "九龍塘",
+        "japanese": "ガウ・ロン・トン"
+      },
+      {
+        "chinese": "石硤尾",
+        "japanese": "セック・ギップ・メイ"
+      },
+      {
+        "chinese": "太子",
+        "japanese": "タイ・ジー"
+      },
+      {
+        "chinese": "旺角",
+        "japanese": "ウォーン・コック"
+      },
+      {
+        "chinese": "油麻地",
+        "japanese": "ヤウ・マー・デイ"
+      },
+      {
+        "chinese": "何文田",
+        "japanese": "ホー・マン・ティン"
+      },
+      {
+        "chinese": "黃埔",
+        "japanese": "ウォン・ポー"
+      }
+    ]
+  },
+  {
+    "id": "tsuen_wan_line",
+    "name": "地下鉄駅名-荃灣綫",
+    "words": [
+      {
+        "chinese": "荃灣綫",
+        "japanese": "チューン・ワーンライン"
+      },
+      {
+        "chinese": "荃灣",
+        "japanese": "チューン・ワン"
+      },
+      {
+        "chinese": "大窩口",
+        "japanese": "ダーイ・ウォー・ハウ"
+      },
+      {
+        "chinese": "葵興",
+        "japanese": "クアイ・ヘン"
+      },
+      {
+        "chinese": "葵芳",
+        "japanese": "クアイ・フォーン"
+      },
+      {
+        "chinese": "荔景",
+        "japanese": "ライ・ゲン"
+      },
+      {
+        "chinese": "美孚",
+        "japanese": "メイ・フー"
+      },
+      {
+        "chinese": "荔枝角",
+        "japanese": "ライ・ジー・ゴック"
+      },
+      {
+        "chinese": "長沙灣",
+        "japanese": "チェオーン・サー・ワーン"
+      },
+      {
+        "chinese": "深水埗",
+        "japanese": "サム・シェオイ・ボウ"
+      },
+      {
+        "chinese": "太子",
+        "japanese": "ターイ・ジー"
+      },
+      {
+        "chinese": "旺角",
+        "japanese": "ウォーン・ゴック"
+      },
+      {
+        "chinese": "油麻地",
+        "japanese": "ヤウ・マー・デイ"
+      },
+      {
+        "chinese": "佐敦",
+        "japanese": "ジェオー・ドン"
+      },
+      {
+        "chinese": "尖沙咀",
+        "japanese": "ジーム・サー・チェオイ"
+      },
+      {
+        "chinese": "金鐘",
+        "japanese": "ガム・ジェオン"
+      },
+      {
+        "chinese": "中環",
+        "japanese": "ジェオン・ワン"
+      }
+    ]
+  },
+  {
+    "id": "island_line",
+    "name": "地下鉄駅名-港島綫",
+    "words": [
+      {
+        "chinese": "港島綫",
+        "japanese": "ゴーン・ドウ・ライン"
+      },
+      {
+        "chinese": "堅尼地城",
+        "japanese": "ギーン・ネイ・デイ・セン"
+      },
+      {
+        "chinese": "香港大學",
+        "japanese": "ヘェオーン・ゴーン・ダーイ・ホック"
+      },
+      {
+        "chinese": "西營盤",
+        "japanese": "サイ・イェン・プーン"
+      },
+      {
+        "chinese": "上環",
+        "japanese": "シェオーン・ワーン"
+      },
+      {
+        "chinese": "中環",
+        "japanese": "ジェオン・ワーン"
+      },
+      {
+        "chinese": "金鐘",
+        "japanese": "ガム・ジェオン"
+      },
+      {
+        "chinese": "灣仔",
+        "japanese": "ワーン・ジァイ"
+      },
+      {
+        "chinese": "銅鑼灣",
+        "japanese": "トン・ロー・ワン"
+      },
+      {
+        "chinese": "天后",
+        "japanese": "ティーン・ハウ"
+      },
+      {
+        "chinese": "炮台山",
+        "japanese": "パーウ・トーイ・サーン"
+      },
+      {
+        "chinese": "北角",
+        "japanese": "バック・ゴック"
+      },
+      {
+        "chinese": "鰂魚涌",
+        "japanese": "ジァッ(ク)・ユー・チョン"
+      },
+      {
+        "chinese": "太古",
+        "japanese": "ターイ・グー"
+      },
+      {
+        "chinese": "西灣河",
+        "japanese": "サイ・ワーン・ホー"
+      },
+      {
+        "chinese": "筲箕灣",
+        "japanese": "サウ・ゲイ・ワーン"
+      },
+      {
+        "chinese": "杏花邨",
+        "japanese": "ハン・ファー・チューン"
+      },
+      {
+        "chinese": "柴灣",
+        "japanese": "チャーイ・ワーン"
+      }
+    ]
+  },
+  {
+    "id": "tung_chung_and_airport_lines",
+    "name": "地下鉄駅名-東涌綫/北港島綫/機場快綫",
+    "words": [
+      {
+        "chinese": "東涌綫",
+        "japanese": "ドン・チョンライン"
+      },
+      {
+        "chinese": "北港島綫",
+        "japanese": "バッ(ク)・ゴーン・ドウライン"
+      },
+      {
+        "chinese": "機場快綫",
+        "japanese": "ゲイ・チェオーンライン"
+      },
+      {
+        "chinese": "東涌",
+        "japanese": "ドン・チォン"
+      },
+      {
+        "chinese": "欣澳",
+        "japanese": "ヤン・オウ"
+      },
+      {
+        "chinese": "青衣",
+        "japanese": "チェン・イー"
+      },
+      {
+        "chinese": "荔景",
+        "japanese": "ライ・ゲン"
+      },
+      {
+        "chinese": "南昌",
+        "japanese": "ナーム・チェオーン"
+      },
+      {
+        "chinese": "九龍",
+        "japanese": "ガウ・ロン"
+      },
+      {
+        "chinese": "香港",
+        "japanese": "ヘェオーン・ゴーン"
+      },
+      {
+        "chinese": "博覽館",
+        "japanese": "ボッ(ク)・ラーム・グゥーン"
+      },
+      {
+        "chinese": "機場",
+        "japanese": "ゲイ・チェオーン"
+      }
+    ]
+  },
+  {
+    "id": "tseung_kwan_o_line",
+    "name": "地下鉄駅名-將軍澳綫",
+    "words": [
+      {
+        "chinese": "將軍澳綫",
+        "japanese": "ジェオーン・グワン・オウライン"
+      },
+      {
+        "chinese": "康城",
+        "japanese": "ホーン・セン"
+      },
+      {
+        "chinese": "寶琳",
+        "japanese": "ボウ・ラム"
+      },
+      {
+        "chinese": "坑口",
+        "japanese": "ホーン・ハウ"
+      },
+      {
+        "chinese": "將軍澳",
+        "japanese": "ジェオーン・グワン・オウ"
+      },
+      {
+        "chinese": "調景嶺",
+        "japanese": "ティーウ・ゲーン・レーン"
+      },
+      {
+        "chinese": "油塘",
+        "japanese": "ヤウ・トーン"
+      },
+      {
+        "chinese": "鰂魚涌",
+        "japanese": "ジァッ(ク)ユー・チェオン"
+      },
+      {
+        "chinese": "北角",
+        "japanese": "バック・ゴック"
+      }
+    ]
+  },
+  {
+    "id": "tuenMaLine",
+    "name": "屯馬綫",
+    "words": [
+      {
+        "chinese": "屯馬綫",
+        "japanese": "トゥーン・マーライン"
+      },
+      {
+        "chinese": "烏溪沙",
+        "japanese": "ウー・カイ・サー"
+      },
+      {
+        "chinese": "馬鞍山",
+        "japanese": "マー・オーン・サーン"
+      },
+      {
+        "chinese": "恆安",
+        "japanese": "ハン・オーン"
+      },
+      {
+        "chinese": "大水坑",
+        "japanese": "ダーイ・シェオイ・ハーン"
+      },
+      {
+        "chinese": "石門",
+        "japanese": "セッ(ク)・ムーン"
+      },
+      {
+        "chinese": "第一城",
+        "japanese": "ダイ・ヤッ(トゥ)・セン"
+      },
+      {
+        "chinese": "沙田圍",
+        "japanese": "サー・ティーン・ワイ"
+      },
+      {
+        "chinese": "大圍",
+        "japanese": "ダーイ・ワイ"
+      },
+      {
+        "chinese": "顯徑",
+        "japanese": "ヒーム・ゲン"
+      },
+      {
+        "chinese": "鑽石山",
+        "japanese": "ジューン・セック・サーン"
+      },
+      {
+        "chinese": "啟德",
+        "japanese": "カイ・ダッ(ク)"
+      },
+      {
+        "chinese": "宋皇臺",
+        "japanese": "ソン・ウォーン・トーイ"
+      },
+      {
+        "chinese": "土瓜灣",
+        "japanese": "トゥ・グァー・ワーン"
+      },
+      {
+        "chinese": "何文田",
+        "japanese": "ホー・マン・ティーン"
+      },
+      {
+        "chinese": "紅磡",
+        "japanese": "ホン・ハム"
+      },
+      {
+        "chinese": "尖東",
+        "japanese": "ジーム・ドン"
+      },
+      {
+        "chinese": "柯士甸",
+        "japanese": "オー・シー・ディン"
+      },
+      {
+        "chinese": "南昌",
+        "japanese": "ナーム・チェオーン"
+      },
+      {
+        "chinese": "美孚",
+        "japanese": "メイ・フー"
+      },
+      {
+        "chinese": "荃灣西",
+        "japanese": "チューン・ワーン・サイ"
+      },
+      {
+        "chinese": "錦上路",
+        "japanese": "ガム・シェオーン・ロウ"
+      },
+      {
+        "chinese": "元朗",
+        "japanese": "ユン・ロン"
+      },
+      {
+        "chinese": "朗屏",
+        "japanese": "ロン・ペン"
+      },
+      {
+        "chinese": "天水圍",
+        "japanese": "ティーン・シェオイ・ワイ"
+      },
+      {
+        "chinese": "兆康",
+        "japanese": "シーウ・ホーン"
+      },
+      {
+        "chinese": "屯門",
+        "japanese": "テューン・ムーン"
+      },
+      {
+        "chinese": "屯門南",
+        "japanese": "テューン・ムーン・ナーム"
+      }
+    ]
+  },
+  {
+    "id": "disneySouthNgong",
+    "name": "迪士尼綫/南港島綫/昂坪360",
+    "words": [
+      {
+        "chinese": "迪士尼綫",
+        "japanese": "ディズニーライン"
+      },
+      {
+        "chinese": "南港島綫",
+        "japanese": "南港島ライン"
+      },
+      {
+        "chinese": "昂坪三六零",
+        "japanese": "ゴン・ペン360"
+      },
+      {
+        "chinese": "欣澳",
+        "japanese": "サニー・ベイ"
+      },
+      {
+        "chinese": "迪士尼",
+        "japanese": "ディズニー"
+      },
+      {
+        "chinese": "金鐘",
+        "japanese": "ガム・ジェオン"
+      },
+      {
+        "chinese": "海洋公園",
+        "japanese": "ホーイ・イェオーン・ゴン・ユン"
+      },
+      {
+        "chinese": "黃竹坑",
+        "japanese": "ウォーン・ジォッ(ク)・ハーン"
+      },
+      {
+        "chinese": "利東",
+        "japanese": "レイ・ドン"
+      },
+      {
+        "chinese": "海怡半島",
+        "japanese": "ホーイ・イー・ブーン・ドウ"
+      },
+      {
+        "chinese": "東涌",
+        "japanese": "ドン・チョン"
+      },
+      {
+        "chinese": "昂坪",
+        "japanese": "ゴン・ペン"
+      }
+    ]
+  },
+  {
+    "id": "lightRailZone1",
+    "name": "輕鐵第1收費區",
+    "words": [
+      {
+        "chinese": "龍門",
+        "japanese": "龍門"
+      },
+      {
+        "chinese": "輕鐵車廠",
+        "japanese": "軽鉄車両基地"
+      },
+      {
+        "chinese": "蝴蝶",
+        "japanese": "蝶々"
+      },
+      {
+        "chinese": "美樂",
+        "japanese": "美楽"
+      },
+      {
+        "chinese": "屯門碼頭",
+        "japanese": "屯門埠頭"
+      },
+      {
+        "chinese": "兆禧",
+        "japanese": "兆禧"
+      },
+      {
+        "chinese": "屯門泳池",
+        "japanese": "屯門プール"
+      },
+      {
+        "chinese": "豊景園",
+        "japanese": "豊景園"
+      },
+      {
+        "chinese": "兆麟",
+        "japanese": "兆麟"
+      },
+      {
+        "chinese": "三聖",
+        "japanese": "三聖"
+      }
+    ]
+  },
+  {
+    "id": "lightRailZone2",
+    "name": "第2收費區",
+    "words": [
+      {
+        "chinese": "石排",
+        "japanese": "石排"
+      },
+      {
+        "chinese": "鳴琴",
+        "japanese": "鳴琴"
+      },
+      {
+        "chinese": "建安",
+        "japanese": "建安"
+      },
+      {
+        "chinese": "河田",
+        "japanese": "河田"
+      },
+      {
+        "chinese": "蔡意橋",
+        "japanese": "蔡意橋"
+      },
+      {
+        "chinese": "大興（南）",
+        "japanese": "大興南"
+      },
+      {
+        "chinese": "大興（北）",
+        "japanese": "大興北"
+      },
+      {
+        "chinese": "山景（北）",
+        "japanese": "山景北"
+      },
+      {
+        "chinese": "山景（南）",
+        "japanese": "山景南"
+      },
+      {
+        "chinese": "青雲",
+        "japanese": "青雲"
+      },
+      {
+        "chinese": "青山村",
+        "japanese": "青山村"
+      },
+      {
+        "chinese": "屯門",
+        "japanese": "屯門"
+      },
+      {
+        "chinese": "市中心",
+        "japanese": "市中心"
+      },
+      {
+        "chinese": "安定",
+        "japanese": "安定"
+      },
+      {
+        "chinese": "友愛",
+        "japanese": "友愛"
+      },
+      {
+        "chinese": "景峰",
+        "japanese": "景峰"
+      },
+      {
+        "chinese": "新墟",
+        "japanese": "新墟"
+      },
+      {
+        "chinese": "何福堂",
+        "japanese": "何福堂"
+      },
+      {
+        "chinese": "杯渡",
+        "japanese": "杯渡"
+      }
+    ]
+  },
+  {
+    "id": "lightRailZone3",
+    "name": "第3收費區",
+    "words": [
+      {
+        "chinese": "兆康",
+        "japanese": "兆康"
+      },
+      {
+        "chinese": "麒麟",
+        "japanese": "麒麟"
+      },
+      {
+        "chinese": "青松",
+        "japanese": "青松"
+      },
+      {
+        "chinese": "建生",
+        "japanese": "建生"
+      },
+      {
+        "chinese": "田景",
+        "japanese": "田景"
+      },
+      {
+        "chinese": "良景",
+        "japanese": "良景"
+      },
+      {
+        "chinese": "新圍",
+        "japanese": "新囲"
+      },
+      {
+        "chinese": "屯門醫院",
+        "japanese": "屯門病院"
+      },
+      {
+        "chinese": "鳳地",
+        "japanese": "鳳地"
+      },
+      {
+        "chinese": "鍾屋村",
+        "japanese": "鍾屋村"
+      },
+      {
+        "chinese": "泥圍",
+        "japanese": "泥囲"
+      },
+      {
+        "chinese": "藍地",
+        "japanese": "藍地"
+      }
+    ]
+  },
+  {
+    "id": "lightRailZone4",
+    "name": "第4收費區",
+    "words": [
+      {
+        "chinese": "屏山",
+        "japanese": "屏山"
+      },
+      {
+        "chinese": "塘坊村",
+        "japanese": "塘坊村"
+      },
+      {
+        "chinese": "洪水橋",
+        "japanese": "洪水橋"
+      },
+      {
+        "chinese": "坑尾村",
+        "japanese": "坑尾村"
+      },
+      {
+        "chinese": "樂湖",
+        "japanese": "楽湖"
+      },
+      {
+        "chinese": "天瑞",
+        "japanese": "天瑞"
+      },
+      {
+        "chinese": "翠湖",
+        "japanese": "翠湖"
+      },
+      {
+        "chinese": "天榮",
+        "japanese": "天栄"
+      },
+      {
+        "chinese": "銀座",
+        "japanese": "銀座"
+      },
+      {
+        "chinese": "天湖",
+        "japanese": "天湖"
+      },
+      {
+        "chinese": "天慈",
+        "japanese": "天慈"
+      },
+      {
+        "chinese": "天水圍",
+        "japanese": "天水囲"
+      }
+    ]
+  },
+  {
+    "id": "lightRailZone5A",
+    "name": "第5A收費區",
+    "words": [
+      {
+        "chinese": "天悅",
+        "japanese": "天悦"
+      },
+      {
+        "chinese": "天秀",
+        "japanese": "天秀"
+      },
+      {
+        "chinese": "濕地公園",
+        "japanese": "湿地公園"
+      },
+      {
+        "chinese": "天恆",
+        "japanese": "天恒"
+      },
+      {
+        "chinese": "天逸",
+        "japanese": "天逸"
+      },
+      {
+        "chinese": "天富",
+        "japanese": "天富"
+      },
+      {
+        "chinese": "頌富",
+        "japanese": "頌富"
+      }
+    ]
+  },
+  {
+    "id": "lightRailZone5",
+    "name": "第5收費區",
+    "words": [
+      {
+        "chinese": "元朗",
+        "japanese": "元朗"
+      },
+      {
+        "chinese": "大棠路",
+        "japanese": "大棠路"
+      },
+      {
+        "chinese": "康樂路",
+        "japanese": "康楽路"
+      },
+      {
+        "chinese": "豊年路",
+        "japanese": "豊年路"
+      },
+      {
+        "chinese": "水邊圍",
+        "japanese": "水辺囲"
+      }
+    ]
+  }
+]

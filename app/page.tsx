@@ -6737,7 +6737,8 @@ const handleInterpreterLanguageChange = (newLanguage: 'cantonese' | 'mandarin') 
                   setSelectedNoteCategory(null);
                   setShowNoteSubCategories(false);
                   window.setTimeout(() => document.getElementById('tones')?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
-                }}>六聲</button>
+                }}>六声</button>
+                <button type="button" onClick={() => router.push('/pronunciation')}>発音チェック</button>
                 <button type="button" onClick={() => {
                   playHapticAndSound();
                   setSelectedCategory('cha_chaan_teng');

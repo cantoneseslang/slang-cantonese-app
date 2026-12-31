@@ -49,6 +49,7 @@ export async function middleware(request: NextRequest) {
     '/about',
     '/faq',
     '/cantonese',
+    '/pronunciation',
     '/contact',
     '/support',
     '/updates',
@@ -68,6 +69,7 @@ export async function middleware(request: NextRequest) {
       pathname.startsWith('/api/') || // APIは各ルートで認証する（307だと保存成功に見える）
       pathname.startsWith('/_next') ||
       pathname.startsWith('/slang-kana') ||
+      pathname.startsWith('/pronunciation') ||
       pathname.startsWith('/listen') ||
       pathname.startsWith('/learn') ||
       pathname.startsWith('/quiz') ||
