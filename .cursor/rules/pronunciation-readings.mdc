@@ -1,0 +1,25 @@
+---
+description: 広東語の表示読みは変換表と決めた優先順で直す
+globs: public/slang-dict.json,public/slang-word-readings.json,lib/slang-context-readings.ts,lib/slang-word-overrides.ts,data/pronunciation/**,docs/PRONUNCIATION_CONVERSION.md,docs/PRONUNCIATION_STANDARD.md
+alwaysApply: false
+---
+
+# 発音の直し方
+
+基準は `docs/PRONUNCIATION_STANDARD.md`。直し方は `docs/PRONUNCIATION_CONVERSION.md`。
+台帳は `data/pronunciation/pronunciation-conversion.json`。参照は `data/pronunciation/`。
+辞書は `public/slang-dict.json` の先頭。
+
+優先: 文脈 → 単語手書き → 単語帳 → 字の先頭。
+気づいた例外は先に変換表へ 1 行足してから実装する。
+
+- 発音記号の正は `広東語発音一覧表ースラング式変換.xlsx` の **広東語発音一覧表3漢字有**。このシートは変えるな
+- 字の粤拼の正は **LSHK**。照合は 1992 讀音表・2004 正音字典・辭叢の HK/GZ。29028 の H:J は省略綴り（`我 no5`）。C:G は Yale / 千島。混ぜるな
+- `我` は `ngo5`。3漢字有は `ngo` / `コ゚ー`。`ノー` は挪
+- `識` は `sik1`。`食` は `sik6`。`講` は `gong2`。`鐵` は `tit3`
+- Yale の `y` を `j` に、`yn` を `yun` に、韻尾 `-ng` の g 落ちを戻す
+- `近` `行` は文脈ルール。先頭を多数決で入れ替えるな
+- 1992 建議で先頭を一括置換するな。欽州・開平・台山を香港辞書に入れるな
+- gold 音声に `<phoneme>` を付けるな
+- `slang-word-readings.json` で多数決するな
+- カタカナを直すときは 3漢字有を正にする。アプリの csv は正とずれていることがある

@@ -1,19 +1,89 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { createClient as createAdminClient } from '@supabase/supabase-js';
+import { canonicalizeEmail } from '@/lib/gmail';
+import { notifyFreshMember } from '@/lib/member-signup-notice';
+
+const SAVE_FAILED = 'ユーザーネームの保存に失敗しました';
+
+type ExistingRow = { email?: string | null; user_id?: string | null };
+
+function isMissingUserId(error: { message?: string; code?: string }): boolean {
+  return error.code === 'PGRST204' || (error.message || '').includes('user_id');
+}
+
+async function saveUsernameRow(
+  admin: { from: (table: string) => any },
+  username: string,
+  email: string,
+  userId: string
+): Promise<{ status: number; message: string } | null> {
+  let current: ExistingRow | null = null;
+  const { data: existing, error: existingError } = await admin
+    .from('user_usernames')
+    .select('email, user_id')
+    .eq('username', username)
+    .maybeSingle();
+
+  if (existingError && isMissingUserId(existingError)) {
+    const retry = await admin
+      .from('user_usernames')
+      .select('email')
+      .eq('username', username)
+      .maybeSingle();
+    if (retry.error) {
+      console.error('save-username read:', retry.error);
+      return { status: 500, message: SAVE_FAILED };
+    }
+    current = retry.data;
+  } else if (existingError) {
+    console.error('save-username read:', existingError);
+    return { status: 500, message: SAVE_FAILED };
+  } else {
+    current = existing;
+  }
+
+  if (current) {
+    const sameUser = current.user_id
+      ? current.user_id === userId
+      : canonicalizeEmail(current.email || '') === email;
+    if (!sameUser) {
+      return { status: 409, message: 'このユーザーネームは使えません' };
+    }
+  }
+
+  const { error } = await admin.from('user_usernames').upsert(
+    { username, email, user_id: userId },
+    { onConflict: 'username' }
+  );
+
+  if (error && isMissingUserId(error)) {
+    const { error: retryError } = await admin
+      .from('user_usernames')
+      .upsert({ username, email }, { onConflict: 'username' });
+    if (retryError) {
+      console.error('save-username upsert:', retryError);
+      return { status: 500, message: SAVE_FAILED };
+    }
+  } else if (error) {
+    console.error('save-username upsert:', error);
+    return { status: 500, message: SAVE_FAILED };
+  }
+
+  return null;
+}
 
 /**
- * メール新規登録時に user_usernames を更新（user_metadata と整合）。
+ * 新規登録直後に user_usernames を書く。
+ * セッションがまだ無いことがあるので、Auth に登録済みの本人の id・メール・ユーザーネームと一致するときだけ書く。
  */
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const { userId, username, email } = body as {
-      userId?: string;
-      username?: string;
-      email?: string;
-    };
+    const userId = String(body?.userId || '').trim();
+    const username = String(body?.username || '').trim();
+    const email = canonicalizeEmail(String(body?.email || ''));
 
-    if (!userId || !username || !email) {
+    if (!userId || !username || !email || username.includes('@')) {
       return NextResponse.json(
         { error: 'userId, username, email が必要です' },
         { status: 400 }
@@ -21,55 +91,39 @@ export async function POST(request: NextRequest) {
     }
 
     const serviceRoleKey = process.env.SUPABASE_SERVICE_ROLE_KEY;
-    if (!serviceRoleKey) {
+    const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
+    if (!serviceRoleKey || !supabaseUrl) {
       return NextResponse.json({ error: 'サーバー設定エラー' }, { status: 500 });
     }
 
-    const admin = createAdminClient(
-      process.env.NEXT_PUBLIC_SUPABASE_URL!,
-      serviceRoleKey
-    );
+    const admin = createAdminClient(supabaseUrl, serviceRoleKey);
+    const { data, error: userError } = await admin.auth.admin.getUserById(userId);
+    const authUser = data?.user;
+    if (userError || !authUser?.email) {
+      return NextResponse.json({ error: SAVE_FAILED }, { status: 403 });
+    }
 
-    const trimmedUsername = String(username).trim();
-    const trimmedEmail = String(email).trim();
+    const authEmail = canonicalizeEmail(authUser.email);
+    const authUsername = String(authUser.user_metadata?.username || '').trim();
+    if (authEmail !== email || authUsername !== username) {
+      return NextResponse.json({ error: SAVE_FAILED }, { status: 403 });
+    }
 
-    const row: Record<string, string> = {
-      username: trimmedUsername,
-      email: trimmedEmail,
-    };
-    row.user_id = userId;
+    const saveFailure = await saveUsernameRow(admin, username, email, userId);
 
-    const { error } = await admin.from('user_usernames').upsert(row, {
-      onConflict: 'username',
-    });
+    try {
+      await notifyFreshMember(authUser, admin);
+    } catch (noticeError) {
+      console.error('member signup notice failed', noticeError);
+    }
 
-    if (error) {
-      // user_id 列が無い環境向けに再試行
-      if (error.message?.includes('user_id') || error.code === 'PGRST204') {
-        const { error: retryError } = await admin.from('user_usernames').upsert(
-          { username: trimmedUsername, email: trimmedEmail },
-          { onConflict: 'username' }
-        );
-        if (retryError) {
-          console.error('save-username upsert:', retryError);
-          return NextResponse.json(
-            { error: retryError.message || 'ユーザーネームの保存に失敗しました' },
-            { status: 500 }
-          );
-        }
-        return NextResponse.json({ success: true });
-      }
-      console.error('save-username upsert:', error);
-      return NextResponse.json(
-        { error: error.message || 'ユーザーネームの保存に失敗しました' },
-        { status: 500 }
-      );
+    if (saveFailure) {
+      return NextResponse.json({ error: saveFailure.message }, { status: saveFailure.status });
     }
 
     return NextResponse.json({ success: true });
-  } catch (error: unknown) {
-    const message = error instanceof Error ? error.message : 'ユーザーネームの保存に失敗しました';
+  } catch (error) {
     console.error('save-username:', error);
-    return NextResponse.json({ error: message }, { status: 500 });
+    return NextResponse.json({ error: SAVE_FAILED }, { status: 500 });
   }
 }

@@ -44,6 +44,22 @@ export async function POST(request: NextRequest) {
   if (!message || message.length > 2000) {
     return NextResponse.json({ success: false, error: '2000文字以内で書いてください' }, { status: 400 });
   }
+  const kind = body.kind === '不具合報告' || body.kind === '希望要望' ? body.kind : '';
+  let attachment: { filename: string; content: Buffer; contentType: string } | undefined;
+  const photo = body.photo;
+  if (photo && typeof photo.data === 'string') {
+    const contentType = String(photo.type || '');
+    if (!/^image\/(jpeg|png|webp|gif)$/.test(contentType)) {
+      return NextResponse.json({ success: false, error: '写真はJPEG、PNG、WEBP、GIFにしてください' }, { status: 400 });
+    }
+    const encoded = photo.data.replace(/^data:[^,]*,/, '');
+    const content = Buffer.from(encoded, 'base64');
+    if (!content.length || content.length > 4 * 1024 * 1024) {
+      return NextResponse.json({ success: false, error: '写真は4MB以下にしてください' }, { status: 400 });
+    }
+    const filename = String(photo.name || 'photo').replace(/[^\w.\-]+/g, '_').slice(0, 80) || 'photo';
+    attachment = { filename, content, contentType };
+  }
 
   const username = String(user.user_metadata?.username || '').trim() || '未設定';
   const email = user.email || '';
@@ -68,12 +84,15 @@ export async function POST(request: NextRequest) {
     await sendSupportMail({
       to: supportInboxAddress(),
       replyTo: email || undefined,
-      subject: '【カントン語音れん！】ユーザーよりコンタクト',
+      subject: kind ? `【カントン語音れん！】${kind}` : '【カントン語音れん！】ユーザーよりコンタクト',
+      attachments: attachment ? [attachment] : undefined,
       text: [
         'カントン語音れん！のユーザーから連絡が届きました。',
         '',
+        `種別: ${kind || 'なし'}`,
         `ユーザーネーム: ${username}`,
         `メールアドレス: ${email || 'なし'}`,
+        attachment ? `写真: ${attachment.filename}` : '写真: なし',
         '',
         '内容:',
         message,

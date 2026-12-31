@@ -1,6 +1,7 @@
 'use client';
 
 import { useState } from 'react';
+import SubpageFrame from '@/components/SubpageFrame';
 
 const termsContent = {
   ja: {
@@ -664,6 +665,50 @@ const tokushoContent = {
   }
 };
 
+type LegalItem = { label?: string; text?: string; list?: string[] };
+type LegalSection = { title: string; items: LegalItem[] };
+
+function LegalBody({
+  title,
+  intro,
+  sections,
+  lastUpdated,
+}: {
+  title: string;
+  intro?: string;
+  sections: LegalSection[];
+  lastUpdated?: string;
+}) {
+  return (
+    <>
+      <h1>{title}</h1>
+      {intro ? <p>{intro}</p> : null}
+      {sections.map((section) => (
+        <div key={section.title}>
+          <h2 className="art-head">{section.title}</h2>
+          {section.items.map((item, itemIndex) => (
+            <div key={itemIndex}>
+              {item.list ? (
+                <ul>
+                  {item.list.map((listItem) => (
+                    <li key={listItem}>{listItem}</li>
+                  ))}
+                </ul>
+              ) : (
+                <p>
+                  {item.label ? <strong>{item.label} </strong> : null}
+                  {typeof item.text === 'string' ? item.text : ''}
+                </p>
+              )}
+            </div>
+          ))}
+        </div>
+      ))}
+      {lastUpdated ? <p className="legal-updated">{lastUpdated}</p> : null}
+    </>
+  );
+}
+
 export default function TermsPage() {
   const [language, setLanguage] = useState<'ja' | 'en'>('ja');
   const [activeTab, setActiveTab] = useState<'terms' | 'privacy' | 'tokusho'>('terms');
@@ -671,237 +716,41 @@ export default function TermsPage() {
   const terms = termsContent[language];
   const privacy = privacyContent[language];
   const tokusho = tokushoContent[language];
+  const tabs = [
+    { id: 'terms' as const, label: '利用規約' },
+    { id: 'privacy' as const, label: 'プライバシー' },
+    { id: 'tokusho' as const, label: '特商法表記' },
+  ];
 
   return (
-    <div style={{ padding: '2rem', maxWidth: '800px', margin: '0 auto', lineHeight: '1.8' }}>
-      {/* タブ切り替えボタン */}
-      <div style={{
-        display: 'flex',
-        gap: '0.5rem',
-        marginBottom: '2rem',
-        borderBottom: '2px solid #e5e7eb',
-        paddingBottom: '0.5rem'
-      }}>
-        <button
-          onClick={() => setActiveTab('terms')}
-          style={{
-            padding: '0.75rem 1.5rem',
-            backgroundColor: activeTab === 'terms' ? 'white' : 'transparent',
-            color: activeTab === 'terms' ? '#1f2937' : '#6b7280',
-            border: 'none',
-            borderRadius: '8px 8px 0 0',
-            cursor: 'pointer',
-            fontSize: '0.95rem',
-            fontWeight: activeTab === 'terms' ? '600' : '400',
-            borderBottom: activeTab === 'terms' ? '2px solid #3b82f6' : 'none',
-            marginBottom: activeTab === 'terms' ? '-2px' : '0'
-          }}
-        >
-          利用規約
-        </button>
-        <button
-          onClick={() => setActiveTab('privacy')}
-          style={{
-            padding: '0.75rem 1.5rem',
-            backgroundColor: activeTab === 'privacy' ? 'white' : 'transparent',
-            color: activeTab === 'privacy' ? '#1f2937' : '#6b7280',
-            border: 'none',
-            borderRadius: '8px 8px 0 0',
-            cursor: 'pointer',
-            fontSize: '0.95rem',
-            fontWeight: activeTab === 'privacy' ? '600' : '400',
-            borderBottom: activeTab === 'privacy' ? '2px solid #3b82f6' : 'none',
-            marginBottom: activeTab === 'privacy' ? '-2px' : '0'
-          }}
-        >
-          プライバシー
-        </button>
-        <button
-          onClick={() => setActiveTab('tokusho')}
-          style={{
-            padding: '0.75rem 1.5rem',
-            backgroundColor: activeTab === 'tokusho' ? 'white' : 'transparent',
-            color: activeTab === 'tokusho' ? '#1f2937' : '#6b7280',
-            border: 'none',
-            borderRadius: '8px 8px 0 0',
-            cursor: 'pointer',
-            fontSize: '0.95rem',
-            fontWeight: activeTab === 'tokusho' ? '600' : '400',
-            borderBottom: activeTab === 'tokusho' ? '2px solid #3b82f6' : 'none',
-            marginBottom: activeTab === 'tokusho' ? '-2px' : '0'
-          }}
-        >
-          特商法表記
-        </button>
+    <SubpageFrame path="/legal/terms">
+      <div className="legal-tabs" role="group" aria-label="法務ドキュメントを選ぶ">
+        {tabs.map((tab) => (
+          <button
+            key={tab.id}
+            type="button"
+            className="legal-tab"
+            aria-pressed={activeTab === tab.id}
+            onClick={() => setActiveTab(tab.id)}
+          >
+            {tab.label}
+            <span className="lt-state">{activeTab === tab.id ? '選択中' : '選ぶ'}</span>
+          </button>
+        ))}
       </div>
-
-      {/* コンテンツ表示 */}
-      <div style={{ marginTop: '1rem' }}>
-        {activeTab === 'terms' && (
-          <>
-            <h1 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '2rem' }}>
-              {terms.title}
-            </h1>
-            <p style={{ marginBottom: '2rem' }}>
-              {terms.intro}
-            </p>
-
-            {terms.sections.map((section, sectionIndex) => (
-              <div key={sectionIndex}>
-                <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginTop: '2rem', marginBottom: '1rem' }}>
-                  {section.title}
-                </h2>
-                {section.items.map((item, itemIndex) => (
-                  <div key={itemIndex}>
-                    {'list' in item && item.list ? (
-                      <ul style={{ listStyle: 'disc', paddingLeft: '2rem', marginBottom: '1rem' }}>
-                        {item.list.map((listItem, listIndex) => (
-                          <li key={listIndex} style={{ marginBottom: '0.5rem' }}>
-                            {listItem}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p style={{ marginBottom: 'label' in item && item.label ? '0.5rem' : '1rem' }}>
-                        {'label' in item && item.label && <strong>{item.label} </strong>}
-                        {'text' in item && item.text}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            ))}
-
-            <p style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid #e5e7eb', fontSize: '0.875rem', color: '#6b7280' }}>
-              {terms.lastUpdated}
-            </p>
-
-            <p style={{ marginTop: '1rem', textAlign: 'center' }}>
-              <button
-                onClick={() => setLanguage(language === 'ja' ? 'en' : 'ja')}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: '#3b82f6',
-                  textDecoration: 'underline',
-                  cursor: 'pointer',
-                  fontSize: '0.875rem',
-                  padding: '0.5rem 1rem'
-                }}
-              >
-                {terms.switchLanguage}
-              </button>
-            </p>
-          </>
-        )}
-
-        {activeTab === 'privacy' && (
-          <>
-            <h1 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '2rem' }}>
-              {privacy.title}
-            </h1>
-            <p style={{ marginBottom: '2rem' }}>
-              {privacy.intro}
-            </p>
-
-            {privacy.sections.map((section, sectionIndex) => (
-              <div key={sectionIndex}>
-                <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginTop: '2rem', marginBottom: '1rem' }}>
-                  {section.title}
-                </h2>
-                {section.items.map((item, itemIndex) => (
-                  <div key={itemIndex}>
-                    {'list' in item && item.list ? (
-                      <ul style={{ listStyle: 'disc', paddingLeft: '2rem', marginBottom: '1rem' }}>
-                        {item.list.map((listItem, listIndex) => (
-                          <li key={listIndex} style={{ marginBottom: '0.5rem' }}>
-                            {listItem}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p style={{ marginBottom: 'label' in item && item.label ? '0.5rem' : '1rem' }}>
-                        {'label' in item && item.label && <strong>{item.label} </strong>}
-                        {'text' in item && typeof item.text === 'string' ? item.text : ''}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            ))}
-
-            <p style={{ marginTop: '3rem', paddingTop: '2rem', borderTop: '1px solid #e5e7eb', fontSize: '0.875rem', color: '#6b7280' }}>
-              {privacy.lastUpdated}
-            </p>
-
-            <p style={{ marginTop: '1rem', textAlign: 'center' }}>
-              <button
-                onClick={() => setLanguage(language === 'ja' ? 'en' : 'ja')}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: '#3b82f6',
-                  textDecoration: 'underline',
-                  cursor: 'pointer',
-                  fontSize: '0.875rem',
-                  padding: '0.5rem 1rem'
-                }}
-              >
-                {privacy.switchLanguage}
-              </button>
-            </p>
-          </>
-        )}
-
-        {activeTab === 'tokusho' && (
-          <>
-            <h1 style={{ fontSize: '2rem', fontWeight: 'bold', marginBottom: '2rem' }}>
-              {tokusho.title}
-            </h1>
-            {tokusho.sections.map((section, sectionIndex) => (
-              <div key={sectionIndex}>
-                <h2 style={{ fontSize: '1.5rem', fontWeight: 'bold', marginTop: sectionIndex === 0 ? '0' : '2rem', marginBottom: '1rem' }}>
-                  {section.title}
-                </h2>
-                {section.items.map((item, itemIndex) => (
-                  <div key={itemIndex}>
-                    {'list' in item && item.list ? (
-                      <ul style={{ listStyle: 'disc', paddingLeft: '2rem', marginBottom: '1rem' }}>
-                        {item.list.map((listItem, listIndex) => (
-                          <li key={listIndex} style={{ marginBottom: '0.5rem' }}>
-                            {listItem}
-                          </li>
-                        ))}
-                      </ul>
-                    ) : (
-                      <p style={{ marginBottom: ('label' in item && item.label) ? '0.5rem' : '1rem' }}>
-                        {'label' in item && item.label && <strong>{item.label} </strong>}
-                        {'text' in item && typeof item.text === 'string' ? item.text : ''}
-                      </p>
-                    )}
-                  </div>
-                ))}
-              </div>
-            ))}
-            <p style={{ marginTop: '1rem', textAlign: 'center' }}>
-              <button
-                onClick={() => setLanguage(language === 'ja' ? 'en' : 'ja')}
-                style={{
-                  background: 'none',
-                  border: 'none',
-                  color: '#3b82f6',
-                  textDecoration: 'underline',
-                  cursor: 'pointer',
-                  fontSize: '0.875rem',
-                  padding: '0.5rem 1rem'
-                }}
-              >
-                {language === 'ja' ? 'English' : '日本語版'}
-              </button>
-            </p>
-          </>
-        )}
+      <div className="lang-row" role="group" aria-label="言語を選ぶ">
+        <button type="button" className="lang-btn" aria-pressed={language === 'ja'} onClick={() => setLanguage('ja')}>日本語版</button>
+        <button type="button" className="lang-btn" aria-pressed={language === 'en'} onClick={() => setLanguage('en')}>English</button>
       </div>
-    </div>
+      {activeTab === 'terms' && (
+        <LegalBody title={terms.title} intro={terms.intro} sections={terms.sections} lastUpdated={terms.lastUpdated} />
+      )}
+      {activeTab === 'privacy' && (
+        <LegalBody title={privacy.title} intro={privacy.intro} sections={privacy.sections} lastUpdated={privacy.lastUpdated} />
+      )}
+      {activeTab === 'tokusho' && (
+        <LegalBody title={tokusho.title} sections={tokusho.sections} />
+      )}
+    </SubpageFrame>
   );
 }

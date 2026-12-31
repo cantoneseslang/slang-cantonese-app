@@ -17,6 +17,25 @@ export async function POST(request: NextRequest) {
       return NextResponse.json({ error: 'Invalid language' }, { status: 400 });
     }
 
+    const membershipType = user.user_metadata?.membership_type || 'free';
+    if (membershipType !== 'subscription' && membershipType !== 'lifetime') {
+      const { count, error: countError } = await supabase
+        .from('interpreter_usage')
+        .select('*', { count: 'exact', head: true })
+        .eq('user_id', user.id);
+      if (countError) {
+        console.error('通訳使用回数取得エラー:', countError);
+        return NextResponse.json({ error: 'Failed to check quota' }, { status: 500 });
+      }
+      const usageCount = count ?? 0;
+      if (usageCount >= 100) {
+        return NextResponse.json(
+          { error: '通訳の上限に達しています', usageCount, limit: 100 },
+          { status: 403 }
+        );
+      }
+    }
+
     // 使用回数を記録
     const { error: insertError } = await supabase
       .from('interpreter_usage')

@@ -1,0 +1,3257 @@
+{
+  "version": 1,
+  "updated": "2026-12-31",
+  "priority": [
+    "context",
+    "wordOverride",
+    "wordReadings",
+    "dictFirst"
+  ],
+  "spelling": [
+    {
+      "id": "keep-ng",
+      "rule": "google_drive_data.csv の ng 初頭は n に落とさない",
+      "wrong": "ngo5→no5 / ノー",
+      "right": "ngo5 / ンォー",
+      "script": "scripts/restore-ng-initials.py",
+      "keep": [
+        "我",
+        "牙",
+        "眼",
+        "牛",
+        "五",
+        "鵝",
+        "愛"
+      ]
+    },
+    {
+      "id": "lshk-j-not-y",
+      "rule": "Yale の y を粵拼 j に戻す",
+      "wrong": "yan4 / yat1 / yu4 / yit6",
+      "right": "jan4 / jat1 / jyu4 / jit6",
+      "keep": [
+        "人",
+        "一",
+        "魚",
+        "熱"
+      ],
+      "note": "3漢字有に yit は無い。it の行は jit、カタカナはイーッ(トゥ)、例字は熱。辞書に残っていた yit は同じ音節の jit に書いた"
+    },
+    {
+      "id": "lshk-yun-not-yn",
+      "rule": "yn は yun。yt は yut",
+      "wrong": "cyn3 / syn1",
+      "right": "cyun3 / syun1",
+      "keep": [
+        "串",
+        "算"
+      ]
+    },
+    {
+      "id": "keep-final-ng",
+      "rule": "韻尾 -ng の g を落とさない。gon は乾、gong は剛・講",
+      "wrong": "講 gon2 / 工 gun1",
+      "right": "gong2 / gung1",
+      "keep": [
+        "講",
+        "工",
+        "剛",
+        "江",
+        "廣"
+      ]
+    },
+    {
+      "id": "sheet-stop-kana",
+      "rule": "3漢字有の入声。短い -p はプ、長い -p はープ、-t と -k はッを付ける。sap だけはサップ",
+      "wrong": "sap サプ / aat アー(トゥ) / aak アー(ク)",
+      "right": "sap サップ / aat アーッ(トゥ) / aak アーッ(ク)",
+      "note": "ng 初頭のンォーはカードのまま。我はンォー"
+    }
+  ],
+  "context": [
+    {
+      "char": "近",
+      "readings": [
+        {
+          "jyutping": "kan5",
+          "kana": "カン(ヌ)",
+          "when": "距離。好近 / 近便 / 最近嘅地鐵站 / 一番近い"
+        },
+        {
+          "jyutping": "gan6",
+          "kana": "ガン(ヌ)",
+          "when": "時間。我最近好忙 / 最近嘅新聞 / 附近 / 単語の最近"
+        }
+      ],
+      "implement": "lib/slang-context-readings.ts",
+      "note": "全文TTSでは gan6/kan5 を区別できない。文脈ルール必須"
+    },
+    {
+      "char": "行",
+      "readings": [
+        {
+          "jyutping": "hang4",
+          "kana": "ハン(グ)",
+          "when": "一緒に行く。我哋一齊同行 / 同行去旅行"
+        },
+        {
+          "jyutping": "hong4",
+          "kana": "ホーン(グ)",
+          "when": "同業者。佢係我同行 / 同行嘅人"
+        }
+      ],
+      "implement": "lib/slang-context-readings.ts",
+      "note": "全文TTSでは hang4/hong4 を区別できない。文脈ルール必須"
+    }
+  ],
+  "word": [
+    {
+      "word": "廁所",
+      "readings": [
+        {
+          "jyutping": "ci3",
+          "kana": "チー"
+        },
+        {
+          "jyutping": "so2",
+          "kana": "ソー"
+        }
+      ]
+    },
+    {
+      "word": "係度",
+      "readings": [
+        {
+          "jyutping": "hai6",
+          "kana": "ハイ"
+        },
+        {
+          "jyutping": "dou6",
+          "kana": "ドウ"
+        }
+      ]
+    },
+    {
+      "word": "午安",
+      "readings": [
+        {
+          "jyutping": "ng5",
+          "kana": "ン(グ)"
+        },
+        {
+          "jyutping": "on1",
+          "kana": "オン"
+        }
+      ],
+      "why": "辞書の先頭は安 no1 ノー。こんにちはの午安は on1 オン"
+    },
+    {
+      "word": "我要嗰個",
+      "readings": [
+        { "jyutping": "ngo5", "kana": "ンォー" },
+        { "jyutping": "jiu3", "kana": "イーウ" },
+        { "jyutping": "go2", "kana": "ゴー" },
+        { "jyutping": "go3", "kana": "ゴー" }
+      ],
+      "why": "あれをください。要は欲しいの jiu3。3漢字有の iu 行は jiu、カタカナはイーウ、例字は要。辞書先頭の yiu1 は使わない"
+    },
+    {
+      "word": "唔該",
+      "readings": [
+        { "jyutping": "m4", "kana": "ンー" },
+        { "jyutping": "goi1", "kana": "ゴォーイ" }
+      ],
+      "why": "表のキーは m。辞書先頭の mm4 は同じカタカナでも綴りが違う"
+    },
+    {
+      "word": "我要呢個",
+      "readings": [
+        { "jyutping": "ngo5", "kana": "ンォー" },
+        { "jyutping": "jiu3", "kana": "イーウ" },
+        { "jyutping": "ni1", "kana": "ニー" },
+        { "jyutping": "go3", "kana": "ゴー" }
+      ],
+      "why": "これをください。呢個は単語帳の ni1 go3"
+    },
+    {
+      "word": "茄汁",
+      "readings": [
+        { "jyutping": "ke4", "kana": "ケー" },
+        { "jyutping": "zap1", "kana": "ジャプ" }
+      ],
+      "why": "ケチャップのカード。茄は ke4 ケー"
+    },
+    {
+      "word": "蕃茄",
+      "readings": [
+        { "jyutping": "faan1", "kana": "ファーン(ヌ)" },
+        { "jyutping": "ke4", "kana": "ケー" }
+      ],
+      "why": "トマトの蕃は faan1。茄は ke4 ケー。カタカナは声調で変わらない"
+    },
+    {
+      "word": "茄子",
+      "readings": [
+        { "jyutping": "ke4", "kana": "ケー" },
+        { "jyutping": "zi2", "kana": "ジィー" }
+      ],
+      "why": "ナスのカード。茄は ke4 ケー"
+    },
+    {
+      "word": "薑",
+      "readings": [
+        { "jyutping": "geon1", "kana": "ギェオーン" }
+      ],
+      "why": "ショウガのカード。geon1 ギェオーン"
+    },
+    {
+      "word": "撈丁",
+      "readings": [
+        { "jyutping": "lou1", "kana": "ロウ" },
+        { "jyutping": "ding1", "kana": "デン(グ)" }
+      ],
+      "why": "混ぜ出前一丁。撈の laau4 は掬う。この語は lou1"
+    },
+    {
+      "word": "西多士",
+      "readings": [
+        { "jyutping": "sai1", "kana": "サイ" },
+        { "jyutping": "do1", "kana": "ドー" },
+        { "jyutping": "si2", "kana": "シィー" }
+      ],
+      "why": "フレンチトースト。西吐司ではない。士は si2"
+    },
+    {
+      "word": "三文治",
+      "readings": [
+        { "jyutping": "saam1", "kana": "サーム" },
+        { "jyutping": "man4", "kana": "マン(ヌ)" },
+        { "jyutping": "zi6", "kana": "ジィー" }
+      ],
+      "why": "サンドイッチ。三明治ではない"
+    },
+    {
+      "word": "咖哩",
+      "readings": [
+        { "jyutping": "gaa3", "kana": "ガー" },
+        { "jyutping": "lei1", "kana": "レイ" }
+      ],
+      "why": "カレーはこの語。字頭の le1 レーではない"
+    },
+    {
+      "word": "清楚",
+      "readings": [
+        {
+          "jyutping": "cing1",
+          "kana": "チェン(グ)"
+        },
+        {
+          "jyutping": "co2",
+          "kana": "チォー"
+        }
+      ]
+    }
+,
+    {
+      "word": "阿頭",
+      "readings": [{ "jyutping": "aa3", "kana": "アー" }, { "jyutping": "tau2", "kana": "タウ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "魚蛋妹",
+      "readings": [{ "jyutping": "jyu4", "kana": "ユー" }, { "jyutping": "daan2", "kana": "ダーン(ヌ)" }, { "jyutping": "mui1", "kana": "ムーイ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "阿華田",
+      "readings": [{ "jyutping": "o1", "kana": "オー" }, { "jyutping": "waa4", "kana": "ワー" }, { "jyutping": "tin4", "kana": "ティーン(ヌ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "傾計",
+      "readings": [{ "jyutping": "king1", "kana": "ケン(グ)" }, { "jyutping": "gai2", "kana": "ガイ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "打",
+      "readings": [{ "jyutping": "daa1", "kana": "ダー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "燒鵝",
+      "readings": [{ "jyutping": "siu1", "kana": "シィーウ" }, { "jyutping": "ngo2", "kana": "ンォー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "油條",
+      "readings": [{ "jyutping": "yau4", "kana": "ヤウ" }, { "jyutping": "tiu2", "kana": "ティーウ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "燒賣",
+      "readings": [{ "jyutping": "siu1", "kana": "シィーウ" }, { "jyutping": "maai2", "kana": "マーイ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "腸粉",
+      "readings": [{ "jyutping": "coeng2", "kana": "チェオーン(グ)" }, { "jyutping": "fan2", "kana": "ファン(ヌ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "香片",
+      "readings": [{ "jyutping": "hoeng1", "kana": "ヘェオーン(グ)" }, { "jyutping": "pin2", "kana": "ピーン(ヌ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "壽眉",
+      "readings": [{ "jyutping": "sau6", "kana": "サウ" }, { "jyutping": "mei2", "kana": "メイ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "普洱",
+      "readings": [{ "jyutping": "pou2", "kana": "ポウ" }, { "jyutping": "lei2", "kana": "レイ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "魚",
+      "readings": [{ "jyutping": "jyu2", "kana": "ユー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "西芹",
+      "readings": [{ "jyutping": "sai1", "kana": "サイ" }, { "jyutping": "kan2", "kana": "カン(ヌ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "士多啤梨",
+      "readings": [{ "jyutping": "si6", "kana": "シィー" }, { "jyutping": "do1", "kana": "ドー" }, { "jyutping": "be1", "kana": "べー" }, { "jyutping": "lei2", "kana": "レイ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "梨",
+      "readings": [{ "jyutping": "lei2", "kana": "レイ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "芒果",
+      "readings": [{ "jyutping": "mong1", "kana": "モーン(グ)" }, { "jyutping": "gwo2", "kana": "グォー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "半夜",
+      "readings": [{ "jyutping": "bun3", "kana": "ブーン(ヌ)" }, { "jyutping": "je2", "kana": "イェー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "下年",
+      "readings": [{ "jyutping": "haa6", "kana": "ハー" }, { "jyutping": "nin4", "kana": "ニーン(ヌ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "出面",
+      "readings": [{ "jyutping": "coet1", "kana": "チョーッ(トゥ)" }, { "jyutping": "min2", "kana": "ミーン(ヌ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "郵局",
+      "readings": [{ "jyutping": "yau4", "kana": "ヤウ" }, { "jyutping": "guk2", "kana": "ゴッ(ク)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "公園",
+      "readings": [{ "jyutping": "gung1", "kana": "ゴン" }, { "jyutping": "jyun2", "kana": "ユーン(ヌ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "鄉下",
+      "readings": [{ "jyutping": "hoeng1", "kana": "ヘェオーン(グ)" }, { "jyutping": "haa2", "kana": "ハー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "巴士",
+      "readings": [{ "jyutping": "baa1", "kana": "バー" }, { "jyutping": "si2", "kana": "シィー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "的士",
+      "readings": [{ "jyutping": "dik1", "kana": "デッ(ク)" }, { "jyutping": "si2", "kana": "シィー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "爸爸",
+      "readings": [{ "jyutping": "baa4", "kana": "バー" }, { "jyutping": "baa1", "kana": "バー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "媽媽",
+      "readings": [{ "jyutping": "maa4", "kana": "マー" }, { "jyutping": "maa1", "kana": "マー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "哥哥",
+      "readings": [{ "jyutping": "go4", "kana": "ゴー" }, { "jyutping": "go1", "kana": "ゴー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "姐姐",
+      "readings": [{ "jyutping": "ze4", "kana": "ジェー" }, { "jyutping": "ze1", "kana": "ジェー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "弟弟",
+      "readings": [{ "jyutping": "dai4", "kana": "ダイ" }, { "jyutping": "dai2", "kana": "ダイ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "妹妹",
+      "readings": [{ "jyutping": "mui4", "kana": "ムーイ" }, { "jyutping": "mui2", "kana": "ムーイ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "爺爺",
+      "readings": [{ "jyutping": "je2", "kana": "イェー" }, { "jyutping": "ye4", "kana": "イェー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "阿姨",
+      "readings": [{ "jyutping": "aa3", "kana": "アー" }, { "jyutping": "ji1", "kana": "イー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "醫生",
+      "readings": [{ "jyutping": "yi1", "kana": "イー" }, { "jyutping": "sang1", "kana": "サン(グ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "鴨",
+      "readings": [{ "jyutping": "aap2", "kana": "アープ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "鵝",
+      "readings": [{ "jyutping": "ngo2", "kana": "ンォー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "馬騮",
+      "readings": [{ "jyutping": "maa5", "kana": "マー" }, { "jyutping": "lau1", "kana": "ラウ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "長頸鹿",
+      "readings": [{ "jyutping": "coeng4", "kana": "チェオーン(グ)" }, { "jyutping": "geng2", "kana": "ゲーン(グ)" }, { "jyutping": "luk2", "kana": "ロッ(ク)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "企鵝",
+      "readings": [{ "jyutping": "kei5", "kana": "ケイ" }, { "jyutping": "ngo2", "kana": "ンォー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "驚",
+      "readings": [{ "jyutping": "geng1", "kana": "ゲーン(グ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "矮",
+      "readings": [{ "jyutping": "ai2", "kana": "アイ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "我哋",
+      "readings": [{ "jyutping": "ngo5", "kana": "ンォー" }, { "jyutping": "dei6", "kana": "デイ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "點樣",
+      "readings": [{ "jyutping": "dim2", "kana": "ディーム" }, { "jyutping": "joeng2", "kana": "ヨーン(グ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "慢慢",
+      "readings": [{ "jyutping": "maan2", "kana": "マーン(ヌ)" }, { "jyutping": "maan6", "kana": "マーン(ヌ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "勁",
+      "readings": [{ "jyutping": "ging6", "kana": "ゲン(グ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "哎呀",
+      "readings": [{ "jyutping": "ai1", "kana": "アイ" }, { "jyutping": "jaa3", "kana": "ヤー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "柒",
+      "readings": [{ "jyutping": "cat6", "kana": "チャッ(トゥ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "你老母",
+      "readings": [{ "jyutping": "nei5", "kana": "ネイ" }, { "jyutping": "lou5", "kana": "ロウ" }, { "jyutping": "mou2", "kana": "モウ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "粉腸",
+      "readings": [{ "jyutping": "fan2", "kana": "ファン(ヌ)" }, { "jyutping": "coeng2", "kana": "チェオーン(グ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "東區尤德夫人那打素醫院",
+      "readings": [{ "jyutping": "dung1", "kana": "ドン" }, { "jyutping": "keoi1", "kana": "コェオイ" }, { "jyutping": "yau4", "kana": "ヤウ" }, { "jyutping": "dak1", "kana": "ダッ(ク)" }, { "jyutping": "fu1", "kana": "フー" }, { "jyutping": "yan4", "kana": "ヤン(ヌ)" }, { "jyutping": "naa5", "kana": "ナー" }, { "jyutping": "daa2", "kana": "ダー" }, { "jyutping": "sou3", "kana": "ソウ" }, { "jyutping": "yi1", "kana": "イー" }, { "jyutping": "yun2", "kana": "ユーン(ヌ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "雅麗氏何妙齡那打素醫院",
+      "readings": [{ "jyutping": "ngaa5", "kana": "ンアー" }, { "jyutping": "lai6", "kana": "ライ" }, { "jyutping": "si6", "kana": "シィー" }, { "jyutping": "ho4", "kana": "ホー" }, { "jyutping": "miu6", "kana": "ミーウ" }, { "jyutping": "ling4", "kana": "レン(グ)" }, { "jyutping": "naa5", "kana": "ナー" }, { "jyutping": "daa2", "kana": "ダー" }, { "jyutping": "sou3", "kana": "ソウ" }, { "jyutping": "yi1", "kana": "イー" }, { "jyutping": "yun2", "kana": "ユーン(ヌ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "任劍輝",
+      "readings": [{ "jyutping": "yam4", "kana": "ヤム" }, { "jyutping": "gim3", "kana": "ギーム" }, { "jyutping": "fai1", "kana": "ファイ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "秦劍",
+      "readings": [{ "jyutping": "ceon4", "kana": "チォェオン(ヌ" }, { "jyutping": "gim3", "kana": "ギーム" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "姜大衛",
+      "readings": [{ "jyutping": "goeng1", "kana": "ギェオーン(グ)" }, { "jyutping": "daai6", "kana": "ダーイ" }, { "jyutping": "wai6", "kana": "ワイ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "許鞍華",
+      "readings": [{ "jyutping": "heoi2", "kana": "ホェオイ" }, { "jyutping": "on1", "kana": "オーン(ヌ)" }, { "jyutping": "waa4", "kana": "ワー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "張栢芝",
+      "readings": [{ "jyutping": "zoeng1", "kana": "ジェオーン(グ)" }, { "jyutping": "paak3", "kana": "パーッ(ク)" }, { "jyutping": "zi1", "kana": "ジィー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "曾華倩",
+      "readings": [{ "jyutping": "cang4", "kana": "チャン(グ)" }, { "jyutping": "waa4", "kana": "ワー" }, { "jyutping": "sin6", "kana": "シィーン(ヌ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "油麻地",
+      "readings": [{ "jyutping": "yau4", "kana": "ヤウ" }, { "jyutping": "maa4", "kana": "マー" }, { "jyutping": "dei2", "kana": "デイ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "深水埗",
+      "readings": [{ "jyutping": "sam1", "kana": "サム" }, { "jyutping": "seoi2", "kana": "ソェオイ" }, { "jyutping": "bou2", "kana": "ボウ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "佐敦",
+      "readings": [{ "jyutping": "zo2", "kana": "ジォー" }, { "jyutping": "deon1", "kana": "ドェオン(ヌ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "青衣",
+      "readings": [{ "jyutping": "cing1", "kana": "チェン(グ)" }, { "jyutping": "yi1", "kana": "イー" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "馬鞍山",
+      "readings": [{ "jyutping": "maa5", "kana": "マー" }, { "jyutping": "on1", "kana": "オーン(ヌ)" }, { "jyutping": "saan1", "kana": "サーン(ヌ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "柯士甸",
+      "readings": [{ "jyutping": "o1", "kana": "オー" }, { "jyutping": "si6", "kana": "シィー" }, { "jyutping": "din1", "kana": "ディーン(ヌ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "昂坪三六零",
+      "readings": [{ "jyutping": "ngong4", "kana": "ンォーン(グ)" }, { "jyutping": "ping4", "kana": "ペン(グ)" }, { "jyutping": "saam1", "kana": "サーム" }, { "jyutping": "luk6", "kana": "ロッ(ク)" }, { "jyutping": "ling4", "kana": "レン(グ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "海洋公園",
+      "readings": [{ "jyutping": "hoi2", "kana": "ホォーイ" }, { "jyutping": "yoeng4", "kana": "ヨーン(グ)" }, { "jyutping": "gung1", "kana": "ゴン" }, { "jyutping": "jyun2", "kana": "ユーン(ヌ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "昂坪",
+      "readings": [{ "jyutping": "ngong5", "kana": "ンォーン(グ)" }, { "jyutping": "ping4", "kana": "ペン(グ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "蝴蝶",
+      "readings": [{ "jyutping": "wu4", "kana": "ウー" }, { "jyutping": "dip2", "kana": "ディーッ(プ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "麒麟",
+      "readings": [{ "jyutping": "kei4", "kana": "ケイ" }, { "jyutping": "leon2", "kana": "リェオン(ヌ)" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "藍地",
+      "readings": [{ "jyutping": "laam4", "kana": "ラーム" }, { "jyutping": "dei2", "kana": "デイ" }],
+      "why": "照合の読み。カードの字頭を使わない"
+    },
+    {
+      "word": "燒鴨",
+      "readings": [{ "jyutping": "siu1", "kana": "シィーウ" }, { "jyutping": "aap3", "kana": "アープ" }],
+      "why": "この語は字頭を変えても元の読みのまま"
+    },
+    {
+      "word": "黃曼梨",
+      "readings": [{ "jyutping": "wong4", "kana": "ウォーン(グ)" }, { "jyutping": "maan6", "kana": "マーン(ヌ)" }, { "jyutping": "lei4", "kana": "レイ" }],
+      "why": "この語は字頭を変えても元の読みのまま"
+    },
+    {
+      "word": "鰂魚涌",
+      "readings": [{ "jyutping": "zak1", "kana": "ジャッ(ク)" }, { "jyutping": "jyu4", "kana": "ユー" }, { "jyutping": "cung1", "kana": "チォン" }],
+      "why": "この語は字頭を変えても元の読みのまま"
+    },
+    {
+      "word": "笨柒",
+      "readings": [{ "jyutping": "ban6", "kana": "バン(ヌ)" }, { "jyutping": "cat1", "kana": "チャッ(トゥ)" }],
+      "why": "この語は字頭を変えても元の読みのまま"
+    }
+  ],
+  "doNot": [
+    "広東語発音一覧表3漢字有 を編集しない",
+    "Yale / 千島の綴りを粤拼として辞書に入れない",
+    "29028 H:J を LSHK 粤拼の正として使わない（我が no5 になる）",
+    "1992 建議で先頭を一括置換しない（教室用。口語俗音を外している）",
+    "欽州・開平・台山の読みを香港辞書に入れない",
+    "jyutjyu の出版辞書本文を商用アプリに取り込まない",
+    "slang-word-readings.json で多数決しない（先頭と違う語だけ入っている）",
+    "gold 音声に <phoneme> を付けない",
+    "近・行の先頭を多数決で入れ替えない",
+    "愛 ngoi3 を oi3 に落とさない",
+    "touchAction:none / handleMobileMicPress を入れない",
+    "frozen/red-contour.js と frozen/tone-heights.js を触らない"
+  ],
+  "sources": {
+    "lshk": {
+      "name": "粵拼 LSHK",
+      "role": "character-jyutping",
+      "note": "字に付ける粤拼の正。ng / -ng / j / yu。数字声調 1-6"
+    },
+    "books1992": {
+      "name": "常用字廣州話讀音表 1992",
+      "url": "https://github.com/jyutnet/cantonese-books-data/tree/master/1992_常用字廣州話讀音表",
+      "role": "classroom-recommended",
+      "field": "粵拼讀音 + 讀音標記=建議",
+      "note": "香港教育署。口語俗音は外す。綴り点検用。先頭一括置換はしない"
+    },
+    "books2004": {
+      "name": "廣州話正音字典 2004",
+      "url": "https://github.com/jyutnet/cantonese-books-data/tree/master/2004_廣州話正音字典",
+      "role": "literary-colloquial",
+      "field": "粵拼讀音 + 文/白",
+      "note": "粵港澳審音。文白の切り分け"
+    },
+    "booksIndex": {
+      "name": "粵音資料集叢",
+      "url": "https://github.com/jyutnet/cantonese-books-data",
+      "role": "historical-character",
+      "note": "典籍は電子化時点で粤拼済み。1941 韻彙・1988 字彙は参考。廣州寄りの gw 落ちに注意"
+    },
+    "jyutjyu": {
+      "name": "粵語辭叢",
+      "url": "https://jyutjyu.com/",
+      "api": "https://jyutjyu.com/api/search?q=",
+      "role": "word-level",
+      "use": [
+        "hk-cantowords",
+        "wiktionary-cantonese",
+        "gz-dialect",
+        "gz-dict",
+        "gz-practical-classified",
+        "gz-modern",
+        "gz-colloquialisms",
+        "gz-word-origins"
+      ],
+      "ignore": [
+        "qz-jyutping",
+        "kp-dialect",
+        "ts-english-dict"
+      ],
+      "note": "phonetic.jyutping を見る。出版辞書は研究用。本文を商用に取り込まない"
+    }
+  },
+  "firstReading": [
+    {
+      "char": "茄",
+      "jyutping": "ke4",
+      "kana": "ケー",
+      "was": "gaa1",
+      "also": ["ke1", "ke2", "gaa1"],
+      "source": "card",
+      "note": "茄汁・蕃茄・茄子の茄は ke4 ケー。gaa1 ガーは先頭に置かない"
+    },
+    {
+      "char": "薑",
+      "jyutping": "geon1",
+      "kana": "ギェオーン",
+      "was": "ゴェオン(ヌ)",
+      "also": [],
+      "source": "card",
+      "note": "ショウガのカードは geon1 ギェオーン。音節表の geon はゴェオン(ヌ)だが、この字はギェオーン"
+    },
+    {
+      "char": "恭",
+      "jyutping": "gung1",
+      "kana": "ゴン",
+      "was": "gun1",
+      "also": [],
+      "source": "3漢字有",
+      "note": "gun は官。恭・公・工は gung1 ゴン"
+    },
+    {
+      "char": "撚",
+      "jyutping": "nan2",
+      "kana": "ナン(ヌ)",
+      "was": "naa2",
+      "also": ["ni2"],
+      "source": "3漢字有",
+      "note": "例字が撚。naan は難"
+    },
+    {
+      "char": "戇",
+      "jyutping": "ngong6",
+      "kana": "ンォーン(グ)",
+      "was": "no6",
+      "also": ["zong3"],
+      "source": "3漢字有",
+      "note": "戇鳩。no は ng が落ちた形。ong のオーンではない"
+    },
+    {
+      "char": "靚",
+      "jyutping": "leng3",
+      "kana": "レーン(グ)",
+      "was": "zing6",
+      "also": ["zing6"],
+      "source": "3漢字有",
+      "note": "美しい。例字が靚。zing6 は後ろ"
+    },
+    {
+      "char": "員",
+      "jyutping": "jyun4",
+      "kana": "ユーン(ヌ)",
+      "was": "yun4",
+      "also": [],
+      "source": "3漢字有+words.hk",
+      "note": "yun は表に無い。jyun はユーン(ヌ)。wan4 は置かない"
+    },
+    {
+      "char": "警",
+      "jyutping": "ging2",
+      "kana": "ゲン(グ)",
+      "was": "gin2",
+      "also": [],
+      "source": "3漢字有",
+      "note": "例字が警。gin は見"
+    },
+    {
+      "char": "經",
+      "jyutping": "ging1",
+      "kana": "ゲン(グ)",
+      "was": "gin1",
+      "also": [],
+      "source": "3漢字有",
+      "note": "gin は見。經常・經理は ging1"
+    },
+    {
+      "char": "銀",
+      "jyutping": "ngan4",
+      "kana": "ンアン(ヌ)",
+      "was": "naa4",
+      "also": ["ngan2"],
+      "source": "3漢字有",
+      "note": "例字が銀。naa は那"
+    },
+    {
+      "char": "濕",
+      "jyutping": "sap1",
+      "kana": "サップ",
+      "was": "サプ",
+      "also": [],
+      "source": "card",
+      "note": "sap のカードはサップ。表のサプは使わない。十も同じ音節"
+    },
+    {
+      "char": "十",
+      "jyutping": "sap6",
+      "kana": "サップ",
+      "was": "サプ",
+      "also": [],
+      "source": "card",
+      "note": "十は sap6 サップ"
+    },
+    {
+      "char": "安",
+      "jyutping": "on1",
+      "kana": "オーン(ヌ)",
+      "was": "no1",
+      "also": ["oon1"],
+      "source": "card",
+      "note": "病院名と恆安・建安・安定の安は on1。no は挪。午安は単語指定のオン"
+    },
+    {
+      "char": "屋",
+      "jyutping": "uk1",
+      "kana": "オッ(ク)",
+      "was": "uok1",
+      "also": ["nguk1"],
+      "source": "card",
+      "note": "屋企の屋は uk1。uok は音節にない"
+    },
+    {
+      "char": "屯",
+      "jyutping": "tyun4",
+      "kana": "テューン(ヌ)",
+      "was": "zeon1",
+      "also": ["zeon1"],
+      "source": "card",
+      "note": "屯門・屯馬の屯は tyun4。zeon1 は後ろ"
+    },
+    {
+      "char": "年",
+      "jyutping": "nin4",
+      "kana": "ニーン(ヌ)",
+      "was": "ni4",
+      "also": [],
+      "source": "card",
+      "note": "今年の年は nin4。ni は韻尾 n が落ちた形"
+    },
+    {
+      "char": "河",
+      "jyutping": "ho4",
+      "kana": "ホー",
+      "was": "ho2",
+      "also": ["ho2"],
+      "source": "card",
+      "note": "河は ho4 ホー。地名も料理名もこの読み"
+    },
+    {
+      "char": "豊",
+      "jyutping": "fung1",
+      "kana": "フォン",
+      "was": "lai5",
+      "also": [],
+      "source": "words.hk",
+      "note": "豊は豐。豊景園・豊年路は fung1 フォン。lai は禮"
+    },
+    {
+      "char": "兒",
+      "jyutping": "ji4",
+      "kana": "イー",
+      "was": "ngai4",
+      "also": ["yi4"],
+      "source": "words.hk",
+      "note": "兒童・容祖兒の兒は ji4。ngai は倪"
+    },
+    {
+      "char": "郭",
+      "jyutping": "gwok3",
+      "kana": "グォーッ(ク)",
+      "was": "gok3",
+      "also": ["gok3"],
+      "source": "words.hk",
+      "note": "郭富城・郭晶晶の郭は gwok3"
+    },
+    {
+      "char": "嬅",
+      "jyutping": "waa4",
+      "kana": "ワー",
+      "was": "",
+      "also": [],
+      "source": "words.hk",
+      "note": "楊千嬅。辞書に読みが無く字がそのまま出ていた"
+    },
+    {
+      "char": "意",
+      "jyutping": "ji3",
+      "kana": "イー",
+      "was": "yi3",
+      "also": ["ji1", "ji2", "ji5"],
+      "source": "3漢字有+words.hk",
+      "note": "蔡意橋・意思・鍾意の意は ji3 イー。表の音節は ji。yi は表に無い"
+    },
+    {
+      "char": "打",
+      "jyutping": "daa1",
+      "kana": "ダー",
+      "was": "daa2",
+      "also": [],
+      "source": "words.hk",
+      "note": "打つは daa1。那打素の打は単語側で daa2"
+    },
+    {
+      "char": "魚",
+      "jyutping": "jyu2",
+      "kana": "ユー",
+      "was": "jyu4",
+      "also": [],
+      "source": "words.hk",
+      "note": "単字の魚は jyu2。魚蛋妹と鰂魚涌は jyu4"
+    },
+    {
+      "char": "梨",
+      "jyutping": "lei2",
+      "kana": "レイ",
+      "was": "lei4",
+      "also": [],
+      "source": "words.hk",
+      "note": "単字と士多啤梨は lei2。黃曼梨は lei4"
+    },
+    {
+      "char": "鴨",
+      "jyutping": "aap2",
+      "kana": "アープ",
+      "was": "aap3",
+      "also": [],
+      "source": "words.hk",
+      "note": "単字の鴨は aap2。燒鴨は aap3"
+    },
+    {
+      "char": "鵝",
+      "jyutping": "ngo2",
+      "kana": "ンォー",
+      "was": "ngo4",
+      "also": [],
+      "source": "words.hk",
+      "note": "燒鵝・鵝・企鵝は ngo2"
+    },
+    {
+      "char": "驚",
+      "jyutping": "geng1",
+      "kana": "ゲーン(グ)",
+      "was": "ging1",
+      "also": [],
+      "source": "words.hk",
+      "note": "怖いの驚は geng1 ゲーン(グ)"
+    },
+    {
+      "char": "矮",
+      "jyutping": "ai2",
+      "kana": "アイ",
+      "was": "aai2",
+      "also": [],
+      "source": "words.hk",
+      "note": "低いの矮は ai2 アイ"
+    },
+    {
+      "char": "勁",
+      "jyutping": "ging6",
+      "kana": "ゲン(グ)",
+      "was": "ging3",
+      "also": [],
+      "source": "words.hk",
+      "note": "すばらしいの勁は ging6"
+    },
+    {
+      "char": "㧬",
+      "jyutping": "ngung2",
+      "kana": "ンォーン",
+      "was": "gun1",
+      "also": ["gung2"],
+      "source": "words.hk charlist",
+      "note": "強く押す。ung2 オンは ng が落ちた形。gun1 は官"
+    },
+    {
+      "char": "我",
+      "jyutping": "ngo5",
+      "kana": "ンォー",
+      "was": "no5",
+      "also": [],
+      "source": "ng-restore",
+      "note": "ng 初頭を戻した。ノーは不可"
+    },
+    {
+      "char": "魚",
+      "jyutping": "jyu4",
+      "kana": "ユー",
+      "was": "yu4",
+      "also": [],
+      "source": "lshk-spelling",
+      "note": "Yale の y を j に戻した"
+    },
+    {
+      "char": "熱",
+      "jyutping": "jit6",
+      "kana": "イーッ(トゥ)",
+      "was": "yit6",
+      "also": [],
+      "source": "3漢字有+google_drive_data.csv",
+      "note": "表のキーは jit。カタカナは元からイーッ(トゥ)。粤拼だけ Yale の yit6 だったので jit6 に揃えた"
+    },
+    {
+      "char": "热",
+      "jyutping": "jit6",
+      "kana": "イーッ(トゥ)",
+      "was": "yit6",
+      "also": [],
+      "source": "3漢字有+google_drive_data.csv",
+      "note": "熱と同じ。変換CSVは既に jit6"
+    },
+    {
+      "char": "講",
+      "jyutping": "gong2",
+      "kana": "ゴーン(グ)",
+      "was": "gon2",
+      "also": [],
+      "source": "lshk-spelling",
+      "note": "韻尾 -ng の g を戻した。gon は乾"
+    },
+    {
+      "char": "鐵",
+      "jyutping": "tit3",
+      "kana": "ティーッ(トゥ)",
+      "was": "ti3",
+      "also": [],
+      "source": "lshk+words.hk",
+      "note": "入声 t が落ちていた"
+    },
+    {
+      "char": "會",
+      "jyutping": "wui6",
+      "kana": "ウーイ",
+      "was": "kui2",
+      "also": [
+        "wui5",
+        "wui2",
+        "wui4",
+        "kui2"
+      ],
+      "source": "1992+words.hk",
+      "note": "日常。kui2 は会計"
+    },
+    {
+      "char": "度",
+      "jyutping": "dou6",
+      "kana": "ドウ",
+      "was": "dok6",
+      "also": [
+        "dok6"
+      ],
+      "source": "1992+係度",
+      "note": "場所。計量は dok6"
+    },
+    {
+      "char": "嚟",
+      "jyutping": "lai4",
+      "kana": "ライ",
+      "was": "lai2",
+      "also": [
+        "lei4",
+        "lai2"
+      ],
+      "source": "2004+words.hk",
+      "note": "lai2 は変調"
+    },
+    {
+      "char": "識",
+      "jyutping": "sik1",
+      "kana": "セッ(ク)",
+      "was": "zi3",
+      "also": [
+        "zi3"
+      ],
+      "source": "majority+tts",
+      "note": "知る。文語 zi3 は使わない"
+    },
+    {
+      "char": "清",
+      "jyutping": "cing1",
+      "kana": "チェン(グ)",
+      "was": "ceng1",
+      "also": [
+        "ceng1"
+      ],
+      "source": "tts",
+      "note": "清楚・一字とも cing1"
+    },
+    {
+      "char": "打",
+      "jyutping": "daa2",
+      "kana": "ダー",
+      "was": "daa1",
+      "also": [
+        "daa1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "屎",
+      "jyutping": "si2",
+      "kana": "シィー",
+      "was": "hei1",
+      "also": [
+        "hei1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "掣",
+      "jyutping": "zai3",
+      "kana": "ジャイ",
+      "was": "cit3",
+      "also": [
+        "cit3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "過",
+      "jyutping": "gwo3",
+      "kana": "グォー",
+      "was": "gwo1",
+      "also": [
+        "gwo1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "身",
+      "jyutping": "san1",
+      "kana": "サン(ヌ)",
+      "was": "gyn1",
+      "also": [
+        "gyn1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "成",
+      "jyutping": "sing4",
+      "kana": "セン(グ)",
+      "was": "cing4",
+      "also": [
+        "cing4",
+        "seng4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "仆",
+      "jyutping": "puk1",
+      "kana": "ポッ(ク)",
+      "was": "fu6",
+      "also": [
+        "fu6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "來",
+      "jyutping": "loi4",
+      "kana": "ロォーイ",
+      "was": "lai4",
+      "also": [
+        "lai4",
+        "loi6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "幾",
+      "jyutping": "gei2",
+      "kana": "ゲイ",
+      "was": "gei1",
+      "also": [
+        "gei1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "剎",
+      "jyutping": "saat3",
+      "kana": "サーッ(トゥ)",
+      "was": "caat3",
+      "also": [
+        "caat3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "圾",
+      "jyutping": "saap3",
+      "kana": "サープ",
+      "was": "kap1",
+      "also": [
+        "kap1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "去",
+      "jyutping": "heoi3",
+      "kana": "ホェオイ",
+      "was": "heoi2",
+      "also": [
+        "heoi2"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "反",
+      "jyutping": "faan2",
+      "kana": "ファーン(ヌ)",
+      "was": "faan1",
+      "also": [
+        "faan1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "定",
+      "jyutping": "ding6",
+      "kana": "デン(グ)",
+      "was": "deng6",
+      "also": [
+        "deng6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "絕",
+      "jyutping": "zyut6",
+      "kana": "シューッ(トゥ)",
+      "was": "zyut3",
+      "also": [
+        "zyut3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "句",
+      "jyutping": "geoi3",
+      "kana": "ゴェオイ",
+      "was": "gau1",
+      "also": [
+        "gau1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "紅",
+      "jyutping": "hung4",
+      "kana": "ホン",
+      "was": "gun1",
+      "also": [
+        "gun1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "哄",
+      "jyutping": "hung3",
+      "kana": "ホン",
+      "was": "hung2",
+      "also": [
+        "hung2",
+        "hung6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "足",
+      "jyutping": "zuk1",
+      "kana": "ジォッ(ク)",
+      "was": "zeoi3",
+      "also": [
+        "zeoi3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "數",
+      "jyutping": "sou3",
+      "kana": "ソウ",
+      "was": "sok3",
+      "also": [
+        "sok3",
+        "sou2"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "還",
+      "jyutping": "waan4",
+      "kana": "ワーン(ヌ)",
+      "was": "syn4",
+      "also": [
+        "syn4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "俱",
+      "jyutping": "keoi1",
+      "kana": "コェオイ",
+      "was": "geoi1",
+      "also": [
+        "geoi1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "戙",
+      "jyutping": "dung6",
+      "kana": "ドン",
+      "was": "dong6",
+      "also": [
+        "dong6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "合",
+      "jyutping": "hap6",
+      "kana": "ハプ",
+      "was": "gap3",
+      "also": [
+        "gap3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "掃",
+      "jyutping": "sou3",
+      "kana": "ソウ",
+      "was": "sou2",
+      "also": [
+        "sou2"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "探",
+      "jyutping": "taam3",
+      "kana": "ターム",
+      "was": "taam1",
+      "also": [
+        "taam1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "噉",
+      "jyutping": "gam2",
+      "kana": "ガム",
+      "was": "daam6",
+      "also": [
+        "daam6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "期",
+      "jyutping": "kei4",
+      "kana": "ケイ",
+      "was": "gei1",
+      "also": [
+        "gei1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "概",
+      "jyutping": "koi3",
+      "kana": "コォーイ",
+      "was": "koi2",
+      "also": [
+        "koi2"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "論",
+      "jyutping": "leon6",
+      "kana": "リェオン(ヌ)",
+      "was": "leon4",
+      "also": [
+        "leon4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "浪",
+      "jyutping": "long6",
+      "kana": "ローン(グ)",
+      "was": "long4",
+      "also": [
+        "long4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "炮",
+      "jyutping": "paau3",
+      "kana": "パーウ",
+      "was": "baau1",
+      "also": [
+        "baau1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "可",
+      "jyutping": "ho2",
+      "kana": "ホー",
+      "was": "hak1",
+      "also": [
+        "hak1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "的",
+      "jyutping": "dik1",
+      "kana": "デッ(ク)",
+      "was": "di1",
+      "also": [
+        "di1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "石",
+      "jyutping": "sek6",
+      "kana": "セーッ(ク)",
+      "was": "daam3",
+      "also": [
+        "daam3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "神",
+      "jyutping": "san4",
+      "kana": "サン(ヌ)",
+      "was": "san1",
+      "also": [
+        "san1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "教",
+      "jyutping": "gaau3",
+      "kana": "ガーウ",
+      "was": "gaau1",
+      "also": [
+        "gaau1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "勾",
+      "jyutping": "ngau1",
+      "kana": "ンアウ",
+      "was": "aau1",
+      "also": [
+        "aau1",
+        "gau1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "仇",
+      "jyutping": "sau4",
+      "kana": "サウ",
+      "was": "cau4",
+      "also": [
+        "cau4",
+        "kau4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "粒",
+      "jyutping": "nap1",
+      "kana": "ナプ",
+      "was": "lap1",
+      "also": [
+        "lap1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "列",
+      "jyutping": "lit6",
+      "kana": "リーッ(トゥ)",
+      "was": "laat6",
+      "also": [
+        "laat6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "般",
+      "jyutping": "bun1",
+      "kana": "ブーン(ヌ)",
+      "was": "bo1",
+      "also": [
+        "bo1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "觸",
+      "jyutping": "zuk1",
+      "kana": "ジォッ(ク)",
+      "was": "cuk1",
+      "also": [
+        "cuk1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "洛",
+      "jyutping": "lok6",
+      "kana": "ローッ(ク)",
+      "was": "lok3",
+      "also": [
+        "lok3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "道",
+      "jyutping": "dou6",
+      "kana": "ドウ",
+      "was": "dou3",
+      "also": [
+        "dou3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "讀",
+      "jyutping": "duk6",
+      "kana": "ドッ(ク)",
+      "was": "dau6",
+      "also": [
+        "dau6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "汗",
+      "jyutping": "hon6",
+      "kana": "ホーン",
+      "was": "hon4",
+      "also": [
+        "hon4",
+        "hong6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "星",
+      "jyutping": "sing1",
+      "kana": "セン(グ)",
+      "was": "seng1",
+      "also": [
+        "seng1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "及",
+      "jyutping": "kap6",
+      "kana": "カプ",
+      "was": "gap6",
+      "also": [
+        "gap6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "抱",
+      "jyutping": "pou5",
+      "kana": "ポウ",
+      "was": "bou6",
+      "also": [
+        "bou6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "推",
+      "jyutping": "teoi1",
+      "kana": "トェオイ",
+      "was": "ceoi1",
+      "also": [
+        "ceoi1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "治",
+      "jyutping": "zi6",
+      "kana": "ジィー",
+      "was": "ci4",
+      "also": [
+        "ci4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "牲",
+      "jyutping": "sang1",
+      "kana": "サン(グ)",
+      "was": "saang1",
+      "also": [
+        "saang1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "其",
+      "jyutping": "kei4",
+      "kana": "ケイ",
+      "was": "gei1",
+      "also": [
+        "gei1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "衰",
+      "jyutping": "seoi1",
+      "kana": "ソェオイ",
+      "was": "ceoi1",
+      "also": [
+        "ceoi1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "魄",
+      "jyutping": "paak3",
+      "kana": "パーッ(ク)",
+      "was": "bok3",
+      "also": [
+        "bok3",
+        "tok3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "露",
+      "jyutping": "lou6",
+      "kana": "ロウ",
+      "was": "lau6",
+      "also": [
+        "lau6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "湯",
+      "jyutping": "tong1",
+      "kana": "トーン(グ)",
+      "was": "soeng1",
+      "also": [
+        "soeng1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "漲",
+      "jyutping": "zoeng3",
+      "kana": "ジェオーン(グ)",
+      "was": "zoeng2",
+      "also": [
+        "zoeng2"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "屬",
+      "jyutping": "suk6",
+      "kana": "ソッ(ク)",
+      "was": "zuk1",
+      "also": [
+        "zuk1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "扮",
+      "jyutping": "baan6",
+      "kana": "バーン(ヌ)",
+      "was": "baan3",
+      "also": [
+        "baan3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "滑",
+      "jyutping": "waat6",
+      "kana": "ワーッ(トゥ)",
+      "was": "gwat1",
+      "also": [
+        "gwat1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "陷",
+      "jyutping": "ham6",
+      "kana": "ハム",
+      "was": "haam6",
+      "also": [
+        "haam6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "乎",
+      "jyutping": "fu4",
+      "kana": "フー",
+      "was": "fu1",
+      "also": [
+        "fu1",
+        "wu4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "免",
+      "jyutping": "min5",
+      "kana": "ミーン(ヌ)",
+      "was": "man6",
+      "also": [
+        "man6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "只",
+      "jyutping": "zi2",
+      "kana": "ジィー",
+      "was": "zek3",
+      "also": [
+        "zek3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "吃",
+      "jyutping": "hek3",
+      "kana": "ヘーッ(ク)",
+      "was": "gat1",
+      "also": [
+        "gat1",
+        "hat1",
+        "yaak3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "城",
+      "jyutping": "sing4",
+      "kana": "セン(グ)",
+      "was": "seng4",
+      "also": [
+        "seng4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "平",
+      "jyutping": "ping4",
+      "kana": "ペン(グ)",
+      "was": "peng4",
+      "also": [
+        "peng4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "復",
+      "jyutping": "fuk6",
+      "kana": "フォッ(ク)",
+      "was": "fau6",
+      "also": [
+        "fau6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "愧",
+      "jyutping": "kwai5",
+      "kana": "クァイ",
+      "was": "kwai3",
+      "also": [
+        "kwai3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "食",
+      "jyutping": "sik6",
+      "kana": "セッ(ク)",
+      "was": "zi6",
+      "also": [
+        "zi6",
+        "yi6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "症",
+      "jyutping": "zing3",
+      "kana": "ジェン(グ)",
+      "was": "zing1",
+      "also": [
+        "zing1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "伯",
+      "jyutping": "baak3",
+      "kana": "バーッ(ク)",
+      "was": "baa3",
+      "also": [
+        "baa3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "費",
+      "jyutping": "fai3",
+      "kana": "ファイ",
+      "was": "bei3",
+      "also": [
+        "bei3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "奇",
+      "jyutping": "kei4",
+      "kana": "ケイ",
+      "was": "gei1",
+      "also": [
+        "gei1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "適",
+      "jyutping": "sik1",
+      "kana": "セッ(ク)",
+      "was": "dik1",
+      "also": [
+        "dik1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "錯",
+      "jyutping": "co3",
+      "kana": "チォー",
+      "was": "cok3",
+      "also": [
+        "cok3",
+        "cou3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "雅",
+      "jyutping": "ngaa5",
+      "kana": "ンアー",
+      "was": "aa1",
+      "also": [
+        "aa1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "並",
+      "jyutping": "bing6",
+      "kana": "べン(グ)",
+      "was": "bing3",
+      "also": [
+        "bing3",
+        "bong6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "提",
+      "jyutping": "tai4",
+      "kana": "タイ",
+      "was": "dai2",
+      "also": [
+        "dai2"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "華",
+      "jyutping": "waa4",
+      "kana": "ワー",
+      "was": "faa1",
+      "also": [
+        "faa1",
+        "waa6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "區",
+      "jyutping": "keoi1",
+      "kana": "コェオイ",
+      "was": "aau1",
+      "also": [
+        "aau1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "麥",
+      "jyutping": "mak6",
+      "kana": "マッ(ク)",
+      "was": "maak6",
+      "also": [
+        "maak6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "內",
+      "jyutping": "noi6",
+      "kana": "ノォーイ",
+      "was": "naap6",
+      "also": [
+        "naap6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "搶",
+      "jyutping": "coeng2",
+      "kana": "チェオーン(グ)",
+      "was": "coeng1",
+      "also": [
+        "coeng1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "溝",
+      "jyutping": "kau1",
+      "kana": "カウ",
+      "was": "gau1",
+      "also": [
+        "gau1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "凍",
+      "jyutping": "dung3",
+      "kana": "ドン",
+      "was": "dung1",
+      "also": [
+        "dung1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "撞",
+      "jyutping": "zong6",
+      "kana": "ジォーン(グ)",
+      "was": "cong4",
+      "also": [
+        "cong4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "跡",
+      "jyutping": "zik1",
+      "kana": "ジェッ(ク)",
+      "was": "zek3",
+      "also": [
+        "zek3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "創",
+      "jyutping": "cong3",
+      "kana": "チォーン(グ)",
+      "was": "cong1",
+      "also": [
+        "cong1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "埠",
+      "jyutping": "fau6",
+      "kana": "ファウ",
+      "was": "bou6",
+      "also": [
+        "bou6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "腩",
+      "jyutping": "naam5",
+      "kana": "ナーム",
+      "was": "naam4",
+      "also": [
+        "naam4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "靈",
+      "jyutping": "ling4",
+      "kana": "レン(グ)",
+      "was": "leng4",
+      "also": [
+        "leng4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "亡",
+      "jyutping": "mong4",
+      "kana": "モーン(グ)",
+      "was": "mou4",
+      "also": [
+        "mou4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "戲",
+      "jyutping": "hei3",
+      "kana": "ヘイ",
+      "was": "fu1",
+      "also": [
+        "fu1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "盛",
+      "jyutping": "sing6",
+      "kana": "セン(グ)",
+      "was": "sing4",
+      "also": [
+        "sing4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "果",
+      "jyutping": "gwo2",
+      "kana": "グォー",
+      "was": "gu2",
+      "also": [
+        "gu2"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "構",
+      "jyutping": "kau3",
+      "kana": "カウ",
+      "was": "gau3",
+      "also": [
+        "gau3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "龜",
+      "jyutping": "gwai1",
+      "kana": "グァイ",
+      "was": "gau1",
+      "also": [
+        "gau1",
+        "gwan1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "造",
+      "jyutping": "zou6",
+      "kana": "ジォウ",
+      "was": "cou3",
+      "also": [
+        "cou3",
+        "cou5"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "殺",
+      "jyutping": "saat3",
+      "kana": "サーッ(トゥ)",
+      "was": "saai3",
+      "also": [
+        "saai3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "氏",
+      "jyutping": "si6",
+      "kana": "シィー",
+      "was": "zi1",
+      "also": [
+        "zi1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "麼",
+      "jyutping": "mo1",
+      "kana": "モー",
+      "was": "maa1",
+      "also": [
+        "maa1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "佛",
+      "jyutping": "fat6",
+      "kana": "ファッ(トゥ)",
+      "was": "bat6",
+      "also": [
+        "bat6",
+        "fat1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "拉",
+      "jyutping": "laai1",
+      "kana": "ラーイ",
+      "was": "laa1",
+      "also": [
+        "laa1",
+        "laap6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "閒",
+      "jyutping": "haan4",
+      "kana": "ハーン",
+      "was": "gaan1",
+      "also": [
+        "gaan1",
+        "gaan3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "茲",
+      "jyutping": "zi1",
+      "kana": "ジィー",
+      "was": "ci4",
+      "also": [
+        "ci4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "檔",
+      "jyutping": "dong3",
+      "kana": "ドーン(グ)",
+      "was": "dong2",
+      "also": [
+        "dong2"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "宿",
+      "jyutping": "suk1",
+      "kana": "ソッ(ク)",
+      "was": "sau3",
+      "also": [
+        "sau3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "敦",
+      "jyutping": "deon1",
+      "kana": "ドェオン(ヌ)",
+      "was": "deoi1",
+      "also": [
+        "deoi1",
+        "deoi6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "佗",
+      "jyutping": "to4",
+      "kana": "トー",
+      "was": "taa4",
+      "also": [
+        "taa4",
+        "to1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "累",
+      "jyutping": "leoi6",
+      "kana": "リェオイ",
+      "was": "leoi4",
+      "also": [
+        "leoi4",
+        "leoi5"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "壁",
+      "jyutping": "bik1",
+      "kana": "べッ(ク)",
+      "was": "bek3",
+      "also": [
+        "bek3",
+        "bik3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "佢",
+      "jyutping": "keoi5",
+      "kana": "コェオイ",
+      "was": "heoi5",
+      "also": [
+        "heoi5"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "掂",
+      "jyutping": "dim6",
+      "kana": "ディーム",
+      "was": "dim1",
+      "also": [
+        "dim1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "績",
+      "jyutping": "zik1",
+      "kana": "ジェッ(ク)",
+      "was": "zek3",
+      "also": [
+        "zek3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "俠",
+      "jyutping": "hap6",
+      "kana": "ハプ",
+      "was": "haap6",
+      "also": [
+        "haap6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "咭",
+      "jyutping": "kaat1",
+      "kana": "カーッ(トゥ)",
+      "was": "gat1",
+      "also": [
+        "gat1",
+        "kat1",
+        "kit1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "票",
+      "jyutping": "piu3",
+      "kana": "ピーウ",
+      "was": "biu1",
+      "also": [
+        "biu1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "冒",
+      "jyutping": "mou6",
+      "kana": "モウ",
+      "was": "mak6",
+      "also": [
+        "mak6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "刊",
+      "jyutping": "hon2",
+      "kana": "ホーン",
+      "was": "hon1",
+      "also": [
+        "hon1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "殘",
+      "jyutping": "caan4",
+      "kana": "チャーン(ヌ)",
+      "was": "caan1",
+      "also": [
+        "caan1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "償",
+      "jyutping": "soeng4",
+      "kana": "スェオーン(グ)",
+      "was": "coeng4",
+      "also": [
+        "coeng4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "姊",
+      "jyutping": "zi2",
+      "kana": "ジィー",
+      "was": "ze2",
+      "also": [
+        "ze2"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "兆",
+      "jyutping": "siu6",
+      "kana": "シィーウ",
+      "was": "ziu6",
+      "also": [
+        "ziu6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "廁",
+      "jyutping": "ci3",
+      "kana": "チィー",
+      "was": "cak1",
+      "also": [
+        "cak1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "覆",
+      "jyutping": "fuk1",
+      "kana": "フォッ(ク)",
+      "was": "fau6",
+      "also": [
+        "fau6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "釐",
+      "jyutping": "lei4",
+      "kana": "レイ",
+      "was": "hei1",
+      "also": [
+        "hei1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "冥",
+      "jyutping": "ming5",
+      "kana": "メン(グ)",
+      "was": "ming4",
+      "also": [
+        "ming4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "擰",
+      "jyutping": "ning6",
+      "kana": "ネン(グ)",
+      "was": "ling2",
+      "also": [
+        "ling2",
+        "ling6",
+        "ning4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "析",
+      "jyutping": "sik1",
+      "kana": "セッ(ク)",
+      "was": "cik1",
+      "also": [
+        "cik1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "剝",
+      "jyutping": "mok1",
+      "kana": "モーッ(ク)",
+      "was": "bok1",
+      "also": [
+        "bok1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "狂",
+      "jyutping": "kwong4",
+      "kana": "クォーン(グ)",
+      "was": "kong4",
+      "also": [
+        "kong4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "虧",
+      "jyutping": "kwai1",
+      "kana": "クァイ",
+      "was": "fai1",
+      "also": [
+        "fai1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "腐",
+      "jyutping": "fu6",
+      "kana": "フー",
+      "was": "fu2",
+      "also": [
+        "fu2"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "北",
+      "jyutping": "bak1",
+      "kana": "バッ(ク)",
+      "was": "baak1",
+      "also": [
+        "baak1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "革",
+      "jyutping": "gaak3",
+      "kana": "ガーッ(ク)",
+      "was": "gaap3",
+      "also": [
+        "gaap3",
+        "gik1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "喚",
+      "jyutping": "wun6",
+      "kana": "ウーン(ヌ)",
+      "was": "fun3",
+      "also": [
+        "fun3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "戥",
+      "jyutping": "dang6",
+      "kana": "ダン(グ)",
+      "was": "dang2",
+      "also": [
+        "dang2"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "拜",
+      "jyutping": "baai3",
+      "kana": "バーイ",
+      "was": "baai1",
+      "also": [
+        "baai1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "塑",
+      "jyutping": "sou3",
+      "kana": "ソウ",
+      "was": "sok3",
+      "also": [
+        "sok3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "姓",
+      "jyutping": "sing3",
+      "kana": "セン(グ)",
+      "was": "seng3",
+      "also": [
+        "seng3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "吓",
+      "jyutping": "haa5",
+      "kana": "ハー",
+      "was": "haa2",
+      "also": [
+        "haa2",
+        "haak3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "噴",
+      "jyutping": "pan3",
+      "kana": "パン(ヌ)",
+      "was": "fan5",
+      "also": [
+        "fan5",
+        "pan1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "吽",
+      "jyutping": "ngau6",
+      "kana": "ンアウ",
+      "was": "hung1",
+      "also": [
+        "hung1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "呆",
+      "jyutping": "ngoi4",
+      "kana": "コ゚ォーイ",
+      "was": "daai1",
+      "also": [
+        "daai1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "浩",
+      "jyutping": "hou6",
+      "kana": "ホウ",
+      "was": "hou5",
+      "also": [
+        "hou5"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "砲",
+      "jyutping": "paau3",
+      "kana": "パーウ",
+      "was": "baau3",
+      "also": [
+        "baau3",
+        "paau4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "洽",
+      "jyutping": "hap1",
+      "kana": "ハプ",
+      "was": "aap1",
+      "also": [
+        "aap1",
+        "haap6",
+        "hap6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "咖",
+      "jyutping": "gaa3",
+      "kana": "ガー",
+      "was": "gaa1",
+      "also": [
+        "gaa1",
+        "kaa1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "桔",
+      "jyutping": "gat1",
+      "kana": "ガッ(トゥ)",
+      "was": "aat1",
+      "also": [
+        "aat1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "遍",
+      "jyutping": "pin3",
+      "kana": "ピーン(ヌ)",
+      "was": "bin3",
+      "also": [
+        "bin3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "哪",
+      "jyutping": "naa5",
+      "kana": "ナー",
+      "was": "naa1",
+      "also": [
+        "naa1",
+        "naa4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "裏",
+      "jyutping": "leoi5",
+      "kana": "リェオイ",
+      "was": "lei5",
+      "also": [
+        "lei5"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "阿",
+      "jyutping": "aa3",
+      "kana": "アー",
+      "was": "aa1",
+      "also": [
+        "aa1",
+        "aak3",
+        "oo1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "攝",
+      "jyutping": "sip3",
+      "kana": "シィーッ(プ)",
+      "was": "nip6",
+      "also": [
+        "nip6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "攞",
+      "jyutping": "lo2",
+      "kana": "ロー",
+      "was": "lo1",
+      "also": [
+        "lo1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "騎",
+      "jyutping": "ke4",
+      "kana": "ケー",
+      "was": "gei6",
+      "also": [
+        "gei6",
+        "kei4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "純",
+      "jyutping": "seon4",
+      "kana": "ソェオン(ヌ)",
+      "was": "zeon2",
+      "also": [
+        "zeon2"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "喼",
+      "jyutping": "gip1",
+      "kana": "ギーッ(プ)",
+      "was": "gep1",
+      "also": [
+        "gep1",
+        "kep1",
+        "kip1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "嚇",
+      "jyutping": "haak3",
+      "kana": "ハーッ(ク)",
+      "was": "haak1",
+      "also": [
+        "haak1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "委",
+      "jyutping": "wai2",
+      "kana": "ワイ",
+      "was": "wai1",
+      "also": [
+        "wai1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "襪",
+      "jyutping": "mat6",
+      "kana": "マッ(トゥ)",
+      "was": "maat6",
+      "also": [
+        "maat6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "甥",
+      "jyutping": "sang1",
+      "kana": "サン(グ)",
+      "was": "saang1",
+      "also": [
+        "saang1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "押",
+      "jyutping": "aat3",
+      "kana": "アーッ(トゥ)",
+      "was": "aap3",
+      "also": [
+        "aap3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "肆",
+      "jyutping": "si3",
+      "kana": "シィー",
+      "was": "sei3",
+      "also": [
+        "sei3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "諗",
+      "jyutping": "nam2",
+      "kana": "ナム",
+      "was": "lam2",
+      "also": [
+        "lam2",
+        "sam2"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "晴",
+      "jyutping": "cing4",
+      "kana": "チェン(グ)",
+      "was": "ceng4",
+      "also": [
+        "ceng4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "摺",
+      "jyutping": "zip3",
+      "kana": "ジィーッ(プ)",
+      "was": "zaap3",
+      "also": [
+        "zaap3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "徵",
+      "jyutping": "zing1",
+      "kana": "ジェン(グ)",
+      "was": "zi2",
+      "also": [
+        "zi2"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "殿",
+      "jyutping": "din6",
+      "kana": "ディーン(ヌ)",
+      "was": "din3",
+      "also": [
+        "din3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "距",
+      "jyutping": "keoi5",
+      "kana": "コェオイ",
+      "was": "geoi6",
+      "also": [
+        "geoi6"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "漸",
+      "jyutping": "zim6",
+      "kana": "ジィーム",
+      "was": "zim1",
+      "also": [
+        "zim1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "竭",
+      "jyutping": "kit3",
+      "kana": "キーッ(トゥ)",
+      "was": "git3",
+      "also": [
+        "git3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "慨",
+      "jyutping": "koi3",
+      "kana": "コォーイ",
+      "was": "koi2",
+      "also": [
+        "koi2"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "礦",
+      "jyutping": "kwong3",
+      "kana": "クォーン(グ)",
+      "was": "gwon3",
+      "also": [
+        "gwon3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "搜",
+      "jyutping": "sau2",
+      "kana": "サウ",
+      "was": "sau1",
+      "also": [
+        "sau1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "擴",
+      "jyutping": "kwong3",
+      "kana": "クォーン(グ)",
+      "was": "gok3",
+      "also": [
+        "gok3",
+        "kong3",
+        "kwo3"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "箍",
+      "jyutping": "ku1",
+      "kana": "クー",
+      "was": "fu1",
+      "also": [
+        "fu1"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "淰",
+      "jyutping": "nam6",
+      "kana": "ナム",
+      "was": "naam5",
+      "also": [
+        "naam5",
+        "nam4",
+        "sam2"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "馴",
+      "jyutping": "seon4",
+      "kana": "ソェオン(ヌ)",
+      "was": "ceon4",
+      "also": [
+        "ceon4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "黏",
+      "jyutping": "nim1",
+      "kana": "ニーム",
+      "was": "zim1",
+      "also": [
+        "zim1",
+        "nim4"
+      ],
+      "source": "word-majority>=90%",
+      "note": ""
+    },
+    {
+      "char": "噻",
+      "jyutping": "sak1",
+      "kana": "サッ(ク)",
+      "was": "sek3",
+      "also": [],
+      "source": "card",
+      "note": "辞書先頭は sak1。練習①カードの japanese が sek3 になっていた。錫・惜の sek3 と混ぜない"
+    }
+  ],
+  "canonical": {
+    "jyutpingBase": "粵拼",
+    "symbolTable": {
+      "file": "広東語発音一覧表ースラング式変換.xlsx",
+      "sheet": "広東語発音一覧表3漢字有",
+      "immutable": true,
+      "note": "スラング式の音節とカタカナの正。編集禁止。"
+    },
+    "characterJyutping": {
+      "standard": "LSHK 粵拼",
+      "check": [
+        "1992_常用字廣州話讀音表",
+        "2004_廣州話正音字典",
+        "jyutjyu HK/GZ"
+      ],
+      "note": "我は ngo5。29028 H:J は省略綴りなので正にしない。"
+    },
+    "slangAbbreviated": {
+      "file": "漢字一覧表29028.xlsx",
+      "sheet": "Sheet1",
+      "columns": "H:J",
+      "note": "ヘッダーは粤拼だが LSHK ではない。我 no5、講 gon、魚 yu、人 yan。"
+    }
+  },
+  "systems": [
+    {
+      "id": "slang-table",
+      "name": "スラング式（3漢字有）",
+      "role": "canonical-symbols",
+      "examples": {
+        "我": "ngo / コ゚ー",
+        "挪": "no / ノー",
+        "牙": "ngaa / ンアー",
+        "剛": "gong / ゴーン(グ)",
+        "乾": "gon / ゴーン(ヌ)"
+      }
+    },
+    {
+      "id": "lshk",
+      "name": "粵拼 LSHK",
+      "role": "canonical-character",
+      "examples": {
+        "我": "ngo5",
+        "識": "sik1",
+        "講": "gong2",
+        "魚": "jyu4",
+        "人": "jan4",
+        "鐵": "tit3"
+      }
+    },
+    {
+      "id": "jyutping-29028",
+      "name": "粤拼 H:J（スラング省略）",
+      "role": "other",
+      "columns": "H:J",
+      "examples": {
+        "我": "no5",
+        "哎": "aai1",
+        "之": "zi1"
+      }
+    },
+    {
+      "id": "yale",
+      "name": "Yale式",
+      "role": "other",
+      "columns": "C:E",
+      "toSlang": {
+        "ch": "c",
+        "j-zi": "z",
+        "jeung": "zoeng",
+        "seui": "seoi",
+        "eun": "eon"
+      },
+      "examples": {
+        "我": "ngo5",
+        "之": "ji",
+        "想": "jeung"
+      }
+    },
+    {
+      "id": "chishima",
+      "name": "千島式",
+      "role": "other",
+      "columns": "F:G",
+      "toSlangRime": {
+        "a": "aa",
+        "ā": "aa",
+        "āi": "aai",
+        "āu": "aau",
+        "ām": "aam",
+        "ān": "aan",
+        "āng": "aang",
+        "āp": "aap",
+        "āt": "aat",
+        "āk": "aak",
+        "öü": "eoi",
+        "ön": "eon",
+        "öt": "oet",
+        "öng": "oeng",
+        "ök": "oek",
+        "ü": "yu",
+        "ün": "yn",
+        "üt": "yut"
+      },
+      "examples": {
+        "我": "no5",
+        "哎": "ai"
+      }
+    }
+  ]
+}

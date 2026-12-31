@@ -351,25 +351,16 @@ export async function POST(request: NextRequest) {
         user_id: userId,
         plan: plan,
       },
-      // クーポンコードがある場合は適用
-      discounts: couponCode ? [{ coupon: couponCode }] : undefined,
-      // Stripe Checkoutページでプロモーションコード入力欄を表示
-      allow_promotion_codes: true,
+      // クーポンがあるときだけ discounts。プロモーション入力欄とは同時に渡せない
+      ...(couponCode
+        ? { discounts: [{ coupon: couponCode }] }
+        : { allow_promotion_codes: true }),
       subscription_data: {
         metadata: {
           user_id: userId,
           plan: plan,
         },
       },
-      // lifetimeプランの場合、payment_intentのmetadataにもuser_idとplanを設定
-      // また、checkout_session_idも設定して、payment_intent.succeededイベントでセッションを取得できるようにする
-      payment_intent_data: plan === 'lifetime' ? {
-        metadata: {
-          user_id: userId,
-          plan: plan,
-          checkout_session_id: 'PLACEHOLDER', // セッション作成後に更新する必要があるが、Stripeでは後から更新できないため、セッションIDを後で設定する
-        },
-      } : undefined,
       // 既存の顧客IDがあればそれを使用、なければメールアドレスで新規作成
       customer: customerId || undefined,
       customer_email: customerId ? undefined : (body.email || undefined),

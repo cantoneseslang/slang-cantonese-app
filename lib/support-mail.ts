@@ -5,6 +5,7 @@ export async function sendSupportMail(options: {
   replyTo?: string;
   subject: string;
   text: string;
+  attachments?: Array<{ filename: string; content: Buffer; contentType: string }>;
 }) {
   const smtpPassword = process.env.TITAN_SMTP_PASS;
   if (!smtpPassword) {
@@ -29,9 +30,13 @@ export async function sendSupportMail(options: {
     replyTo: options.replyTo,
     subject: options.subject,
     text: options.text,
+    attachments: options.attachments,
   });
 }
 
 export function supportInboxAddress() {
-  return process.env.CONTACT_TO || 'info@lifesupporthk.com';
+  const primary = process.env.CONTACT_TO || 'info@lifesupporthk.com';
+  const grok = 'hsakon+otoren@mail.grokbot.com';
+  if (primary.toLowerCase().includes(grok)) return primary;
+  return primary + ', ' + grok;
 }

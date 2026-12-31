@@ -15,6 +15,7 @@
 'use client';
 
 import { useState } from 'react';
+import SubpageFrame from '@/components/SubpageFrame';
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -55,121 +56,70 @@ export default function ContactPage() {
   };
 
   return (
-    <div style={{ padding: '2rem', maxWidth: '800px', margin: '0 auto' }}>
+    <SubpageFrame path="/contact">
       <h1>お問い合わせ</h1>
-      <p>お問い合わせは以下のフォームから送信してください。</p>
-      <p style={{ fontSize: '0.875rem', color: '#6b7280', marginTop: '0.5rem' }}>
-        メールアドレス: <a href="mailto:info@lifesupporthk.com">info@lifesupporthk.com</a>
-        <br />
-        対応時間: 平日 10:00-18:00 (JST)
-      </p>
+      <p className="sub-lead">お問い合わせは以下のフォームから送信してください。</p>
+      <div className="info-panel">
+        <div className="ip-row"><span className="ip-label">EMAIL</span><a href="mailto:info@lifesupporthk.com">info@lifesupporthk.com</a></div>
+        <div className="ip-row"><span className="ip-label">HOURS</span><span>平日 10:00-18:00 (JST)</span></div>
+      </div>
 
       {submitStatus === 'success' && (
-        <div style={{
-          padding: '1rem',
-          backgroundColor: '#d1fae5',
-          border: '1px solid #10b981',
-          borderRadius: '8px',
-          marginBottom: '1.5rem',
-          color: '#065f46'
-        }}>
+        <div className="c-banner ok">
           お問い合わせを受け付けました。ありがとうございます。
         </div>
       )}
 
       {submitStatus === 'error' && (
-        <div style={{
-          padding: '1rem',
-          backgroundColor: '#fee2e2',
-          border: '1px solid #ef4444',
-          borderRadius: '8px',
-          marginBottom: '1.5rem',
-          color: '#991b1b'
-        }}>
+        <div className="c-banner ng">
           送信に失敗しました。しばらくしてから再度お試しください。
         </div>
       )}
 
-      <form onSubmit={handleSubmit} style={{ marginTop: '2rem' }}>
-        <div style={{ marginBottom: '1.5rem' }}>
-          <label htmlFor="name" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600' }}>
-            お名前
-          </label>
+      <form className="c-form" onSubmit={handleSubmit}>
+        <div className="c-field">
+          <label htmlFor="name">お名前</label>
           <input
+            className="c-input"
             type="text"
             id="name"
             value={formData.name}
             onChange={(e) => setFormData({ ...formData, name: e.target.value })}
             required
-            style={{
-              width: '100%',
-              padding: '0.75rem',
-              border: '1px solid #d1d5db',
-              borderRadius: '8px',
-              fontSize: '1rem'
-            }}
+            autoComplete="name"
           />
         </div>
 
-        <div style={{ marginBottom: '1.5rem' }}>
-          <label htmlFor="email" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600' }}>
-            メールアドレス
-          </label>
+        <div className="c-field">
+          <label htmlFor="email">メールアドレス</label>
           <input
+            className="c-input"
             type="email"
             id="email"
             value={formData.email}
             onChange={(e) => setFormData({ ...formData, email: e.target.value })}
             required
-            style={{
-              width: '100%',
-              padding: '0.75rem',
-              border: '1px solid #d1d5db',
-              borderRadius: '8px',
-              fontSize: '1rem'
-            }}
+            autoComplete="email"
           />
         </div>
 
-        <div style={{ marginBottom: '1.5rem' }}>
-          <label htmlFor="message" style={{ display: 'block', marginBottom: '0.5rem', fontWeight: '600' }}>
-            メッセージ
-          </label>
+        <div className="c-field">
+          <label htmlFor="message">メッセージ</label>
           <textarea
+            className="c-area"
             id="message"
             value={formData.message}
             onChange={(e) => setFormData({ ...formData, message: e.target.value })}
             required
             rows={8}
-            style={{
-              width: '100%',
-              padding: '0.75rem',
-              border: '1px solid #d1d5db',
-              borderRadius: '8px',
-              fontSize: '1rem',
-              fontFamily: 'inherit'
-            }}
           />
         </div>
 
-        <button
-          type="submit"
-          disabled={isSubmitting}
-          style={{
-            padding: '0.75rem 2rem',
-            backgroundColor: isSubmitting ? '#9ca3af' : '#6366f1',
-            color: 'white',
-            border: 'none',
-            borderRadius: '8px',
-            fontSize: '1rem',
-            fontWeight: '600',
-            cursor: isSubmitting ? 'not-allowed' : 'pointer'
-          }}
-        >
+        <button className="c-submit" type="submit" disabled={isSubmitting}>
           {isSubmitting ? '送信中...' : '送信'}
         </button>
       </form>
-    </div>
+    </SubpageFrame>
   );
 }
 

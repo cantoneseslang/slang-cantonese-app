@@ -204,6 +204,7 @@ button[title="カメラ/OCRで読み取り"] svg {
 .slot-dict { order: 6; }
 .slot-tones { order: 7; }
 .slot-food { order: 6; }
+.home-geo-faq { order: 8; }
 .slot-footer { order: 9; }
 
 .home-header {
@@ -1352,7 +1353,8 @@ button[title="カメラ/OCRで読み取り"] svg {
   .slot-dict,
   .slot-tones,
   .slot-food,
-  .slot-footer { grid-column: 1 / -1; }
+  .slot-footer,
+  .home-geo-faq { grid-column: 1 / -1; }
   .slot-hero,
   .slot-line,
   .slot-search,
@@ -3088,9 +3090,17 @@ html[data-theme="light"] .site-foot .dot { color: #6f6a5e; }
 }
 
 .home-geo-faq {
+  width: 100%;
   margin: 2.5rem auto 0;
+  max-width: none;
+  padding: 0 max(20px, calc((100% - 1180px) / 2 + 20px)) 1rem;
+  box-sizing: border-box;
+}
+
+.home-geo-faq h2,
+.home-geo-faq h3,
+.home-geo-faq p {
   max-width: 42em;
-  padding: 0 0.25rem 1rem;
 }
 
 .home-geo-faq h2 {

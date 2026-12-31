@@ -1,0 +1,15 @@
+---
+description: 音れんの文字は既存の3書体だけ。新しいフォントを足すな
+alwaysApply: true
+---
+
+# フォントは既存の3つ
+
+定義は `app/globals.css` の `--font-jp` `--font-tc` `--font-mono`。`app/layout.tsx` で読み込んでいる。新しい `next/font` や Google Fonts の家族を足すな。`font-family` に家族名を直書きするな。
+
+- 日本語の本文、ボタン、見出し、数字は `var(--font-jp)`。`.home-neon` がすでにこれなので、揃っている要素へ書き足すな。
+- 広東語の漢字だけは `var(--font-tc)`。
+- 粤拼、読みの等幅だけは `var(--font-mono)`。
+- 日本語と広東語が同じ行にあるときだけ `var(--font-jp), var(--font-tc)`。これ以外の並びを作るな。`sans-serif` や `Arial` を後ろに足すな。
+
+禁止: `document.body` のフォント、canvas の Arial、Geist、Helvetica、Hiragino、system-ui の直書き。結果カードもこの3変数だけ。

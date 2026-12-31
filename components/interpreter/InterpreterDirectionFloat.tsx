@@ -6,9 +6,11 @@ import type { InterpreterDirection } from '@/lib/interpreter-direction';
 
 export default function InterpreterDirectionFloat({
   direction,
+  language,
   onToggle,
 }: {
   direction: InterpreterDirection;
+  language: 'cantonese' | 'mandarin';
   onToggle: () => void;
 }) {
   const [mounted, setMounted] = useState(false);
@@ -24,6 +26,8 @@ export default function InterpreterDirectionFloat({
   return createPortal(
     <button
       type="button"
+      className="interp-pill"
+      data-interp-mode={language}
       data-interpreter-direction-float
       onClick={onToggle}
       aria-label={reversed ? '日本語入力→広東語通訳' : '香港→日本 広東語を話して日本語で聞く'}

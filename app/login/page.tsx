@@ -170,29 +170,6 @@ function LoginForm() {
     return null;
   };
 
-  const findUserByUsername = async (username: string): Promise<string | null> => {
-    try {
-      // まずメタデータから検索を試みる（簡易版）
-      // 実際の実装では、Supabaseのadmin APIまたはカスタムテーブルを使用
-      const { data: { user } } = await supabase.auth.getUser();
-      
-      // クライアント側では直接検索できないため、APIルートを使用
-      const response = await fetch('/api/find-user', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username }),
-      });
-
-      if (response.ok) {
-        const data = await parseResponseJson<{ email?: string }>(response);
-        return data?.email ?? null;
-      }
-      return null;
-    } catch (err) {
-      return null;
-    }
-  };
-
   const handleEmailAuth = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
@@ -281,16 +258,32 @@ function LoginForm() {
       } else {
         // ログイン時：ユーザーネームまたはメールアドレス
         let loginEmail = email.trim();
-        
-        // メールアドレス形式でない場合、ユーザーネームとして扱う
+
+        // メールアドレス形式でない場合、ユーザーネームとして扱う。メールはブラウザへ返さない。
         if (!loginEmail.includes('@')) {
-          const foundEmail = await findUserByUsername(loginEmail);
-          if (!foundEmail) {
-            setError('ユーザーネームまたはメールアドレスが見つかりません');
+          const response = await fetch('/api/auth/sign-in-username', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: loginEmail, password }),
+          });
+          const data = await parseResponseJson<{
+            error?: string;
+            access_token?: string;
+            refresh_token?: string;
+          }>(response);
+          if (!response.ok || !data?.access_token || !data?.refresh_token) {
+            setError(data?.error || 'ユーザーネームまたはメールアドレスが見つかりません');
             setLoading(false);
             return;
           }
-          loginEmail = foundEmail;
+          const { error: sessionError } = await supabase.auth.setSession({
+            access_token: data.access_token,
+            refresh_token: data.refresh_token,
+          });
+          if (sessionError) throw sessionError;
+          router.push(safeLineEntryPath(redirectPath) || readRememberedLineEntry() || redirectPath || '/');
+          router.refresh();
+          return;
         } else {
           loginEmail = canonicalizeEmail(loginEmail);
         }
@@ -337,13 +330,19 @@ function LoginForm() {
       if (resetEmail.includes('@')) {
         resetEmail = canonicalizeEmail(resetEmail);
       } else {
-        const foundEmail = await findUserByUsername(resetEmail);
-        if (!foundEmail) {
-          setError('ユーザーネームまたはメールアドレスが見つかりません');
+        const response = await fetch('/api/auth/reset-by-username', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ username: resetEmail }),
+        });
+        const data = await parseResponseJson<{ error?: string }>(response);
+        if (!response.ok) {
+          setError(data?.error || 'ユーザーネームまたはメールアドレスが見つかりません');
           setLoading(false);
           return;
         }
-        resetEmail = foundEmail;
+        setMessage('パスワード再設定用のメールを送信しました。メールボックスを確認してください。');
+        return;
       }
 
       const { error } = await supabase.auth.resetPasswordForEmail(resetEmail, {
@@ -585,28 +584,11 @@ function LoginForm() {
         <h1 style={{
           fontSize: '1.5rem',
           fontWeight: 'bold',
-          marginBottom: '0.75rem',
-          textAlign: 'center'
-        }}>
-          歡迎光臨！ようこそ！
-        </h1>
-        <p style={{
-          fontSize: '1rem',
-          color: '#374151',
-          marginBottom: '0.5rem',
-          textAlign: 'center',
-          fontWeight: '500'
-        }}>
-          スラング先生広東語プラットフォームへ🇭🇰
-        </p>
-        <p style={{
-          fontSize: '0.875rem',
-          color: '#6b7280',
           marginBottom: '2rem',
           textAlign: 'center'
         }}>
-          お手数ですがご登録の上ご使用ください。
-        </p>
+          歡迎光臨！音れんへようこそ！
+        </h1>
 
         {error && (
           <div style={{
@@ -789,15 +771,17 @@ function LoginForm() {
             </div>
           )}
           <div style={{ marginBottom: '1rem' }}>
-            <label style={{
-              display: 'block',
-              fontSize: '0.875rem',
-              fontWeight: '500',
-              marginBottom: '0.5rem',
-              color: '#374151'
-            }}>
-              {isSignUp ? 'メールアドレス' : 'ユーザーネームまたはメールアドレス'}
-            </label>
+            {isSignUp && (
+              <label style={{
+                display: 'block',
+                fontSize: '0.875rem',
+                fontWeight: '500',
+                marginBottom: '0.5rem',
+                color: '#374151'
+              }}>
+                メールアドレス
+              </label>
+            )}
             <input
               type={isSignUp ? 'email' : 'text'}
               value={email}

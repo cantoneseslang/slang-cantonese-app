@@ -1,6 +1,7 @@
 import { createClient } from '@/lib/supabase/server'
 import { NextResponse } from 'next/server'
 import { LINE_ENTRY_KEY, safeLineEntryPath } from '@/lib/line-entry'
+import { notifyFreshMember } from '@/lib/member-signup-notice'
 
 function rememberedEntry(request: Request) {
   const cookie = request.headers.get('cookie') || ''
@@ -47,6 +48,13 @@ export async function GET(request: Request) {
     }
 
     const user = data.user
+    if (user) {
+      try {
+        await notifyFreshMember(user)
+      } catch (noticeError) {
+        console.error('member signup notice failed', noticeError)
+      }
+    }
     if (user?.user_metadata?.survey_completed === true) {
       const response = NextResponse.redirect(homeUrl)
       response.cookies.set(LINE_ENTRY_KEY, '', { path: '/', maxAge: 0 })

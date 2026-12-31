@@ -383,6 +383,7 @@ const HiddenModeOverlay: React.FC<HiddenModeOverlayProps> = ({
     >
       {showButtons && (
         <div
+          className="interp-round interp-round-hand"
           onClick={handleHandButtonClick}
           onMouseEnter={() => setHoveredButton('hand')}
           onMouseLeave={() => setHoveredButton(null)}
@@ -475,6 +476,8 @@ const HiddenModeOverlay: React.FC<HiddenModeOverlayProps> = ({
       )}
 
       <div
+        className="interp-round interp-round-mic"
+        data-recording={isRecording ? 'true' : 'false'}
         onMouseEnter={() => setHoveredButton('mic')}
         onMouseLeave={(event) => {
           setHoveredButton(null);
@@ -598,6 +601,8 @@ const HiddenModeOverlay: React.FC<HiddenModeOverlayProps> = ({
 
       {showButtons && (
         <div
+          className="interp-round interp-round-mute"
+          data-muted={isMuted ? 'true' : 'false'}
           onClick={handleMuteButtonClick}
           onMouseEnter={() => setHoveredButton('mute')}
           onMouseLeave={() => setHoveredButton(null)}
@@ -694,6 +699,7 @@ const HiddenModeOverlay: React.FC<HiddenModeOverlayProps> = ({
   return (
     <>
       <div
+        className="interp-flip"
         onClick={handleTranslationAreaClick}
         ref={translationAreaRef}
         style={{
@@ -795,6 +801,7 @@ const HiddenModeOverlay: React.FC<HiddenModeOverlayProps> = ({
         }}
       >
       <div
+        className="interp-card"
         onClick={toggleStack}
         style={{
           position: 'relative',
@@ -1007,6 +1014,7 @@ const HiddenModeOverlay: React.FC<HiddenModeOverlayProps> = ({
       </div>
 
       <button
+        className="interp-esc"
         onClick={exitHiddenMode}
         style={{
           position: 'fixed',
@@ -1025,11 +1033,12 @@ const HiddenModeOverlay: React.FC<HiddenModeOverlayProps> = ({
           boxShadow: '0 2px 4px rgba(0, 0, 0, 0.1)',
         }}
       >
-        ESCで終了
+        <kbd>ESC</kbd>ESCで終了
       </button>
 
       {showTitle && (
         <div
+          className="interp-title"
           onClick={handleTitleClick}
           ref={titleRef}
           style={{
@@ -1126,6 +1135,7 @@ const HiddenModeOverlay: React.FC<HiddenModeOverlayProps> = ({
       >
         {showButtons && (
           <div
+            className="interp-round interp-round-hand"
             onClick={handleHandButtonClick}
             onMouseEnter={() => setHoveredButton('hand')}
             onMouseLeave={() => setHoveredButton(null)}
@@ -1220,7 +1230,9 @@ const HiddenModeOverlay: React.FC<HiddenModeOverlayProps> = ({
           </div>
         )}
 
-        <div
+          <div
+          className="interp-round interp-round-mic"
+          data-recording={isRecording ? 'true' : 'false'}
           onMouseEnter={() => setHoveredButton('mic')}
           onMouseLeave={(event) => {
             setHoveredButton(null);
@@ -1362,6 +1374,8 @@ const HiddenModeOverlay: React.FC<HiddenModeOverlayProps> = ({
 
         {showButtons && (
           <div
+            className="interp-round interp-round-mute"
+            data-muted={isMuted ? 'true' : 'false'}
             onClick={handleMuteButtonClick}
             onMouseEnter={() => setHoveredButton('mute')}
             onMouseLeave={() => setHoveredButton(null)}

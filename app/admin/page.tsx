@@ -23,7 +23,7 @@
 import { useState, useEffect, useMemo, type CSSProperties } from 'react';
 import { useRouter } from 'next/navigation';
 import { createClient } from '@/lib/supabase/client';
-import { ComposedChart, Line, Bar, BarChart, PieChart, Pie, Cell, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer } from 'recharts';
+import { ComposedChart, Line, Bar, BarChart, XAxis, YAxis, CartesianGrid, Tooltip, Legend, ResponsiveContainer, LabelList } from 'recharts';
 
 // 管理者ページは認証が必要なため、動的ページとして扱う
 export const dynamic = 'force-dynamic';
@@ -118,24 +118,71 @@ function buttonSortValue(row: ButtonAnalyticsRow, key: ButtonSortKey): string | 
   return row[key] || 0;
 }
 
-function SharePie({ title, data }: { title: string; data: Array<{ name: string; value: number; color: string }> }) {
+const GENDER_ORDER = [
+  { name: '男性', color: '#2563eb' },
+  { name: '女性', color: '#ec4899' },
+  { name: '答えたくない', color: '#a855f7' },
+  { name: '未回答', color: '#d1d5db' },
+];
+
+const LEVEL_ORDER = [
+  { name: '初心者', color: '#22c55e' },
+  { name: '中級者', color: '#2563eb' },
+  { name: '上級者', color: '#a855f7' },
+  { name: '未回答', color: '#d1d5db' },
+];
+
+const MEMBERSHIP_ORDER = [
+  { name: 'ブロンズ会員', color: '#b45309' },
+  { name: 'シルバー会員', color: '#64748b' },
+  { name: 'ゴールド会員', color: '#eab308' },
+];
+
+function ShareBars({
+  title,
+  data,
+  order,
+  sort = 'given',
+}: {
+  title: string;
+  data: Array<{ name: string; value: number; color: string }>;
+  order?: Array<{ name: string; color: string }>;
+  sort?: 'count' | 'given';
+}) {
+  const base = (order ?? data).map((item) => {
+    const found = data.find((row) => row.name === item.name);
+    return { name: item.name, color: item.color, value: found?.value ?? 0 };
+  });
+  const rows = sort === 'count' ? [...base].sort((a, b) => b.value - a.value) : base;
+  const total = rows.reduce((sum, item) => sum + item.value, 0);
+  const max = rows.reduce((peak, item) => Math.max(peak, item.value), 0);
   return (
-    <div style={{ backgroundColor: 'white', border: '1px solid #e5e7eb', borderRadius: '12px', padding: '1rem' }}>
-      <div style={{ fontWeight: 600, marginBottom: '0.5rem', color: '#1f2937' }}>{title}</div>
-      {data.length === 0 ? (
-        <div style={{ color: '#6b7280', padding: '2rem 0' }}>データがありません</div>
+    <div className="adm-card">
+      <h3>{title}</h3>
+      {rows.length === 0 ? (
+        <div className="adm-empty">データがありません</div>
       ) : (
-        <ResponsiveContainer width="100%" height={220}>
-          <PieChart>
-            <Pie data={data} dataKey="value" nameKey="name" innerRadius={46} outerRadius={78} paddingAngle={2}>
-              {data.map((item) => (
-                <Cell key={item.name} fill={item.color} />
-              ))}
-            </Pie>
-            <Tooltip />
-            <Legend />
-          </PieChart>
-        </ResponsiveContainer>
+        <ul className="break-list">
+          {rows.map((item) => {
+            const width = max > 0 && item.value > 0 ? (item.value / max) * 100 : 0;
+            const pctLabel = item.value === 0 || total === 0 ? '0' : ((item.value / total) * 100).toFixed(1);
+            return (
+              <li className="break-row" key={item.name}>
+                <span className="break-chip" style={{ background: item.color }} />
+                <span className="break-name">{item.name}</span>
+                <span className="break-track">
+                  {item.value > 0 && (
+                    <span
+                      className="break-fill"
+                      style={{ width: `${width}%`, background: item.color, minWidth: width > 0 && width < 3 ? 6 : undefined }}
+                    />
+                  )}
+                </span>
+                <span className="break-val">{item.value}人（{pctLabel}%）</span>
+              </li>
+            );
+          })}
+        </ul>
       )}
     </div>
   );
@@ -150,7 +197,7 @@ function ExpandListButton({ shown, total, onExpand, onCollapse }: { shown: numbe
         <button
           type="button"
           onClick={onExpand}
-          style={{ padding: '0.45rem 0.9rem', backgroundColor: 'white', color: '#1d4ed8', border: '1px solid #bfdbfe', borderRadius: '8px', cursor: 'pointer', fontWeight: 600 }}
+          style={{ padding: '0.45rem 0.9rem', minHeight: 44, backgroundColor: '#e63b2f', color: '#fff', border: 'none', borderRadius: '999px', cursor: 'pointer', fontWeight: 900 }}
         >
           {`さらに${Math.min(LIST_PAGE_SIZE, remaining)}人表示（残り${remaining}人）`}
         </button>
@@ -159,13 +206,17 @@ function ExpandListButton({ shown, total, onExpand, onCollapse }: { shown: numbe
         <button
           type="button"
           onClick={onCollapse}
-          style={{ marginLeft: remaining > 0 ? '0.5rem' : 0, padding: '0.45rem 0.9rem', backgroundColor: 'white', color: '#374151', border: '1px solid #d1d5db', borderRadius: '8px', cursor: 'pointer' }}
+          style={{ marginLeft: remaining > 0 ? '0.5rem' : 0, padding: '0.45rem 0.9rem', minHeight: 44, backgroundColor: 'transparent', color: 'var(--adm-ink)', border: '1.5px solid var(--adm-line)', borderRadius: '999px', cursor: 'pointer', fontWeight: 700 }}
         >
           30人に戻す
         </button>
       )}
     </div>
   );
+}
+
+function lookupOneLine(text: string) {
+  return String(text || '').split(/\n+/).map((line) => line.replace(/\s+/g, ' ').trim()).filter(Boolean).join(' ／ ');
 }
 
 export default function AdminPage() {
@@ -190,10 +241,19 @@ export default function AdminPage() {
   const [editingUser, setEditingUser] = useState<string | null>(null);
   const [editForm, setEditForm] = useState<{ username: string; membership_type: string }>({ username: '', membership_type: 'free' });
   const [analyticsData, setAnalyticsData] = useState<Array<{ month: string; registrations: number; revenueJPY: number; revenueHKD: number }>>([]);
+  const [salesCurrency, setSalesCurrency] = useState<'JPY' | 'HKD'>('JPY');
   const [analyticsLoading, setAnalyticsLoading] = useState(false);
   const [supportMessages, setSupportMessages] = useState<Array<{ id: string; user_id: string; username: string | null; email: string | null; body: string; direction: 'user' | 'staff'; created_at: string }>>([]);
   const [supportReplies, setSupportReplies] = useState<Record<string, string>>({});
   const [supportSending, setSupportSending] = useState<string | null>(null);
+  const [lookupEvents, setLookupEvents] = useState<Array<{ id: string; created_at: string; route: string; direction: string; input: string; output: string }>>([]);
+  const [lookupCounts, setLookupCounts] = useState<Array<{ input: string; count: number }>>([]);
+  const [lookupReviews, setLookupReviews] = useState<Array<{ id: string; phrase: string; kind: string; status: string }>>([]);
+  const [lookupError, setLookupError] = useState<string | null>(null);
+  const [confirmPhrase, setConfirmPhrase] = useState('');
+  const [confirmReadings, setConfirmReadings] = useState('');
+  const [confirmJapanese, setConfirmJapanese] = useState('');
+  const [confirmReviewId, setConfirmReviewId] = useState('');
 
   useEffect(() => {
     checkAdminAccess();
@@ -229,10 +289,47 @@ export default function AdminPage() {
       fetchButtonAnalytics();
       fetchAnalytics();
       fetchSupportMessages();
+      fetchLookups();
     } catch (error) {
       console.error('管理者チェックエラー:', error);
       router.push('/login');
     }
+  };
+
+  const fetchLookups = async () => {
+    try {
+      const response = await fetch('/api/admin/lookups');
+      const data = await response.json();
+      if (!data.success) {
+        setLookupError(data.error || '検索ログを読めませんでした');
+        return;
+      }
+      setLookupError(null);
+      setLookupEvents(data.events || []);
+      setLookupCounts(data.counts || []);
+      setLookupReviews(data.reviews || []);
+    } catch (error) {
+      console.error('検索ログ取得エラー', error);
+      setLookupError('検索ログを読めませんでした');
+    }
+  };
+
+  const postLookup = async (body: Record<string, unknown>) => {
+    const response = await fetch('/api/admin/lookups', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+    });
+    const data = await response.json();
+    if (!data.success) {
+      setLookupError(data.error || '保存できませんでした');
+      return;
+    }
+    setConfirmPhrase('');
+    setConfirmReadings('');
+    setConfirmJapanese('');
+    setConfirmReviewId('');
+    fetchLookups();
   };
 
   const fetchUsers = async () => {
@@ -476,25 +573,11 @@ export default function AdminPage() {
     ));
   }, [users, memberSort, favoritesCountMap]);
 
-  const genderShares = useMemo(() => countNamed(users, (user) => user.survey_gender || '未回答', [
-    { name: '男性', color: '#2563eb' },
-    { name: '女性', color: '#ec4899' },
-    { name: '答えたくない', color: '#a855f7' },
-    { name: '未回答', color: '#d1d5db' },
-  ]), [users]);
+  const genderShares = useMemo(() => countNamed(users, (user) => user.survey_gender || '未回答', GENDER_ORDER), [users]);
 
-  const levelShares = useMemo(() => countNamed(users, (user) => user.survey_cantonese_level || '未回答', [
-    { name: '初心者', color: '#22c55e' },
-    { name: '中級者', color: '#2563eb' },
-    { name: '上級者', color: '#a855f7' },
-    { name: '未回答', color: '#d1d5db' },
-  ]), [users]);
+  const levelShares = useMemo(() => countNamed(users, (user) => user.survey_cantonese_level || '未回答', LEVEL_ORDER), [users]);
 
-  const membershipShares = useMemo(() => countNamed(users, (user) => getMembershipLabel(user.membership_type), [
-    { name: 'ブロンズ会員', color: '#b45309' },
-    { name: 'シルバー会員', color: '#64748b' },
-    { name: 'ゴールド会員', color: '#eab308' },
-  ]), [users]);
+  const membershipShares = useMemo(() => countNamed(users, (user) => getMembershipLabel(user.membership_type), MEMBERSHIP_ORDER), [users]);
 
   const registrationShares = useMemo(() => {
     const counts = new Map<string, number>();
@@ -509,11 +592,11 @@ export default function AdminPage() {
   }, [users]);
 
   const memberTh: CSSProperties = {
-    padding: '0.3rem 0.45rem',
+    padding: '0.6rem 0.75rem',
     textAlign: 'left',
     fontWeight: 600,
-    fontSize: '0.75rem',
-    color: '#374151',
+    fontSize: '0.875rem',
+    color: 'inherit',
     whiteSpace: 'nowrap',
     writingMode: 'horizontal-tb',
     wordBreak: 'keep-all',
@@ -522,9 +605,9 @@ export default function AdminPage() {
   };
 
   const memberTd: CSSProperties = {
-    padding: '0.22rem 0.45rem',
-    fontSize: '0.8125rem',
-    lineHeight: 1.25,
+    padding: '0.6rem 0.75rem',
+    fontSize: '0.875rem',
+    lineHeight: 1.5,
     whiteSpace: 'nowrap',
     writingMode: 'horizontal-tb',
     wordBreak: 'keep-all',
@@ -546,353 +629,193 @@ export default function AdminPage() {
     );
   }
 
+  const totalUsers = users.length;
+  const bronzeCount = users.filter(u => u.membership_type === 'free' || !u.membership_type).length;
+  const silverCount = users.filter(u => u.membership_type === 'subscription').length;
+  const goldCount = users.filter(u => u.membership_type === 'lifetime').length;
+  const shareOf = (count: number) => (totalUsers ? ((count / totalUsers) * 100).toFixed(1) : '0.0');
+  const peopleShare = (count: number) => (count === 0 ? '0人（0%）' : `${count}人（${shareOf(count)}%）`);
+  const salesKey = salesCurrency === 'JPY' ? 'revenueJPY' : 'revenueHKD';
+
   return (
-    <div style={{
-      minHeight: '100vh',
-      backgroundColor: '#f3f4f6',
-      padding: '2rem'
-    }}>
-      <div style={{
-        maxWidth: '100%',
-        margin: '0 auto',
-        backgroundColor: 'white',
-        borderRadius: '16px',
-        padding: '2rem',
-        boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
-      }}>
-        {/* ヘッダー - 完全に独立したデザイン */}
-        <div style={{
-          background: 'linear-gradient(135deg, #667eea 0%, #764ba2 100%)',
-          padding: '2rem',
-          borderRadius: '12px',
-          marginBottom: '2rem',
-          color: 'white',
-          boxShadow: '0 4px 6px rgba(0,0,0,0.1)'
-        }}>
-          <div style={{
-            display: 'flex',
-            justifyContent: 'space-between',
-            alignItems: 'center'
-          }}>
-            <div>
-              <h1 style={{
-                fontSize: '2rem',
-                fontWeight: 'bold',
-                margin: '0 0 0.5rem 0',
-                color: 'white'
-              }}>
-                🔐 管理者ダッシュボード
-              </h1>
-              <p style={{
-                margin: 0,
-                opacity: 0.9,
-                fontSize: '0.875rem'
-              }}>
-                会員情報管理システム
-              </p>
+    <div className="admin-page">
+      <div className="admin-sheet">
+        <header className="adm-head">
+          <span className="adm-stamp" aria-hidden="true">音</span>
+          <div>
+            <h1>管理者ダッシュボード</h1>
+            <p>会員情報管理システム</p>
+          </div>
+          <div className="adm-head-side">
+            <span className="adm-mail">{user?.email}</span>
+            <button
+              type="button"
+              className="adm-logout"
+              onClick={() => {
+                supabase.auth.signOut();
+                router.push('/login');
+              }}
+            >
+              ログアウト
+            </button>
+          </div>
+        </header>
+
+        <section className="adm-sec">
+          <h2>統計情報</h2>
+          <div className="adm-stats">
+            <div className="adm-stat">
+              <p>総ユーザー数</p>
+              <strong>{totalUsers}</strong>
+              <span>{peopleShare(totalUsers)}</span>
             </div>
-            <div style={{ display: 'flex', gap: '1rem', alignItems: 'center' }}>
-              <div style={{
-                backgroundColor: 'rgba(255,255,255,0.2)',
-                padding: '0.5rem 1rem',
-                borderRadius: '8px',
-                fontSize: '0.875rem'
-              }}>
-                👤 {user?.email}
-              </div>
-              <button
-                onClick={() => {
-                  supabase.auth.signOut();
-                  router.push('/login');
-                }}
-                style={{
-                  padding: '0.5rem 1rem',
-                  backgroundColor: 'rgba(255,255,255,0.2)',
-                  color: 'white',
-                  border: '1px solid rgba(255,255,255,0.3)',
-                  borderRadius: '8px',
-                  cursor: 'pointer',
-                  fontSize: '0.875rem',
-                  fontWeight: '600',
-                  transition: 'all 0.2s'
-                }}
-                onMouseEnter={(e) => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.3)'}
-                onMouseLeave={(e) => e.currentTarget.style.backgroundColor = 'rgba(255,255,255,0.2)'}
-              >
-                ログアウト
-              </button>
+            <div className="adm-stat">
+              <p>ブロンズ会員</p>
+              <strong>{bronzeCount}</strong>
+              <span>{peopleShare(bronzeCount)}</span>
+            </div>
+            <div className="adm-stat">
+              <p>シルバー会員</p>
+              <strong>{silverCount}</strong>
+              <span>{peopleShare(silverCount)}</span>
+            </div>
+            <div className="adm-stat">
+              <p>ゴールド会員</p>
+              <strong>{goldCount}</strong>
+              <span>{peopleShare(goldCount)}</span>
             </div>
           </div>
+          <div className="adm-tier-stack">
+            <div className="adm-tier-bar" role="img" aria-label={`構成比：ブロンズ${shareOf(bronzeCount)}%、シルバー${shareOf(silverCount)}%、ゴールド${shareOf(goldCount)}%`}>
+              <i style={{ width: `${shareOf(bronzeCount)}%`, background: '#b45309', minWidth: bronzeCount > 0 ? 2 : 0 }} />
+              <i style={{ width: `${shareOf(silverCount)}%`, background: '#64748b', minWidth: silverCount > 0 ? 2 : 0 }} />
+              <i style={{ width: `${shareOf(goldCount)}%`, background: '#eab308', minWidth: goldCount > 0 ? 2 : 0 }} />
+            </div>
+            <p>ブロンズ {bronzeCount}人（{shareOf(bronzeCount)}%）　シルバー {silverCount}人（{shareOf(silverCount)}%）　ゴールド {goldCount}人（{shareOf(goldCount)}%）</p>
+          </div>
+        </section>
+
+        <div className="adm-grid2">
+          <section className="adm-card">
+            <h3>月別会員登録数</h3>
+            {analyticsLoading ? (
+              <div className="adm-empty">読み込み中...</div>
+            ) : analyticsData.length === 0 ? (
+              <div className="adm-empty">データがありません</div>
+            ) : (
+              <ResponsiveContainer width="100%" height={320}>
+                <ComposedChart data={analyticsData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(127,127,127,.35)" />
+                  <XAxis dataKey="month" tick={{ fontSize: 13, fill: 'currentColor' }} />
+                  <YAxis allowDecimals={false} tick={{ fontSize: 13, fill: 'currentColor' }} />
+                  <Tooltip formatter={(value) => [`${Number(value)}人`, '会員登録数']} />
+                  <Bar dataKey="registrations" name="会員登録数" fill="#1db99a" radius={[8, 8, 0, 0]}>
+                    <LabelList dataKey="registrations" position="top" fontSize={12} />
+                  </Bar>
+                  <Line type="monotone" dataKey="registrations" name="会員登録数" stroke="#0f7663" strokeWidth={2} dot={{ r: 4 }} />
+                </ComposedChart>
+              </ResponsiveContainer>
+            )}
+          </section>
+          <section className="adm-card">
+            <div className="adm-card-head">
+              <h3>月別売上</h3>
+              <div className="adm-cur" role="group" aria-label="売上の通貨を切り替える">
+                <button type="button" aria-pressed={salesCurrency === 'JPY'} onClick={() => setSalesCurrency('JPY')}>JPY</button>
+                <button type="button" aria-pressed={salesCurrency === 'HKD'} onClick={() => setSalesCurrency('HKD')}>HKD</button>
+              </div>
+            </div>
+            {analyticsLoading ? (
+              <div className="adm-empty">読み込み中...</div>
+            ) : analyticsData.length === 0 ? (
+              <div className="adm-empty">データがありません</div>
+            ) : (
+              <ResponsiveContainer width="100%" height={320}>
+                <BarChart data={analyticsData}>
+                  <CartesianGrid strokeDasharray="3 3" stroke="rgba(127,127,127,.35)" />
+                  <XAxis dataKey="month" tick={{ fontSize: 13, fill: 'currentColor' }} />
+                  <YAxis tick={{ fontSize: 13, fill: 'currentColor' }} />
+                  <Tooltip formatter={(value) => [salesCurrency === 'JPY' ? `¥${Number(value).toLocaleString()}` : `HK$${Number(value).toLocaleString()}`, '売上']} />
+                  <Bar dataKey={salesKey} name={salesCurrency === 'JPY' ? '売上 (JPY)' : '売上 (HKD)'} fill="#e63b2f" radius={[8, 8, 0, 0]}>
+                    <LabelList
+                      dataKey={salesKey}
+                      position="top"
+                      fontSize={11}
+                      formatter={(value) => {
+                        const amount = Number(value);
+                        if (!amount) return '0';
+                        return salesCurrency === 'JPY' ? `¥${amount.toLocaleString()}` : `HK$${amount.toLocaleString()}`;
+                      }}
+                    />
+                  </Bar>
+                </BarChart>
+              </ResponsiveContainer>
+            )}
+          </section>
         </div>
 
-        {/* 統計情報 */}
-        <div style={{
-          marginTop: '2rem',
-          padding: '1.5rem',
-          backgroundColor: '#f9fafb',
-          borderRadius: '12px'
-        }}>
-          <h3 style={{
-            fontSize: '1.25rem',
-            fontWeight: '600',
-            marginBottom: '1rem'
-          }}>
-            📊 統計情報
-          </h3>
-          <div style={{
-            display: 'grid',
-            gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
-            gap: '0.75rem'
-          }}>
-            <div style={{
-              padding: '1rem',
-              backgroundColor: 'white',
-              borderRadius: '8px',
-              border: '1px solid #e5e7eb'
-            }}>
-              <div style={{ fontSize: '0.875rem', color: '#6b7280', marginBottom: '0.5rem', whiteSpace: 'nowrap' }}>
-                総ユーザー数
-              </div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#1f2937' }}>
-                {users.length}
-              </div>
-            </div>
-            <div style={{
-              padding: '1rem',
-              backgroundColor: 'white',
-              borderRadius: '8px',
-              border: '1px solid #e5e7eb'
-            }}>
-              <div style={{ fontSize: '0.875rem', color: '#6b7280', marginBottom: '0.5rem', whiteSpace: 'nowrap' }}>
-                ブロンズ会員
-              </div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#1f2937' }}>
-                {users.filter(u => u.membership_type === 'free' || !u.membership_type).length}
-              </div>
-            </div>
-            <div style={{
-              padding: '1rem',
-              backgroundColor: 'white',
-              borderRadius: '8px',
-              border: '1px solid #e5e7eb'
-            }}>
-              <div style={{ fontSize: '0.875rem', color: '#6b7280', marginBottom: '0.5rem', whiteSpace: 'nowrap' }}>
-                シルバー会員
-              </div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#1f2937' }}>
-                {users.filter(u => u.membership_type === 'subscription').length}
-              </div>
-            </div>
-            <div style={{
-              padding: '1rem',
-              backgroundColor: 'white',
-              borderRadius: '8px',
-              border: '1px solid #e5e7eb'
-            }}>
-              <div style={{ fontSize: '0.875rem', color: '#6b7280', marginBottom: '0.5rem', whiteSpace: 'nowrap' }}>
-                ゴールド会員
-              </div>
-              <div style={{ fontSize: '1.5rem', fontWeight: 'bold', color: '#1f2937' }}>
-                {users.filter(u => u.membership_type === 'lifetime').length}
-              </div>
-            </div>
-          </div>
+      <section className="adm-sec adm-plain">
+        <h2>利用の内訳</h2>
+        <div className="break-grid">
+          <ShareBars title="男女" data={genderShares} order={GENDER_ORDER} sort="count" />
+          <ShareBars title="広東語レベル" data={levelShares} order={LEVEL_ORDER} sort="count" />
+          <ShareBars title="会員種別" data={membershipShares} order={MEMBERSHIP_ORDER} sort="given" />
+          <ShareBars title="登録月" data={registrationShares} />
         </div>
-
-        {/* 月別会員登録数・売上分析 */}
-        <div style={{
-          marginTop: '2rem',
-          padding: '1.5rem',
-          backgroundColor: '#f9fafb',
-          borderRadius: '12px'
-        }}>
-          <h3 style={{
-            fontSize: '1.25rem',
-            fontWeight: '600',
-            marginBottom: '1.5rem',
-            color: '#1f2937'
-          }}>
-            📈 月別会員登録数・売上分析
-          </h3>
-          {analyticsLoading ? (
-            <div style={{
-              textAlign: 'center',
-              padding: '2rem',
-              color: '#6b7280'
-            }}>
-              読み込み中...
-            </div>
-          ) : analyticsData.length === 0 ? (
-            <div style={{
-              textAlign: 'center',
-              padding: '2rem',
-              color: '#6b7280'
-            }}>
-              データがありません
-            </div>
-          ) : (
-            <ResponsiveContainer width="100%" height={400}>
-              <ComposedChart data={analyticsData}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis 
-                  dataKey="month" 
-                  style={{ fontSize: '0.75rem' }}
-                />
-                <YAxis 
-                  yAxisId="left"
-                  style={{ fontSize: '0.75rem' }}
-                  label={{ value: '会員登録数（人）', angle: -90, position: 'insideLeft' }}
-                />
-                <YAxis 
-                  yAxisId="right"
-                  orientation="right"
-                  style={{ fontSize: '0.75rem' }}
-                  label={{ value: '売上（円/HKD）', angle: 90, position: 'insideRight' }}
-                />
-                <Tooltip 
-                  contentStyle={{
-                    backgroundColor: 'white',
-                    border: '1px solid #e5e7eb',
-                    borderRadius: '8px',
-                    fontSize: '0.875rem'
-                  }}
-                  formatter={(value: number, name: string) => {
-                    if (name === '売上 (JPY)') {
-                      return [`¥${value.toLocaleString()}`, name];
-                    }
-                    if (name === '売上 (HKD)') {
-                      return [`HK$${value.toLocaleString()}`, name];
-                    }
-                    return [`${value}人`, name];
-                  }}
-                />
-                <Legend />
-                <Bar 
-                  yAxisId="right"
-                  dataKey="revenueJPY" 
-                  fill="#8b5cf6" 
-                  name="売上 (JPY)"
-                  radius={[8, 8, 0, 0]}
-                />
-                <Bar 
-                  yAxisId="right"
-                  dataKey="revenueHKD" 
-                  fill="#10b981" 
-                  name="売上 (HKD)"
-                  radius={[8, 8, 0, 0]}
-                />
-                <Line 
-                  yAxisId="left"
-                  type="monotone" 
-                  dataKey="registrations" 
-                  stroke="#3b82f6" 
-                  strokeWidth={3}
-                  name="会員登録数"
-                  dot={{ fill: '#3b82f6', r: 5 }}
-                  activeDot={{ r: 7 }}
-                />
-              </ComposedChart>
-            </ResponsiveContainer>
-          )}
-        </div>
-
-      <div style={{
-        marginTop: '2rem',
-        padding: '1.5rem',
-        backgroundColor: '#f9fafb',
-        borderRadius: '12px'
-      }}>
-        <h3 style={{ fontSize: '1.25rem', fontWeight: 600, margin: '0 0 1rem', color: '#1f2937' }}>
-          利用の内訳
-        </h3>
-        <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(260px, 1fr))', gap: '1rem' }}>
-          <SharePie title="男女" data={genderShares} />
-          <SharePie title="広東語レベル" data={levelShares} />
-          <SharePie title="会員種別" data={membershipShares} />
-          <SharePie title="登録月" data={registrationShares} />
-          <div style={{ backgroundColor: 'white', border: '1px solid #e5e7eb', borderRadius: '12px', padding: '1rem' }}>
-            <div style={{ fontWeight: 600, marginBottom: '0.5rem', color: '#1f2937' }}>ブロンズ / シルバー / ゴールド</div>
-            <ResponsiveContainer width="100%" height={220}>
-              <BarChart data={membershipShares}>
-                <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="name" tick={{ fontSize: 12 }} />
-                <YAxis allowDecimals={false} tick={{ fontSize: 12 }} />
-                <Tooltip />
-                <Bar dataKey="value" name="人数">
-                  {membershipShares.map((item) => (
-                    <Cell key={item.name} fill={item.color} />
-                  ))}
-                </Bar>
-              </BarChart>
-            </ResponsiveContainer>
-          </div>
-        </div>
-        <div style={{ marginTop: '1rem', backgroundColor: 'white', border: '1px solid #e5e7eb', borderRadius: '12px', padding: '1rem' }}>
-          <div style={{ fontWeight: 600, marginBottom: '0.5rem', color: '#1f2937' }}>
-            毎日のボタン回数と累計
-          </div>
+        <div className="adm-card">
+          <h3>毎日のボタン回数と累計</h3>
           {buttonDaily.length === 0 ? (
-            <div style={{ color: '#6b7280', padding: '1.5rem 0' }}>{buttonLoading ? '読み込み中...' : 'データがありません'}</div>
+            <div style={{ color: 'var(--adm-dim)', padding: '1.5rem 0' }}>{buttonLoading ? '読み込み中...' : 'データがありません'}</div>
           ) : (
             <ResponsiveContainer width="100%" height={280}>
               <ComposedChart data={buttonDaily}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis dataKey="day" minTickGap={28} tick={{ fontSize: 11 }} />
-                <YAxis yAxisId="left" allowDecimals={false} tick={{ fontSize: 11 }} />
-                <YAxis yAxisId="right" orientation="right" allowDecimals={false} tick={{ fontSize: 11 }} />
+                <XAxis dataKey="day" minTickGap={28} tick={{ fontSize: 13, fill: 'currentColor' }} />
+                <YAxis yAxisId="left" allowDecimals={false} tick={{ fontSize: 13, fill: 'currentColor' }} />
+                <YAxis yAxisId="right" orientation="right" allowDecimals={false} tick={{ fontSize: 13, fill: 'currentColor' }} />
                 <Tooltip />
                 <Legend />
-                <Bar yAxisId="left" dataKey="count" name="その日の回数" fill="#93c5fd" />
-                <Line yAxisId="right" dataKey="cumulative" name="累計" stroke="#1d4ed8" dot={false} strokeWidth={2} />
+                <Bar yAxisId="left" dataKey="count" name="その日の回数" fill="#1db99a" />
+                <Line yAxisId="right" dataKey="cumulative" name="累計" stroke="#e63b2f" dot={false} strokeWidth={2} />
               </ComposedChart>
             </ResponsiveContainer>
           )}
         </div>
-        <div style={{ marginTop: '1rem', backgroundColor: 'white', border: '1px solid #e5e7eb', borderRadius: '12px', padding: '1rem' }}>
-          <div style={{ fontWeight: 600, marginBottom: '0.5rem', color: '#1f2937' }}>
-            押された回数が多いボタン
-          </div>
+        <div className="adm-card">
+          <h3>押された回数が多いボタン</h3>
           {topButtons.length === 0 ? (
-            <div style={{ color: '#6b7280', padding: '1.5rem 0' }}>{buttonLoading ? '読み込み中...' : 'データがありません'}</div>
+            <div style={{ color: 'var(--adm-dim)', padding: '1.5rem 0' }}>{buttonLoading ? '読み込み中...' : 'データがありません'}</div>
           ) : (
             <ResponsiveContainer width="100%" height={320}>
               <BarChart data={topButtons} layout="vertical" margin={{ left: 16, right: 16 }}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11 }} />
-                <YAxis type="category" dataKey="label" width={88} tick={{ fontSize: 12 }} />
+                <XAxis type="number" allowDecimals={false} tick={{ fontSize: 13, fill: 'currentColor' }} />
+                <YAxis type="category" dataKey="label" width={88} tick={{ fontSize: 13, fill: 'currentColor' }} />
                 <Tooltip />
-                <Bar dataKey="count" name="回数" fill="#2563eb" />
+                <Bar dataKey="count" name="回数" fill="#1db99a" />
               </BarChart>
             </ResponsiveContainer>
           )}
         </div>
-        <div style={{ marginTop: '1rem', backgroundColor: 'white', border: '1px solid #e5e7eb', borderRadius: '12px', padding: '1rem' }}>
-          <div style={{ fontWeight: 600, marginBottom: '0.5rem', color: '#1f2937' }}>
-            お気に入り単語ランキング
-          </div>
+        <div className="adm-card">
+          <h3>お気に入り単語ランキング</h3>
           {topFavoriteWords.length === 0 ? (
-            <div style={{ color: '#6b7280', padding: '1.5rem 0' }}>{buttonLoading ? '読み込み中...' : 'データがありません'}</div>
+            <div style={{ color: 'var(--adm-dim)', padding: '1.5rem 0' }}>{buttonLoading ? '読み込み中...' : 'データがありません'}</div>
           ) : (
             <ResponsiveContainer width="100%" height={560}>
               <BarChart data={[...topFavoriteWords].reverse()} layout="vertical" margin={{ left: 8, right: 24 }}>
                 <CartesianGrid strokeDasharray="3 3" />
-                <XAxis type="number" allowDecimals={false} tick={{ fontSize: 11 }} />
-                <YAxis type="category" dataKey="word" width={220} tick={{ fontSize: 12 }} />
+                <XAxis type="number" allowDecimals={false} tick={{ fontSize: 13, fill: 'currentColor' }} />
+                <YAxis type="category" dataKey="word" width={220} tick={{ fontSize: 13, fill: 'currentColor' }} />
                 <Tooltip />
-                <Bar dataKey="count" name="登録数" fill="#d97706" />
+                <Bar dataKey="count" name="登録数" fill="#1db99a" />
               </BarChart>
             </ResponsiveContainer>
           )}
         </div>
-      </div>
+      </section>
 
-      {/* ボタン利用分析 */}
-      <div style={{
-        marginTop: '2rem',
-        padding: '1.5rem',
-        backgroundColor: '#f9fafb',
-        borderRadius: '12px'
-      }}>
+      <section className="adm-sec">
         <div style={{
           display: 'flex',
           justifyContent: 'space-between',
@@ -911,10 +834,11 @@ export default function AdminPage() {
             disabled={buttonLoading}
             style={{
               padding: '0.5rem 1rem',
-              backgroundColor: buttonLoading ? '#93c5fd' : '#3b82f6',
+              backgroundColor: buttonLoading ? '#f0a29b' : '#e63b2f',
               color: 'white',
               border: 'none',
-              borderRadius: '8px',
+              borderRadius: '999px',
+              minHeight: '40px',
               cursor: buttonLoading ? 'wait' : 'pointer',
               fontSize: '0.875rem',
               fontWeight: '600'
@@ -923,7 +847,7 @@ export default function AdminPage() {
             {buttonLoading ? '集計中...' : '集計更新'}
           </button>
         </div>
-        <div style={{ fontSize: '0.875rem', color: '#374151', marginBottom: '0.75rem' }}>
+        <div style={{ fontSize: '0.875rem', color: 'var(--adm-ink)', marginBottom: '0.75rem' }}>
           総ボタン数: <span style={{ fontWeight: 700 }}>{buttonTotal}</span>
           {buttonError && (
             <span style={{ marginLeft: '0.75rem', color: '#ef4444' }}>{buttonError}</span>
@@ -935,8 +859,8 @@ export default function AdminPage() {
             minWidth: '100%',
             borderCollapse: 'collapse',
             tableLayout: 'auto',
-            fontSize: '0.8125rem',
-            lineHeight: 1.25
+            fontSize: '0.875rem',
+            lineHeight: 1.5
           }}>
             <thead>
               <tr style={{ backgroundColor: '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
@@ -962,6 +886,7 @@ export default function AdminPage() {
                         type="button"
                         onClick={() => cycleButtonSort(key)}
                         title="押すたびに 多い → 少ない → リセット"
+                        className={active ? 'sort-on' : undefined}
                         style={{
                           background: 'none',
                           border: 'none',
@@ -969,7 +894,7 @@ export default function AdminPage() {
                           margin: 0,
                           font: 'inherit',
                           fontWeight: 600,
-                          color: active ? '#1d4ed8' : '#374151',
+                          color: active ? '#e63b2f' : 'inherit',
                           cursor: 'pointer',
                           whiteSpace: 'nowrap',
                         }}
@@ -984,21 +909,21 @@ export default function AdminPage() {
             <tbody>
               {sortedButtonAnalytics.slice(0, buttonListLimit).map((row, idx) => (
                 <tr key={row.user_id} style={{ backgroundColor: idx % 2 === 0 ? 'white' : '#f9fafb', borderBottom: '1px solid #e5e7eb' }}>
-                  <td style={{ ...memberTd, color: '#1f2937' }}>{row.email}</td>
-                  <td style={{ ...memberTd, color: '#1f2937' }}>{row.pressed}</td>
-                  <td style={{ ...memberTd, color: '#1f2937' }}>{row.not_pressed}</td>
-                  <td style={{ ...memberTd, color: '#1f2937' }}>{row.favorites_count || 0}</td>
-                  <td style={{ ...memberTd, color: '#1f2937' }}>{row.bookmark_count || 0}</td>
-                  <td style={{ ...memberTd, color: '#1f2937' }}>{row.convert_cantonese_count || 0}</td>
-                  <td style={{ ...memberTd, color: '#1f2937' }}>{row.convert_japanese_count || 0}</td>
-                  <td style={{ ...memberTd, color: '#1f2937' }}>{(row.convert_char_count || 0).toLocaleString()}</td>
-                  <td style={{ ...memberTd, color: '#1f2937', fontWeight: row.interpreter_cantonese_count > 0 ? 600 : 400 }}>
+                  <td style={memberTd}>{row.email}</td>
+                  <td className="num" style={memberTd}>{row.pressed}</td>
+                  <td className="num" style={memberTd}>{row.not_pressed}</td>
+                  <td className="num" style={memberTd}>{row.favorites_count || 0}</td>
+                  <td className="num" style={memberTd}>{row.bookmark_count || 0}</td>
+                  <td className="num" style={memberTd}>{row.convert_cantonese_count || 0}</td>
+                  <td className="num" style={memberTd}>{row.convert_japanese_count || 0}</td>
+                  <td className="num" style={memberTd}>{(row.convert_char_count || 0).toLocaleString()}</td>
+                  <td className="num" style={{ ...memberTd, fontWeight: row.interpreter_cantonese_count > 0 ? 600 : 400 }}>
                     {row.interpreter_cantonese_count || 0}
                   </td>
-                  <td style={{ ...memberTd, color: '#1f2937', fontWeight: row.interpreter_mandarin_count > 0 ? 600 : 400 }}>
+                  <td className="num" style={{ ...memberTd, fontWeight: row.interpreter_mandarin_count > 0 ? 600 : 400 }}>
                     {row.interpreter_mandarin_count || 0}
                   </td>
-                  <td style={{ ...memberTd, color: '#1f2937', fontWeight: row.interpreter_total_count > 0 ? 700 : 400 }}>
+                  <td className="num" style={{ ...memberTd, fontWeight: row.interpreter_total_count > 0 ? 700 : 400 }}>
                     {row.interpreter_total_count || 0}
                   </td>
                   <td style={{ ...memberTd, color: '#1f2937', maxWidth: '300px', overflow: 'hidden', textOverflow: 'ellipsis' }} title={row.favorite_words?.join(', ') || ''}>
@@ -1017,7 +942,7 @@ export default function AdminPage() {
             onCollapse={() => setButtonListLimit(LIST_PAGE_SIZE)}
           />
         </div>
-      </div>
+      </section>
 
         {/* 会員情報一覧 */}
         <div style={{ marginTop: '2rem' }}>
@@ -1038,10 +963,11 @@ export default function AdminPage() {
               onClick={() => { fetchUsers(); fetchFavoritesCount(); fetchButtonAnalytics(); fetchAnalytics(); fetchSupportMessages(); }}
               style={{
                 padding: '0.5rem 1rem',
-                backgroundColor: '#3b82f6',
+                backgroundColor: '#e63b2f',
                 color: 'white',
                 border: 'none',
-                borderRadius: '8px',
+                borderRadius: '999px',
+                minHeight: '40px',
                 cursor: 'pointer',
                 fontSize: '0.875rem'
               }}
@@ -1054,7 +980,7 @@ export default function AdminPage() {
             <div style={{
               textAlign: 'center',
               padding: '3rem',
-              color: '#6b7280'
+              color: 'var(--adm-dim)'
             }}>
               読み込み中...
             </div>
@@ -1062,7 +988,7 @@ export default function AdminPage() {
             <div style={{
               textAlign: 'center',
               padding: '3rem',
-              color: '#6b7280'
+              color: 'var(--adm-dim)'
             }}>
               ユーザーが見つかりませんでした
             </div>
@@ -1075,8 +1001,8 @@ export default function AdminPage() {
                 minWidth: '100%',
                 borderCollapse: 'collapse',
                 tableLayout: 'auto',
-                fontSize: '0.8125rem',
-                lineHeight: 1.25
+                fontSize: '0.875rem',
+                lineHeight: 1.5
               }}>
                 <thead>
                   <tr style={{
@@ -1109,7 +1035,8 @@ export default function AdminPage() {
                             type="button"
                             onClick={() => cycleMemberSort(key)}
                             title="押すたびに 多い → 少ない → リセット"
-                            style={{ background: 'none', border: 'none', padding: 0, margin: 0, font: 'inherit', fontWeight: 600, color: active ? '#1d4ed8' : '#374151', cursor: 'pointer', whiteSpace: 'nowrap' }}
+                            className={active ? 'sort-on' : undefined}
+                            style={{ background: 'none', border: 'none', padding: 0, margin: 0, font: 'inherit', fontWeight: 600, color: active ? '#e63b2f' : 'inherit', cursor: 'pointer', whiteSpace: 'nowrap' }}
                           >
                             {label}{mark ? ` ${mark}` : ''}
                           </button>
@@ -1128,7 +1055,7 @@ export default function AdminPage() {
                         borderBottom: '1px solid #e5e7eb'
                       }}
                     >
-                      <td style={{ ...memberTd, color: '#6b7280', fontFamily: 'monospace' }}>
+                      <td style={{ ...memberTd, color: 'var(--adm-dim)', fontFamily: 'monospace' }}>
                         {u.id.substring(0, 8)}...
                       </td>
                       <td style={{ ...memberTd, color: '#1f2937' }}>
@@ -1173,15 +1100,13 @@ export default function AdminPage() {
                             <option value="lifetime">ゴールド会員</option>
                           </select>
                         ) : (
-                          <span>{getMembershipLabel(u.membership_type)}</span>
+                          <span className={`adm-tier adm-tier-${u.membership_type || 'free'}`}>{getMembershipLabel(u.membership_type)}</span>
                         )}
                       </td>
-                      <td style={{
-                        ...memberTd,
-                        color: u.subscription_expires_at ? 
-                          (new Date(u.subscription_expires_at) < new Date() ? '#ef4444' : '#10b981') 
-                          : '#6b7280'
-                      }}>
+                      <td
+                        className={u.subscription_expires_at ? (new Date(u.subscription_expires_at) < new Date() ? 'tone-bad' : 'tone-ok') : undefined}
+                        style={memberTd}
+                      >
                         {u.membership_type === 'subscription' && u.subscription_expires_at ? (
                           <>
                             {new Date(u.subscription_expires_at).toLocaleDateString('ja-JP')}
@@ -1193,22 +1118,19 @@ export default function AdminPage() {
                           '-'
                         )}
                       </td>
-                      <td style={memberTd}>
+                      <td className="num" style={memberTd}>
                         {favoritesCountMap[u.id] ?? 0}
                       </td>
-                      <td style={{
-                        ...memberTd,
-                        color: u.has_password ? '#10b981' : '#ef4444'
-                      }}>
+                      <td className={u.has_password ? 'tone-ok' : 'tone-bad'} style={memberTd}>
                         {u.has_password ? '設定済' : '未設定'}
                       </td>
-                      <td style={{ ...memberTd, color: '#6b7280' }}>
+                      <td style={{ ...memberTd, color: 'var(--adm-dim)' }}>
                         {u.last_sign_in_at 
                           ? formatCompactDateTime(u.last_sign_in_at)
                           : '未ログイン'
                         }
                       </td>
-                      <td style={{ ...memberTd, color: '#6b7280' }}>
+                      <td style={{ ...memberTd, color: 'var(--adm-dim)' }}>
                         {new Date(u.created_at).toLocaleDateString('ja-JP')}
                       </td>
                       <td style={{
@@ -1268,12 +1190,13 @@ export default function AdminPage() {
                             onClick={() => handleEdit(u)}
                             style={{
                               padding: '0.25rem 0.75rem',
-                              backgroundColor: '#3b82f6',
+                              backgroundColor: '#0f7663',
                               color: 'white',
                               border: 'none',
-                              borderRadius: '4px',
+                              borderRadius: '999px',
                               cursor: 'pointer',
-                              fontSize: '0.75rem'
+                              minHeight: '40px',
+                              fontSize: '0.875rem'
                             }}
                           >
                             編集
@@ -1294,10 +1217,90 @@ export default function AdminPage() {
           )}
         </div>
 
-        <div style={{ marginTop: '2rem', padding: '1.5rem', backgroundColor: '#f9fafb', borderRadius: '12px' }}>
+        <section className="adm-sec">
+          <h2 style={{ fontSize: '1.25rem', fontWeight: 600, margin: '0 0 1rem' }}>検索された語</h2>
+          <p style={{ color: 'var(--adm-dim)', margin: '0 0 1rem' }}>音れんと LINE を合わせた直近の検索です。確定した読みと訳は、辞書を直すまで両方の返信に先に使います。</p>
+          {lookupError ? <div style={{ color: '#b91c1c', marginBottom: '0.75rem' }}>{lookupError}</div> : null}
+          <div style={{ display: 'grid', gridTemplateColumns: 'minmax(0, 1fr) minmax(0, 1fr)', gap: '1rem' }}>
+            <div>
+              <div style={{ fontWeight: 600, marginBottom: '0.5rem' }}>同じ入力の回数</div>
+              {lookupCounts.length === 0 ? <div style={{ color: 'var(--adm-dim)' }}>まだありません</div> : lookupCounts.map((row) => (
+                <div key={row.input} style={{ display: 'flex', justifyContent: 'space-between', gap: '1rem', padding: '0.35rem 0', borderBottom: '1px solid #e5e7eb' }}>
+                  <span>{row.input}</span>
+                  <span>{row.count}</span>
+                </div>
+              ))}
+            </div>
+            <div>
+              <div style={{ fontWeight: 600, marginBottom: '0.5rem' }}>疑い</div>
+              {lookupReviews.length === 0 ? <div style={{ color: 'var(--adm-dim)' }}>まだありません</div> : lookupReviews.map((row) => (
+                <div key={row.id} style={{ padding: '0.35rem 0', borderBottom: '1px solid #e5e7eb' }}>
+                  <div>{row.phrase} / {row.kind === 'translation' ? '訳' : '発音'} / {row.status === 'open' ? '未確認' : row.status === 'confirmed' ? '確定' : '反映済み'}</div>
+                  {row.status === 'open' ? (
+                    <button type="button" onClick={() => { setConfirmReviewId(row.id); setConfirmPhrase(row.phrase); }} style={{ marginTop: '0.25rem' }}>この語を確定する</button>
+                  ) : null}
+                  {row.status === 'confirmed' ? (
+                    <button type="button" onClick={() => postLookup({ action: 'ship', reviewId: row.id, phrase: row.phrase })} style={{ marginTop: '0.25rem' }}>辞書へ反映済み</button>
+                  ) : null}
+                </div>
+              ))}
+            </div>
+          </div>
+          <div style={{ marginTop: '1rem', overflowX: 'auto' }}>
+            <table style={{ width: 'max-content', minWidth: '100%', borderCollapse: 'collapse', fontSize: '0.875rem' }}>
+              <thead>
+                <tr>
+                  {['日時', '経路', '方向', '入力', '出力', ''].map((label) => (
+                    <th key={label} style={{ textAlign: 'left', padding: '0.4rem 0.75rem', borderBottom: '1px solid #d1d5db', whiteSpace: 'nowrap' }}>{label}</th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody>
+                {lookupEvents.map((row) => (
+                  <tr key={row.id}>
+                    <td style={{ padding: '0.4rem 0.75rem', whiteSpace: 'nowrap' }}>{new Date(row.created_at).toLocaleString('ja-JP', { timeZone: 'Asia/Hong_Kong', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit' })}</td>
+                    <td style={{ padding: '0.4rem 0.75rem', whiteSpace: 'nowrap' }}>{row.route}</td>
+                    <td style={{ padding: '0.4rem 0.75rem', whiteSpace: 'nowrap' }}>{row.direction}</td>
+                    <td style={{ padding: '0.4rem 0.75rem', whiteSpace: 'nowrap' }}>{lookupOneLine(row.input)}</td>
+                    <td style={{ padding: '0.4rem 0.75rem', whiteSpace: 'nowrap' }}>{lookupOneLine(row.output)}</td>
+                    <td style={{ padding: '0.4rem 0.75rem', whiteSpace: 'nowrap' }}>
+                      <button type="button" onClick={() => postLookup({ action: 'review', eventId: row.id, phrase: row.input, kind: 'pronunciation' })}>発音</button>
+                      <button type="button" onClick={() => postLookup({ action: 'review', eventId: row.id, phrase: row.input, kind: 'translation' })} style={{ marginLeft: '0.35rem' }}>訳</button>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <form
+            style={{ marginTop: '1rem', display: 'grid', gap: '0.5rem' }}
+            onSubmit={(event) => {
+              event.preventDefault();
+              const readings = confirmReadings.split('\n').map((line) => line.trim()).filter(Boolean).map((line) => {
+                const [jyutping, ...rest] = line.split(/\s+/);
+                return { jyutping, kana: rest.join(' ') };
+              }).filter((row) => row.jyutping && row.kana);
+              postLookup({
+                action: 'confirm',
+                reviewId: confirmReviewId || null,
+                phrase: confirmPhrase,
+                readings,
+                japanese: confirmJapanese,
+              });
+            }}
+          >
+            <div style={{ fontWeight: 600 }}>確定した読みと訳</div>
+            <input value={confirmPhrase} onChange={(event) => setConfirmPhrase(event.target.value)} placeholder="語" />
+            <textarea value={confirmReadings} onChange={(event) => setConfirmReadings(event.target.value)} placeholder={'zik1 ジェッ(ク)\nhei3 ヘイ'} rows={4} />
+            <input value={confirmJapanese} onChange={(event) => setConfirmJapanese(event.target.value)} placeholder="日本語訳" />
+            <button type="submit">確定して両方に反映</button>
+          </form>
+        </section>
+
+        <section className="adm-sec">
           <h2 style={{ fontSize: '1.25rem', fontWeight: 600, margin: '0 0 1rem' }}>スラング先生へのメール</h2>
           {supportMessages.length === 0 ? (
-            <div style={{ color: '#6b7280' }}>まだ連絡はありません</div>
+            <div style={{ color: 'var(--adm-dim)' }}>まだ連絡はありません</div>
           ) : (
             Object.values(supportMessages.reduce<Record<string, typeof supportMessages>>((groups, item) => {
               const list = groups[item.user_id] ?? [];
@@ -1308,13 +1311,13 @@ export default function AdminPage() {
               const latest = thread[0];
               const ordered = [...thread].reverse();
               return (
-                <div key={latest.user_id} style={{ backgroundColor: 'white', border: '1px solid #e5e7eb', borderRadius: '12px', padding: '1rem', marginBottom: '1rem' }}>
+                <div key={latest.user_id} className="adm-thread">
                   <div style={{ fontWeight: 700, marginBottom: '0.75rem' }}>
                     {latest.username || '未設定'} / {latest.email || 'メールなし'}
                   </div>
                   {ordered.map((item) => (
-                    <div key={item.id} style={{ marginBottom: '0.5rem', padding: '0.6rem 0.75rem', borderRadius: '8px', backgroundColor: item.direction === 'staff' ? '#eff6ff' : '#f9fafb', whiteSpace: 'pre-wrap', lineHeight: 1.5 }}>
-                      <div style={{ fontSize: '0.75rem', fontWeight: 700, color: '#6b7280', marginBottom: '0.2rem' }}>
+                    <div key={item.id} className={item.direction === 'staff' ? 'adm-bubble staff' : 'adm-bubble'}>
+                      <div className="adm-muted" style={{ fontSize: '0.75rem', fontWeight: 700, marginBottom: '0.2rem' }}>
                         {item.direction === 'staff' ? '返信' : '受信'} {new Date(item.created_at).toLocaleString('ja-JP', { timeZone: 'Asia/Hong_Kong' })}
                       </div>
                       {item.body}
@@ -1332,7 +1335,7 @@ export default function AdminPage() {
                     type="button"
                     onClick={() => sendSupportReply(latest.user_id)}
                     disabled={supportSending === latest.user_id}
-                    style={{ marginTop: '0.5rem', padding: '0.55rem 1rem', backgroundColor: '#2563eb', color: 'white', border: 'none', borderRadius: '8px', fontWeight: 600, cursor: 'pointer' }}
+                    style={{ marginTop: '0.5rem', padding: '0.55rem 1rem', backgroundColor: '#e63b2f', color: 'white', border: 'none', borderRadius: '999px', fontWeight: 900, minHeight: '48px', cursor: 'pointer' }}
                   >
                     {supportSending === latest.user_id ? '送信中...' : '返信を送る'}
                   </button>
@@ -1340,7 +1343,7 @@ export default function AdminPage() {
               );
             })
           )}
-        </div>
+        </section>
       </div>
     </div>
   );

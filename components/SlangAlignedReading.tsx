@@ -7,13 +7,15 @@ import { pickContextReadings } from '../lib/slang-context-readings';
 type Reading = { jyutping: string; kana: string };
 type Dict = Record<string, Reading[]>;
 type WordReadings = Record<string, string[]>;
+type LiveOverride = { readings: Reading[]; japanese?: string | null };
 
 let dictPromise: Promise<Dict> | null = null;
 let wordPromise: Promise<WordReadings> | null = null;
+let overridePromise: Promise<Record<string, LiveOverride>> | null = null;
 
 function loadDict() {
   if (!dictPromise) {
-    dictPromise = fetch('/slang-dict.json').then((response) => {
+    dictPromise = fetch('/slang-dict.json?v=20261116coi').then((response) => {
       if (!response.ok) throw new Error('辞書を読めませんでした');
       return response.json();
     });
@@ -23,11 +25,28 @@ function loadDict() {
 
 function loadWordReadings() {
   if (!wordPromise) {
-    wordPromise = fetch('/slang-word-readings.json')
+    wordPromise = fetch('/slang-word-readings.json?v=20261116fix')
       .then((response) => (response.ok ? response.json() : {}))
       .catch(() => ({}));
   }
   return wordPromise;
+}
+
+function loadLiveOverrides() {
+  if (!overridePromise) {
+    overridePromise = fetch('/api/lookup-overrides')
+      .then((response) => (response.ok ? response.json() : { overrides: [] }))
+      .then((data) => {
+        const map: Record<string, LiveOverride> = {};
+        for (const row of data.overrides || []) {
+          if (!row?.phrase || !Array.isArray(row.readings)) continue;
+          map[row.phrase] = { readings: row.readings, japanese: row.japanese };
+        }
+        return map;
+      })
+      .catch(() => ({}));
+  }
+  return overridePromise;
 }
 
 function isSkipped(ch: string) {
@@ -42,6 +61,7 @@ function kanaParts(kana: string) {
 function useSlangRows(text: string, meaningHint = '') {
   const [dict, setDict] = useState<Dict | null>(null);
   const [wordReadings, setWordReadings] = useState<WordReadings | null>(null);
+  const [liveOverrides, setLiveOverrides] = useState<Record<string, LiveOverride>>({});
 
   useEffect(() => {
     let cancelled = false;
@@ -54,6 +74,9 @@ function useSlangRows(text: string, meaningHint = '') {
       });
     loadWordReadings().then((data) => {
       if (!cancelled) setWordReadings(data);
+    });
+    loadLiveOverrides().then((data) => {
+      if (!cancelled) setLiveOverrides(data);
     });
     return () => {
       cancelled = true;
@@ -74,6 +97,7 @@ function useSlangRows(text: string, meaningHint = '') {
 
   return useMemo(() => {
     if (!dict || !wordReadings) return [];
+    const liveKeys = Object.keys(liveOverrides).sort((a, b) => Array.from(b).length - Array.from(a).length);
     const overrideKeys = Object.keys(slangWordOverrides).sort((a, b) => Array.from(b).length - Array.from(a).length);
     const charRow = (ch: string) => {
       const readings = dict[ch];
@@ -110,6 +134,10 @@ function useSlangRows(text: string, meaningHint = '') {
         continue;
       }
       const rest = chars.slice(i).join('');
+      const liveKey = liveKeys.find((item) => {
+        const parts = liveOverrides[item]?.readings || [];
+        return rest.startsWith(item) && parts.length === Array.from(item).length;
+      });
       const handKey = overrideKeys.find((item) => {
         const parts = slangWordOverrides[item];
         return rest.startsWith(item) && parts.length === Array.from(item).length;
@@ -126,7 +154,21 @@ function useSlangRows(text: string, meaningHint = '') {
           break;
         }
       }
+      const liveLength = liveKey ? Array.from(liveKey).length : 0;
       const handLength = handKey ? Array.from(handKey).length : 0;
+      if (liveKey && liveLength >= (autoSyllables?.length ?? 0) && liveLength >= handLength) {
+        const keyChars = Array.from(liveKey);
+        liveOverrides[liveKey].readings.forEach((part, index) => {
+          rows.push(withContext(i + index, {
+            ch: keyChars[index],
+            kana: part.kana,
+            sound: part.jyutping.replace(/\s+/g, '・'),
+            varies: false,
+          }));
+        });
+        i += keyChars.length;
+        continue;
+      }
       if (handKey && handLength >= (autoSyllables?.length ?? 0)) {
         const keyChars = Array.from(handKey);
         slangWordOverrides[handKey].forEach((part, index) => {
@@ -151,7 +193,7 @@ function useSlangRows(text: string, meaningHint = '') {
       i += 1;
     }
     return rows;
-  }, [dict, meaningHint, text, wordIndex, wordReadings]);
+  }, [dict, liveOverrides, meaningHint, text, wordIndex, wordReadings]);
 }
 
 const bookmarkTextFont = '"PingFang HK", "Hiragino Sans", "Noto Sans CJK HK", "Noto Sans TC", sans-serif';
@@ -226,12 +268,14 @@ export default function SlangAlignedReading({
   bookmarked = false,
   onToggleBookmark,
   showVariesNote = true,
+  className = '',
 }: {
   text: string;
   meaningHint?: string;
   bookmarked?: boolean;
   onToggleBookmark?: () => void;
   showVariesNote?: boolean;
+  className?: string;
 }) {
   const rows = useSlangRows(text, meaningHint);
 
@@ -239,7 +283,7 @@ export default function SlangAlignedReading({
   const varies = rows.some((row) => row.varies);
 
   return (
-    <div className="slang-reading">
+    <div className={className ? `slang-reading ${className}` : 'slang-reading'}>
       <div className="reading-row">
         {onToggleBookmark && (
           <button
@@ -294,8 +338,9 @@ export default function SlangAlignedReading({
           touch-action: manipulation;
         }
         .slang-reading {
-          font-family: "Iowan Old Style", "Palatino Linotype", Palatino, "Yu Mincho", serif;
-          color: #1c1915;
+          font-family: "Noto Sans JP", "Hiragino Sans", sans-serif;
+          font-style: normal;
+          color: var(--slang-ink, #1c1915);
         }
         .aligned {
           display: flex;
@@ -310,21 +355,28 @@ export default function SlangAlignedReading({
           align-items: center;
         }
         .glyph {
-          font-family: "PingFang HK", "Hiragino Sans", "Noto Sans CJK HK", "Noto Sans TC", sans-serif;
+          font-family: "Noto Sans HK", "Noto Sans TC", "Noto Sans JP", sans-serif;
           font-size: 26px;
+          font-weight: 900;
+          font-style: normal;
           line-height: 1.3;
           white-space: nowrap;
         }
         .kana {
+          font-family: "Noto Sans JP", "Hiragino Sans", sans-serif;
           font-size: 18px;
+          font-weight: 700;
+          font-style: normal;
           line-height: 1.25;
           white-space: nowrap;
         }
         .sound {
           margin-top: 2px;
-          color: #6d6458;
-          font-family: "Avenir Next", "Hiragino Sans", sans-serif;
+          color: var(--slang-dim, #6d6458);
+          font-family: "IBM Plex Mono", ui-monospace, monospace;
           font-size: 15px;
+          font-weight: 600;
+          font-style: normal;
           line-height: 1.3;
           white-space: nowrap;
         }

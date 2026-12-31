@@ -1,0 +1,33 @@
+{
+  "source": "https://words.hk/faiman/analysis/",
+  "license": "public-domain",
+  "attribution": "words.hk",
+  "fetched_at": "2026-10-21T01:27:54.174383+00:00",
+  "files": {
+    "charlist": {
+      "json": "charlist.json",
+      "csv": "charlist.csv",
+      "n": 5884,
+      "page": "https://words.hk/faiman/analysis/charlist/"
+    },
+    "wordslist": {
+      "json": "wordslist.json",
+      "csv": "wordslist.csv",
+      "n": 62635,
+      "page": "https://words.hk/faiman/analysis/wordslist/"
+    },
+    "charcount": {
+      "json": "charcount.json",
+      "csv": "charcount.csv",
+      "n": 6301,
+      "page": "https://words.hk/faiman/analysis/charcount/"
+    },
+    "existingwordcount": {
+      "json": "existingwordcount.json",
+      "csv": "existingwordcount.csv",
+      "n": 36602,
+      "page": "https://words.hk/faiman/analysis/existingwordcount/"
+    }
+  },
+  "note": "existingwordcount = corpus frequency of dictionary words that appeared in 粵文庫. Not a curated frequent-word list; includes rare words (n=1)."
+}

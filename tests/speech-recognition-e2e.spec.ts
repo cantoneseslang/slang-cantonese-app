@@ -62,8 +62,7 @@ async function getSessionLogs(sessionId: string): Promise<any[]> {
 
 // テスト用の認証状態を設定（ログインをバイパス）
 async function setupTestAuth(page: any) {
-  // PlaywrightのUser-Agentで自動的にテストモードとして認識される
-  // 追加のヘッダーは不要（PlaywrightのUser-Agentで検出される）
+  // ローカルの next dev はログインを飛ばす。本番では User-Agent では飛ばない。
 }
 
 // 隠しモードを起動する関数（タイトルを3回クリック）
@@ -204,7 +203,7 @@ test.describe('音声認識 E2Eテスト', () => {
     try {
       console.log('🖥️  PC版のテストを開始...');
       
-      // ページにアクセス（PlaywrightのUser-Agentで自動的に認証がスキップされる）
+      // ページにアクセス（ローカルの next dev はログインを飛ばす）
       await desktopPage.goto(BASE_URL, { waitUntil: 'networkidle' });
       
       // ページが完全に読み込まれるまで待機
@@ -262,7 +261,7 @@ test.describe('音声認識 E2Eテスト', () => {
     try {
       console.log('📱 モバイル版のテストを開始...');
       
-      // ページにアクセス（PlaywrightのUser-Agentで自動的に認証がスキップされる）
+      // ページにアクセス（ローカルの next dev はログインを飛ばす）
       await mobilePage.goto(BASE_URL, { waitUntil: 'networkidle' });
       
       // ページが完全に読み込まれるまで待機

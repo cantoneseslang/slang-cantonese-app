@@ -63,8 +63,12 @@ export default function TeacherMailFloat({ user }: { user: MailUser }) {
           display: 'inline-flex',
           alignItems: 'center',
           gap: 8,
-          height: 48,
-          padding: '0 18px',
+          maxWidth: '100%',
+          minHeight: 48,
+          height: 'auto',
+          padding: '10px 18px',
+          lineHeight: 1.35,
+          textAlign: 'left',
           border: 'none',
           borderRadius: 999,
           background: 'linear-gradient(145deg, #34C759, #248A3D)',
@@ -82,7 +86,7 @@ export default function TeacherMailFloat({ user }: { user: MailUser }) {
           <path d="M3 6.5A2.5 2.5 0 0 1 5.5 4h13A2.5 2.5 0 0 1 21 6.5v11a2.5 2.5 0 0 1-2.5 2.5h-13A2.5 2.5 0 0 1 3 17.5v-11Z" stroke="white" strokeWidth="1.8"/>
           <path d="m4 7 8 6 8-6" stroke="white" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"/>
         </svg>
-        スラング先生へ連絡
+        スラング先生へリクエスト・バグ連絡
       </button>
     </div>
   );

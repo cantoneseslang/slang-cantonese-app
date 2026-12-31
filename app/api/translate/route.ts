@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { forbidKantoGo } from '@/lib/asr-cantonese-fix';
+import { repairObjectRequest } from '@/lib/repair-give-request';
 import { correctInterpreterTranslation, type InterpreterDirection } from '@/lib/interpreter-direction';
 
 // 通訳は Google と DeepSeek を同時に走らせ、先に返った方を使う
@@ -32,33 +33,9 @@ function googleLangPair(
   return { source: 'ja', target: isMandarin ? 'zh-CN' : 'yue' };
 }
 
-async function firstNonEmpty(
-  labeled: Array<{ provider: string; task: Promise<string> }>
-): Promise<{ translated: string; provider: string }> {
-  return new Promise((resolve, reject) => {
-    let pending = labeled.length;
-    const errors: unknown[] = [];
-    if (pending === 0) {
-      reject(new Error('no translators'));
-      return;
-    }
-    for (const item of labeled) {
-      item.task
-        .then((text) => {
-          if (text) {
-            resolve({ translated: text, provider: item.provider });
-            return;
-          }
-          pending -= 1;
-          if (pending === 0) reject(new Error('empty translation'));
-        })
-        .catch((err) => {
-          errors.push(err);
-          pending -= 1;
-          if (pending === 0) reject(errors[0] ?? new Error('translate failed'));
-        });
-    }
-  });
+function outputCap(text: string): number {
+  const chars = Array.from(text.trim()).length;
+  return Math.min(200, Math.max(24, chars * 3));
 }
 
 async function translateWithGoogle(
@@ -129,14 +106,8 @@ export async function POST(request: NextRequest) {
     const isMandarin = language === 'mandarin';
     const isYueToJa = direction === 'yue-to-ja';
     const { source, target } = googleLangPair(isYueToJa, isMandarin);
-    const labeled: Array<{ provider: string; task: Promise<string> }> = [];
-
-    if (GOOGLE_API_KEY) {
-      labeled.push({
-        provider: 'google',
-        task: translateWithGoogle(normalizedText, source, target),
-      });
-    }
+    let rawTranslated = '';
+    let provider = '';
 
     if (DEEPSEEK_API_KEY) {
       const messages = isYueToJa
@@ -173,7 +144,8 @@ export async function POST(request: NextRequest) {
               content: `あなたはプロの翻訳者です。以下のルールに従って日本語を広東語（繁体字）に翻訳してください：
 1. 意味を損なわず自然な口語表現にする
 2. 必要に応じて広東語特有の語彙を使用
-3. 訳文のみを出力し、説明や注釈は追加しない`,
+3. 訳文のみを出力し、説明や注釈は追加しない
+4. 物を求める「ください」は「我要」とその物だけにする。「てください」「でください」は動詞の依頼なのでこの形にしない。「唔該」は付けない。「畀」にしない。「我會攞」にしない。物の後ろに「唔該」を置かない`,
             },
             {
               role: 'user',
@@ -181,37 +153,47 @@ export async function POST(request: NextRequest) {
             },
           ];
 
-      labeled.push({
-        provider: 'deepseek',
-        task: (async () => {
-          const response = await fetch(DEEPSEEK_API_URL, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/json',
-              Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
-            },
-            body: JSON.stringify({
-              model: 'deepseek-chat',
-              messages,
-              max_tokens: 2000,
-              temperature: 0.3,
-              top_p: 0.8,
-              stream: false,
-            }),
-          });
-          if (!response.ok) {
-            const errorText = await response.text();
-            throw new Error(`DeepSeek API error: ${response.status} ${errorText}`);
-          }
-          const jsonResponse = await response.json();
-          return cleanTranslatedText(
-            jsonResponse.choices?.[0]?.message?.content?.trim() || ''
-          );
-        })(),
-      });
+      try {
+        const response = await fetch(DEEPSEEK_API_URL, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${DEEPSEEK_API_KEY}`,
+          },
+          body: JSON.stringify({
+            model: 'deepseek-flash',
+            thinking: { type: 'disabled' },
+            messages,
+            max_tokens: outputCap(normalizedText),
+            temperature: 0.3,
+            top_p: 0.8,
+            stream: false,
+          }),
+        });
+        if (!response.ok) {
+          const errorText = await response.text();
+          throw new Error(`DeepSeek API error: ${response.status} ${errorText}`);
+        }
+        const jsonResponse = await response.json();
+        const cleaned = cleanTranslatedText(
+          jsonResponse.choices?.[0]?.message?.content?.trim() || ''
+        );
+        rawTranslated = source === 'ja' && target === 'yue'
+          ? repairObjectRequest(normalizedText, cleaned)
+          : cleaned;
+        if (rawTranslated) provider = 'deepseek';
+      } catch (error) {
+        console.warn('通訳 DeepSeek失敗。Google翻訳へフォールバック:', error);
+      }
     }
 
-    const { translated: rawTranslated, provider } = await firstNonEmpty(labeled);
+    if (!rawTranslated && GOOGLE_API_KEY) {
+      const googleText = await translateWithGoogle(normalizedText, source, target);
+      rawTranslated = source === 'ja' && target === 'yue'
+        ? repairObjectRequest(normalizedText, googleText)
+        : googleText;
+      if (rawTranslated) provider = 'google';
+    }
     const translated = correctInterpreterTranslation(
       normalizedText,
       rawTranslated,
