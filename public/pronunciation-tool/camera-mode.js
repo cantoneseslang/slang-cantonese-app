@@ -70,7 +70,7 @@ function switchToCameraMode() {
   cameraMode = true;
   cameraEl.btnMicMode.classList.remove('active');
   cameraEl.btnCameraMode.classList.add('active');
-  cameraEl.cameraPanel.style.display = 'block';
+  cameraEl.cameraPanel.style.display = 'flex';
   cameraEl.wgraph.style.display = 'none';
   cameraEl.pgraph.style.display = 'none';
   
