@@ -3462,8 +3462,8 @@ function findSignalEnergyValleyTime(signal, tStart, tEnd) {
     return null;
   }
   const hop = Math.max(1, Math.floor(SRATE * 0.01));
-  const loTime = tStart + (tEnd - tStart) * 0.25;
-  const hiTime = tStart + (tEnd - tStart) * 0.75;
+  const loTime = tStart + (tEnd - tStart) * 0.33;
+  const hiTime = tStart + (tEnd - tStart) * 0.67;
   const loBin = Math.max(0, Math.floor((loTime * SRATE) / hop));
   const hiBin = Math.min(Math.floor(signal.length / hop) - 1, Math.ceil((hiTime * SRATE) / hop));
   if (hiBin <= loBin + 1) {
@@ -3513,8 +3513,9 @@ function splitTwoSyllablePoints(points, signal, tones) {
   }
 
   // 1) Clear inter-syllable gap (1+ unvoiced/zero frame >= 0.055s) in middle band
-  const loIdx = Math.max(2, Math.floor(sorted.length * 0.2));
-  const hiIdx = Math.min(sorted.length - 2, Math.ceil(sorted.length * 0.8));
+  const minEdge = sorted.length >= 6 ? 3 : 2;
+  const loIdx = Math.max(minEdge, Math.floor(sorted.length * 0.28));
+  const hiIdx = Math.min(sorted.length - minEdge, Math.ceil(sorted.length * 0.72));
   let bestGap = 0;
   let bestSplitIdx = -1;
   for (let i = loIdx; i <= hiIdx; i += 1) {
@@ -3524,7 +3525,7 @@ function splitTwoSyllablePoints(points, signal, tones) {
       bestSplitIdx = i;
     }
   }
-  if (bestGap >= 0.055 && bestSplitIdx >= 2 && sorted.length - bestSplitIdx >= 2) {
+  if (bestGap >= 0.055 && bestSplitIdx >= minEdge && sorted.length - bestSplitIdx >= minEdge) {
     return { s1: sorted.slice(0, bestSplitIdx), s2: sorted.slice(bestSplitIdx) };
   }
 
@@ -3533,7 +3534,8 @@ function splitTwoSyllablePoints(points, signal, tones) {
   if (valleyTime != null) {
     const v1 = sorted.filter((p) => timeOf(p) <= valleyTime);
     const v2 = sorted.filter((p) => timeOf(p) > valleyTime);
-    if (v1.length >= 2 && v2.length >= 2) {
+    const vRatio = v1.length / sorted.length;
+    if (v1.length >= minEdge && v2.length >= minEdge && vRatio >= 0.33 && vRatio <= 0.67) {
       return { s1: v1, s2: v2 };
     }
   }
@@ -3569,6 +3571,14 @@ function splitTwoSyllablePoints(points, signal, tones) {
         }
         if (d2 && shapeFit(e2, d2) === "match") {
           score += 2.2;
+        }
+        if (e1 === "level" && f1.length >= 3) {
+          const headCount = Math.max(2, Math.floor(f1.length * 0.65));
+          const medHead1 = median(f1.slice(0, headCount));
+          const endDropSt = Math.abs(freqSemitone(f1[f1.length - 1]) - freqSemitone(medHead1));
+          if (endDropSt > 1.2) {
+            score -= (endDropSt - 1.2) * 1.4;
+          }
         }
         // Bonus when syllable 1 rising ends near local peak before syllable 2 dips
         if ((e1 === "rising" || e1 === "dip-rise") && sorted[k].freq < sorted[k - 1].freq) {
@@ -3742,12 +3752,13 @@ function yellowCurveStart(canvas, mapY) {
     const wins = twoSyllableWindows(span);
     const split = splitTwoSyllablePoints(yellow, fsignal, tones);
     if (wins && split && split.s1.length >= 2) {
-      const mapped = mapYellowVoicedOntoRed(split.s1, wins.w1);
+      const c1 = cleanSyllableSegmentPoints(split.s1, tones[0], "first", tones[1]);
+      const mapped = mapYellowVoicedOntoRed(c1, wins.w1);
       const pts = mapped.map((p) => ({
         x: timeToFrameX(p.time, span, canvas.width),
         freq: p.freq
       }));
-      const obs = syllableObservedFreqs(pts);
+      const obs = syllableObservedFreqs(pts, { tone: tones[0] });
       return obs.length ? { x: pts[0].x, y: mapY(obs[0]) } : null;
     }
   }
@@ -5832,7 +5843,73 @@ function drawToneStyledContour(ctx, canvas, mapY, filteredPoints, jyutping, colo
   ctx.restore();
 }
 
-function syllableObservedFreqs(points) {
+function cantoneseToneBoundaryLevel(tone, edge) {
+  if (tone === 1) return 5;
+  if (tone === 2) return edge === "end" ? 5 : 3;
+  if (tone === 3) return 3;
+  if (tone === 4) return edge === "end" ? 1 : 2;
+  if (tone === 5) return edge === "end" ? 3 : 2;
+  if (tone === 6) return 2;
+  return 3;
+}
+
+function cleanSyllableSegmentPoints(segPts, tone, role, otherTone) {
+  if (!segPts || segPts.length < 5 || tone == null || otherTone == null || tone === otherTone) {
+    return segPts;
+  }
+  if (!voiceConfirmMode && currentLanguage === "mandarin") {
+    return segPts;
+  }
+  const pts = segPts.filter((p) => p && p.freq > 0);
+  if (pts.length < 5) {
+    return segPts;
+  }
+  const boundaryStep = role === "first"
+    ? cantoneseToneBoundaryLevel(otherTone, "start") - cantoneseToneBoundaryLevel(tone, "end")
+    : cantoneseToneBoundaryLevel(otherTone, "end") - cantoneseToneBoundaryLevel(tone, "start");
+  if (!boundaryStep) {
+    return pts;
+  }
+  const dir = Math.sign(boundaryStep);
+  const out = pts.slice();
+  if (role === "first") {
+    let trimmed = 0;
+    while (out.length > 3 && trimmed < 2) {
+      const body = out.slice(0, out.length - 1);
+      const refFreq = tone === 1 || tone === 3 || tone === 6
+        ? median(body.slice(0, Math.max(2, body.length - 1)).map((p) => p.freq))
+        : body[body.length - 1].freq;
+      const diffSt = freqSemitone(out[out.length - 1].freq) - freqSemitone(refFreq);
+      const thresh = (tone === 1 || tone === 3 || tone === 6) ? 1.6 : 1.8;
+      if (diffSt * dir > thresh) {
+        out.pop();
+        trimmed += 1;
+      } else {
+        break;
+      }
+    }
+    return out;
+  }
+  let trimmed = 0;
+  while (out.length > 3 && trimmed < 2) {
+    const body = out.slice(1);
+    const earlySlice = (tone === 2 || tone === 5 || tone === 4)
+      ? body.slice(0, Math.min(3, body.length))
+      : body;
+    const refFreq = median(earlySlice.map((p) => p.freq));
+    const diffSt = freqSemitone(out[0].freq) - freqSemitone(refFreq);
+    const thresh = (tone === 2 || tone === 5 || tone === 4) ? 1.8 : 1.6;
+    if (diffSt * dir > thresh) {
+      out.shift();
+      trimmed += 1;
+    } else {
+      break;
+    }
+  }
+  return out;
+}
+
+function syllableObservedFreqs(points, options) {
   const src = (points || []).filter((p) => p && p.freq > 0);
   if (src.length < 2) {
     return src.map((p) => p.freq);
@@ -5843,6 +5920,19 @@ function syllableObservedFreqs(points) {
     : foldOctaveErrors(trimYellowPitchContour(src));
   const thirds = contourThirdMedians(clean.map((p) => p.freq));
   const slopeSt = thirds ? Math.abs(freqSemitone(thirds.end) - freqSemitone(thirds.start)) : 0;
+  const optTone = options && options.tone;
+  if (!isMan && optTone >= 1 && optTone <= 6) {
+    if (optTone === 1 || optTone === 3 || optTone === 6) {
+      if (slopeSt <= 1.8) {
+        const avg = coreAverageFreq(clean) || median(clean.map((p) => p.freq));
+        return clean.map(() => avg);
+      }
+      return clean.map((p) => fallingFreqAt(clean, pointAxis(p)));
+    }
+    if (optTone === 4) {
+      return clean.map((p) => fallingFreqAt(clean, pointAxis(p)));
+    }
+  }
   if (clean.length >= 4) {
     return (isMan ? src : clean).map((p) => fitLogQuadraticFreqAt(clean, pointAxis(p)));
   }
@@ -5871,16 +5961,17 @@ function drawRecordingPitch(ctx, canvas, mapY) {
     if (!wins) {
       return;
     }
-    const drawHalf = (segPts, win) => {
-      if (!segPts || segPts.length < 2) {
+    const drawHalf = (segPts, win, tone, role, otherTone) => {
+      const cleanedSeg = cleanSyllableSegmentPoints(segPts, tone, role, otherTone);
+      if (!cleanedSeg || cleanedSeg.length < 2) {
         return null;
       }
-      const mapped = mapYellowVoicedOntoRed(segPts, win);
+      const mapped = mapYellowVoicedOntoRed(cleanedSeg, win);
       const drawPts = mapped.map((p) => ({
         x: timeToFrameX(p.time, sharedSpan, canvas.width),
         freq: p.freq
       }));
-      const obsFreqs = syllableObservedFreqs(drawPts);
+      const obsFreqs = syllableObservedFreqs(drawPts, { tone });
       const linePts = [];
       for (let i = 0; i < drawPts.length && i < obsFreqs.length; i += 1) {
         if (obsFreqs[i] > 0) {
@@ -5909,8 +6000,8 @@ function drawRecordingPitch(ctx, canvas, mapY) {
       return { start: linePts[0], end: linePts[linePts.length - 1] };
     };
     if (split) {
-      const r1 = drawHalf(split.s1, wins.w1);
-      const r2 = drawHalf(split.s2, wins.w2);
+      const r1 = drawHalf(split.s1, wins.w1, tones[0], "first", tones[1]);
+      const r2 = drawHalf(split.s2, wins.w2, tones[1], "second", tones[0]);
       if (r1 && r2) {
         ctx.save();
         ctx.setLineDash([5, 5]);
@@ -6280,17 +6371,21 @@ function updateAutoVoiceFromRecording(yellowFreqs, tone, recordedPoints) {
   }
   const isMan = currentLanguage === "mandarin";
   let impliedMid = 0;
+  let twoSylDisagree = false;
   if (Array.isArray(tone) && tone.length >= 2) {
     const split = recordedPoints && recordedPoints.length >= 4
       ? splitTwoSyllablePoints(recordedPoints, fsignal, tone)
       : null;
     if (split && split.s1.length >= 4 && split.s2.length >= 4) {
-      const m1 = median(split.s1.map((p) => p.freq).filter((f) => f > 0));
-      const m2 = settledSyllableFreq(split.s2, tone[0], tone[1]);
+      const c1 = cleanSyllableSegmentPoints(split.s1, tone[0], "first", tone[1]);
+      const c2 = cleanSyllableSegmentPoints(split.s2, tone[1], "second", tone[0]);
+      const m1 = median(c1.map((p) => p.freq).filter((f) => f > 0));
+      const m2 = settledSyllableFreq(c2, tone[0], tone[1]);
       const opt1 = isMan && tone[0] === 3 ? { halfThird: true } : undefined;
       const imp1 = m1 / Math.pow(2, toneOffsetFromSi3(tone[0], opt1) / 12);
       const imp2 = m2 / Math.pow(2, toneOffsetFromSi3(tone[1]) / 12);
       impliedMid = Math.sqrt(imp1 * imp2);
+      twoSylDisagree = Math.abs(freqSemitone(imp1) - freqSemitone(imp2)) > 3.8;
     } else {
       return { updated: false, isFirstSeed: false, midHz: loadAutoVoiceProfile().midHz };
     }
@@ -6321,6 +6416,9 @@ function updateAutoVoiceFromRecording(yellowFreqs, tone, recordedPoints) {
   }
   const jumpSt = Math.abs(freqSemitone(impliedMid) - freqSemitone(profile.midHz));
   if (jumpSt >= 4.5) {
+    if (twoSylDisagree) {
+      return { updated: false, isFirstSeed: false, midHz: profile.midHz };
+    }
     profile.samples = [impliedMid];
     profile.midHz = impliedMid;
     saveAutoVoiceProfile(profile);
@@ -6674,14 +6772,16 @@ function compareTwoSyllableContours(yellowPoints, tones, word, signal) {
     };
   }
   const scale = autoCalibrationScale();
-  const y1 = syllableObservedFreqs(split.s1.map((p, i) => ({ x: i, freq: p.freq }))).filter((f) => f > 0);
-  let y2 = syllableObservedFreqs(split.s2.map((p, i) => ({ x: i, freq: p.freq }))).filter((f) => f > 0);
+  const c1Pts = cleanSyllableSegmentPoints(split.s1, tones[0], "first", tones[1]);
+  const c2Pts = cleanSyllableSegmentPoints(split.s2, tones[1], "second", tones[0]);
+  const y1 = syllableObservedFreqs(c1Pts.map((p, i) => ({ x: i, freq: p.freq })), { tone: tones[0] }).filter((f) => f > 0);
+  let y2 = syllableObservedFreqs(c2Pts.map((p, i) => ({ x: i, freq: p.freq })), { tone: tones[1] }).filter((f) => f > 0);
   const r1 = canonicalToneFreqSeries(tones[0], scale);
   const r2 = canonicalToneFreqSeries(tones[1], scale);
-  const res1 = compareToneContours(y1.length >= 2 ? y1 : split.s1.map((p) => p.freq), r1, tones[0], { connected: true });
-  const y2ForEval = y2.length >= 2 ? y2 : split.s2.map((p) => p.freq);
-  const rawS2Settled = settledSyllableFreq(split.s2, tones[0], tones[1]);
-  const fullS2Med = median(split.s2.map((p) => p.freq).filter((f) => f > 0));
+  const res1 = compareToneContours(y1.length >= 2 ? y1 : c1Pts.map((p) => p.freq), r1, tones[0], { connected: true });
+  const y2ForEval = y2.length >= 2 ? y2 : c2Pts.map((p) => p.freq);
+  const rawS2Settled = settledSyllableFreq(c2Pts, tones[0], tones[1]);
+  const fullS2Med = median(c2Pts.map((p) => p.freq).filter((f) => f > 0));
   const res2Raw = compareToneContours(y2ForEval, r2, tones[1], { connected: true });
   let res2 = res2Raw;
   if (res2Raw && rawS2Settled > 0 && fullS2Med > 0 && syllableBoundaryDiff(tones[0], tones[1]) >= 2.8) {
