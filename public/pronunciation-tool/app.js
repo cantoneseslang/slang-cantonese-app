@@ -1042,6 +1042,39 @@ function confirmPackedMapY(mapY) {
   return mapY;
 }
 
+function getMobilePackedToneRange() {
+  const scale = autoCalibrationScale();
+  if (currentLanguage === "mandarin" && typeof canonicalMandarinLevels === "function") {
+    const lv = canonicalMandarinLevels();
+    const lo = Math.max(60, lv.L1 * scale * 0.93);
+    const hi = Math.min(450, Math.max(lo + 30, lv.L5 * scale * 1.07));
+    return { min: lo, max: hi };
+  }
+  if (currentLanguage !== "mandarin" && typeof canonicalCantoneseLevels === "function") {
+    const lv = canonicalCantoneseLevels();
+    const lo = Math.max(60, lv.L1 * scale * 0.93);
+    const hi = Math.min(450, Math.max(lo + 25, lv.L5 * scale * 1.06));
+    return { min: lo, max: hi };
+  }
+  return null;
+}
+
+function mobilePackedToneMapY(canvasHeight, range, fallbackMapY) {
+  if (!range || !(canvasHeight > 0)) {
+    return fallbackMapY;
+  }
+  const lo = range.min;
+  const hi = range.max;
+  const span = Math.max(1e-6, hi - lo);
+  const topPad = 0.09;
+  const botPad = 0.09;
+  return (freq) => {
+    const t = (freq - lo) / span;
+    const yNorm = topPad + (1 - t) * (1 - topPad - botPad);
+    return canvasHeight * Math.min(1, Math.max(0, yNorm));
+  };
+}
+
 function linkedMaleMapY(canvasHeight, fallbackMapY) {
   const store = toneContourCache && Object.keys(toneContourCache).length
     ? toneContourCache
@@ -1716,8 +1749,8 @@ function isMobilePitchCanvas(canvasWidth, dpr) {
 function getPitchFrame(canvasWidth) {
   const dpr = window.devicePixelRatio || 1;
   if (isMobilePitchCanvas(canvasWidth, dpr)) {
-    const left = Math.round(canvasWidth * 0.40);
-    const rightNeed = Math.round(80 * dpr);
+    const left = Math.round(canvasWidth * 0.42);
+    const rightNeed = Math.round(74 * dpr);
     const right = Math.max(left + Math.round(80 * dpr), canvasWidth - rightNeed);
     return { left, right, width: Math.max(1, right - left) };
   }
@@ -3771,7 +3804,7 @@ function redCurveStart(canvas, mapY) {
 function drawCurveStartCaptions(ctx, canvas, mapY) {
   const dpr = window.devicePixelRatio || 1;
   const mobileCanvas = isMobilePitchCanvas(canvas.width, dpr);
-  const fontPx = Math.round((mobileCanvas ? 12 : 38) * dpr);
+  const fontPx = Math.round((mobileCanvas ? 11 : 38) * dpr);
   const captions = [];
   const redStart = (practiceMode && !(testMode.active && !ffx.length)) ? redCurveStart(canvas, mapY) : null;
   const yellowStart = yellowCurveStart(canvas, mapY);
@@ -3785,10 +3818,19 @@ function drawCurveStartCaptions(ctx, canvas, mapY) {
     hideCaptionPlayButtons();
     return;
   }
+  if (mobileCanvas) {
+    const frame = getPitchFrame(canvas.width);
+    const anchorX = frame.left + Math.round(4 * dpr);
+    const offset = Math.round(15 * dpr);
+    captions.forEach((item) => {
+      item.x = anchorX;
+      item.y = item.y < canvas.height * 0.55 ? item.y + offset : item.y - offset;
+    });
+  }
   captions.sort((a, b) => a.y - b.y);
-  const gap = fontPx * 1.15;
-  const minY = fontPx * 0.55;
-  const maxY = canvas.height - fontPx * 0.55;
+  const gap = fontPx * (mobileCanvas ? 1.45 : 1.15);
+  const minY = fontPx * (mobileCanvas ? 1.1 : 0.55);
+  const maxY = canvas.height - fontPx * (mobileCanvas ? 1.1 : 0.55);
   captions.forEach((item) => {
     item.y = Math.min(maxY, Math.max(minY, item.y));
   });
@@ -3797,24 +3839,43 @@ function drawCurveStartCaptions(ctx, canvas, mapY) {
       captions[i].y = Math.min(maxY, captions[i - 1].y + gap);
     }
   }
-  const pad = Math.round(14 * dpr);
+  const pad = Math.round((mobileCanvas ? 0 : 14) * dpr);
   const asButtons = userRecordingReady && practiceMode && !testMode.active;
   if (asButtons) {
     const mine = captions.find((item) => item.text === "あなたの発音");
     const ref = captions.find((item) => item.text === "基準の発音");
-    placeCaptionPlayButton("btnPlayMine", mine, pad, dpr);
-    placeCaptionPlayButton("btnPlayRef", ref, pad, dpr);
+    placeCaptionPlayButton("btnPlayMine", mine, pad, dpr, mobileCanvas);
+    placeCaptionPlayButton("btnPlayRef", ref, pad, dpr, mobileCanvas);
     return;
   }
   hideCaptionPlayButtons();
   ctx.save();
   ctx.font = `700 ${fontPx}px "M PLUS Rounded 1c", "Chiron GoRound TC", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif`;
-  ctx.fillStyle = "rgba(28, 36, 48, 0.45)";
-  ctx.textAlign = "right";
   ctx.textBaseline = "middle";
-  captions.forEach((item) => {
-    ctx.fillText(item.text, item.x - pad, item.y);
-  });
+  if (mobileCanvas) {
+    ctx.textAlign = "left";
+    captions.forEach((item) => {
+      const w = ctx.measureText(item.text).width;
+      const pillPadX = Math.round(5 * dpr);
+      const pillH = Math.round(fontPx * 1.45);
+      ctx.fillStyle = "rgba(255, 255, 255, 0.86)";
+      if (typeof ctx.roundRect === "function") {
+        ctx.beginPath();
+        ctx.roundRect(item.x - Math.round(2 * dpr), item.y - pillH * 0.5, w + pillPadX * 2, pillH, Math.round(5 * dpr));
+        ctx.fill();
+      } else {
+        ctx.fillRect(item.x - Math.round(2 * dpr), item.y - pillH * 0.5, w + pillPadX * 2, pillH);
+      }
+      ctx.fillStyle = "rgba(28, 36, 48, 0.62)";
+      ctx.fillText(item.text, item.x + pillPadX - Math.round(2 * dpr), item.y);
+    });
+  } else {
+    ctx.fillStyle = "rgba(28, 36, 48, 0.45)";
+    ctx.textAlign = "right";
+    captions.forEach((item) => {
+      ctx.fillText(item.text, item.x - pad, item.y);
+    });
+  }
   ctx.restore();
 }
 
@@ -3827,7 +3888,7 @@ function hideCaptionPlayButtons() {
   });
 }
 
-function placeCaptionPlayButton(id, item, pad, dpr) {
+function placeCaptionPlayButton(id, item, pad, dpr, mobileAlignLeft) {
   const btn = document.getElementById(id);
   if (!btn) {
     return;
@@ -3837,7 +3898,7 @@ function placeCaptionPlayButton(id, item, pad, dpr) {
     return;
   }
   btn.hidden = false;
-  btn.style.left = `${(item.x - pad) / dpr}px`;
+  btn.style.left = `${(mobileAlignLeft ? item.x : (item.x - pad)) / dpr}px`;
   btn.style.top = `${item.y / dpr}px`;
 }
 
@@ -4253,38 +4314,51 @@ function drawPitch() {
     const clamped = Math.min(1, Math.max(0, normalized));
     return canvas.height * (1 - clamped);
   };
+  const dpr = window.devicePixelRatio || 1;
+  const mobileCanvas = isMobilePitchCanvas(canvas.width, dpr);
+  const mobileRange = (mobileCanvas && !voiceConfirmMode) ? getMobilePackedToneRange() : null;
   const mapY = (voiceConfirmMode && currentLanguage !== "mandarin" && typeof frozenCantoneseConfirmMapY === "function")
     ? (frozenCantoneseConfirmMapY(canvas.height, practiceGender) || defaultMapY)
-    : confirmPackedMapY(currentLanguage === "mandarin"
-      ? mandarinPackedMapY(canvas.height, defaultMapY)
-      : linkedMaleMapY(canvas.height, defaultMapY));
+    : (mobileRange
+      ? mobilePackedToneMapY(canvas.height, mobileRange, defaultMapY)
+      : confirmPackedMapY(currentLanguage === "mandarin"
+        ? mandarinPackedMapY(canvas.height, defaultMapY)
+        : linkedMaleMapY(canvas.height, defaultMapY)));
 
-  const tickStep = maxFreq - minFreq > 160 ? 20 : 10;
+  const tickLo = mobileRange ? mobileRange.min : minFreq;
+  const tickHi = mobileRange ? mobileRange.max : maxFreq;
+  const tickStep = tickHi - tickLo > 160 ? 20 : 10;
   const ticks = [];
-  const tickStart = Math.max(60, Math.ceil(minFreq / tickStep) * tickStep);
-  for (let tick = tickStart; tick <= maxFreq; tick += tickStep) {
+  const tickStart = Math.max(60, Math.ceil(tickLo / tickStep) * tickStep);
+  for (let tick = tickStart; tick <= tickHi; tick += tickStep) {
     if (tick >= 60) {
+      if (mobileRange && (tick <= tickLo + 1.5 || tick >= tickHi - 1.5)) {
+        continue;
+      }
       ticks.push(tick);
     }
   }
-  if (currentLanguage === "mandarin" && practiceGender !== "male" && maxFreq >= 290 && ticks.indexOf(290) < 0) {
+  if (currentLanguage === "mandarin" && practiceGender !== "male" && tickHi >= 290 && tickLo <= 290 && ticks.indexOf(290) < 0) {
     ticks.push(290);
     ticks.sort((a, b) => a - b);
   }
 
   ctx.strokeStyle = getThemeCssColors().plotGrid;
   ctx.fillStyle = "#8A96A3";
-  ctx.font = "12px Georgia";
+  ctx.font = mobileCanvas ? `${Math.round(9 * dpr)}px Georgia` : "12px Georgia";
   ctx.textAlign = "end";
   ctx.textBaseline = "bottom";
 
   ticks.forEach((tick) => {
     const y = mapY(tick);
+    if (mobileCanvas && (y < Math.round(14 * dpr) || y > canvas.height - Math.round(8 * dpr))) {
+      return;
+    }
     ctx.beginPath();
     ctx.moveTo(0, y);
     ctx.lineTo(canvas.width - 1, y);
     ctx.stroke();
-    ctx.fillText(String(tick), canvas.width - 3, Math.max(12, y - 2));
+    ctx.fillText(String(tick), canvas.width - Math.round(3 * (mobileCanvas ? dpr : 1)), Math.max(12, y - 2));
   });
 
   drawToneTargetBands(ctx, canvas, mapY);
@@ -4430,7 +4504,7 @@ function drawToneLabelsWithDegree(ctx, labels, fontPx, canvas, dpr, isMandarin) 
   const family = '"M PLUS Rounded 1c", "Chiron GoRound TC", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif';
   const mobileCanvas = isMobilePitchCanvas(canvas.width, dpr);
   const degPx = Math.round((mobileCanvas ? 11 : 22) * dpr);
-  const degX = canvas.width - Math.round((mobileCanvas ? 18 : 34) * dpr);
+  const degX = canvas.width - Math.round((mobileCanvas ? 14 : 34) * dpr);
   ctx.font = `700 ${fontPx}px ${family}`;
   ctx.textBaseline = "middle";
   unstackToneLabels(labels, fontPx, canvas.height, dpr);
@@ -4506,7 +4580,7 @@ function drawToneTargetBands(ctx, canvas, mapY) {
     ctx.stroke();
     ctx.restore();
 
-    const subPx = Math.round(15 * dpr);
+    const subPx = Math.round((mobileCanvas ? 11 : 15) * dpr);
     ctx.save();
     ctx.font = `700 ${subPx}px "M PLUS Rounded 1c", "Chiron GoRound TC", "Hiragino Maru Gothic ProN", sans-serif`;
     ctx.fillStyle = "rgba(100, 116, 139, 0.85)";
@@ -7072,7 +7146,7 @@ function drawPitchAdvice(ctx, canvas, mapY) {
   const titleH = titlePx * 1.35;
   const totalH = boxPad * 2 + titleLines.length * titleH + (bodyLines.length ? Math.round(10 * dpr) + bodyLines.length * lineH : 0);
   const blockH = btnH + btnGap + totalH;
-  const blockTop = Math.max((mobileCanvas ? 10 : 38) * dpr, (canvas.height - blockH) * 0.42);
+  const blockTop = Math.max((mobileCanvas ? 24 : 38) * dpr, (canvas.height - blockH) * 0.44);
   const boxTop = blockTop + btnH + btnGap;
   const boxW = availW;
   placeRecCentered(pad + boxW * 0.5, blockTop);
