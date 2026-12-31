@@ -1704,8 +1704,18 @@ function getPitchOnset() {
   return getPitchLayout().onset;
 }
 
+function isMobilePitchCanvas(canvasWidth, dpr) {
+  return canvasWidth < Math.round(700 * (dpr || 1));
+}
+
 function getPitchFrame(canvasWidth) {
   const dpr = window.devicePixelRatio || 1;
+  if (isMobilePitchCanvas(canvasWidth, dpr)) {
+    const left = Math.round(canvasWidth * 0.40);
+    const rightNeed = Math.round(80 * dpr);
+    const right = Math.max(left + Math.round(80 * dpr), canvasWidth - rightNeed);
+    return { left, right, width: Math.max(1, right - left) };
+  }
   const toneFont = Math.round(38 * dpr);
   const captionW = toneFont * 7.2;
   const minCardW = Math.round(280 * dpr);
@@ -3755,7 +3765,8 @@ function redCurveStart(canvas, mapY) {
 
 function drawCurveStartCaptions(ctx, canvas, mapY) {
   const dpr = window.devicePixelRatio || 1;
-  const fontPx = Math.round(38 * dpr);
+  const mobileCanvas = isMobilePitchCanvas(canvas.width, dpr);
+  const fontPx = Math.round((mobileCanvas ? 12 : 38) * dpr);
   const captions = [];
   const redStart = (practiceMode && !(testMode.active && !ffx.length)) ? redCurveStart(canvas, mapY) : null;
   const yellowStart = yellowCurveStart(canvas, mapY);
@@ -4328,7 +4339,7 @@ function unstackToneLabels(labels, fontPx, canvasHeight, dpr) {
     return;
   }
   const stack = { 1: 0, 2: 1, 3: 2, 5: 3, 6: 4, 4: 5, 0: 6 };
-  const minGap = fontPx + Math.round(8 * dpr);
+  const minGap = fontPx + Math.round((canvasHeight < Math.round(320 * dpr) ? 4 : 8) * dpr);
   const minY = fontPx * 0.55;
   const maxY = canvasHeight - fontPx * 0.55;
   labels.sort((a, b) => a.y - b.y || (stack[a.tone] ?? a.tone) - (stack[b.tone] ?? b.tone));
@@ -4382,8 +4393,9 @@ function toneDegreeLabelText(tone, isMandarin) {
 
 function drawToneLabelsWithDegree(ctx, labels, fontPx, canvas, dpr, isMandarin) {
   const family = '"M PLUS Rounded 1c", "Chiron GoRound TC", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif';
-  const degPx = Math.round(22 * dpr);
-  const degX = canvas.width - Math.round(34 * dpr);
+  const mobileCanvas = isMobilePitchCanvas(canvas.width, dpr);
+  const degPx = Math.round((mobileCanvas ? 11 : 22) * dpr);
+  const degX = canvas.width - Math.round((mobileCanvas ? 18 : 34) * dpr);
   ctx.font = `700 ${fontPx}px ${family}`;
   ctx.textBaseline = "middle";
   unstackToneLabels(labels, fontPx, canvas.height, dpr);
@@ -4427,7 +4439,8 @@ function drawToneTargetBands(ctx, canvas, mapY) {
     ? toneWords.map((w) => wordToneKey(w))
     : ["si1", "si2", "si3", "si4", "si5", "si6"];
   const dpr = window.devicePixelRatio || 1;
-  const fontPx = Math.round(38 * dpr);
+  const mobileCanvas = isMobilePitchCanvas(canvas.width, dpr);
+  const fontPx = Math.round((mobileCanvas ? 15 : 38) * dpr);
   const bandHalf = Math.max(8, Math.round(canvas.height * TONE_BAND_HALF_RATIO));
   const labels = [];
 
@@ -6914,17 +6927,18 @@ function drawPitchAdvice(ctx, canvas, mapY) {
     return;
   }
   const dpr = window.devicePixelRatio || 1;
+  const mobileCanvas = isMobilePitchCanvas(canvas.width, dpr);
   const frame = getPitchFrame(canvas.width);
   const gutter = frame.left;
-  const pad = Math.round(16 * dpr);
-  const captionFont = Math.round(38 * dpr);
+  const pad = Math.round((mobileCanvas ? 8 : 16) * dpr);
+  const captionFont = Math.round((mobileCanvas ? 12 : 38) * dpr);
   ctx.save();
   const family = '"M PLUS Rounded 1c", "Chiron GoRound TC", "Hiragino Maru Gothic ProN", "PingFang HK", "PingFang TC", sans-serif';
   ctx.font = `700 ${captionFont}px ${family}`;
-  const captionW = Math.max(ctx.measureText("あなたの発音").width, ctx.measureText("基準の発音").width);
-  const adviceRight = gutter - captionW - Math.round(28 * dpr);
+  const captionW = mobileCanvas ? 0 : Math.max(ctx.measureText("あなたの発音").width, ctx.measureText("基準の発音").width);
+  const adviceRight = gutter - captionW - Math.round((mobileCanvas ? 8 : 28) * dpr);
   const availW = adviceRight - pad;
-  if (availW < Math.round(120 * dpr)) {
+  if (availW < Math.round((mobileCanvas ? 80 : 120) * dpr)) {
     ctx.restore();
     return;
   }
@@ -6934,24 +6948,24 @@ function drawPitchAdvice(ctx, canvas, mapY) {
       return;
     }
     el.rec.style.left = `${Math.round(centerXCanvas / dpr)}px`;
-    el.rec.style.top = `${Math.max(38, Math.round(topCanvas / dpr))}px`;
+    el.rec.style.top = `${Math.max(mobileCanvas ? 10 : 38, Math.round(topCanvas / dpr))}px`;
     el.rec.style.transform = "translateX(-50%)";
   };
 
-  const compact = availW < Math.round(260 * dpr);
-  const titlePx = Math.round((compact ? 24 : 34) * dpr);
-  const fontPx = Math.round((compact ? 18 : 24) * dpr);
-  const lineH = fontPx * 1.46;
-  const boxPad = Math.round((compact ? 14 : 22) * dpr);
+  const compact = mobileCanvas || availW < Math.round(260 * dpr);
+  const titlePx = Math.round((mobileCanvas ? 13 : (compact ? 24 : 34)) * dpr);
+  const fontPx = Math.round((mobileCanvas ? 11 : (compact ? 18 : 24)) * dpr);
+  const lineH = fontPx * (mobileCanvas ? 1.35 : 1.46);
+  const boxPad = Math.round((mobileCanvas ? 8 : (compact ? 14 : 22)) * dpr);
   const maxW = availW - boxPad * 2;
 
-  const btnH = (el.rec && el.rec.offsetHeight ? el.rec.offsetHeight : 70) * dpr;
-  const btnGap = Math.round(14 * dpr);
+  const btnH = (el.rec && el.rec.offsetHeight ? el.rec.offsetHeight : (mobileCanvas ? 42 : 70)) * dpr;
+  const btnGap = Math.round((mobileCanvas ? 8 : 14) * dpr);
   const word = referenceDrawWord || currentPracticeWord;
   const result = currentPitchAdviceResult();
   if (!result && !(word && (!ffx || !ffx.length)) && !(testMode.active && testMode.finished)) {
     const estTotalH = boxPad * 2 + titlePx * 1.35 + Math.round(10 * dpr) + lineH * 2;
-    const estTop = Math.max(38 * dpr, (canvas.height - (btnH + btnGap + estTotalH)) * 0.42);
+    const estTop = Math.max((mobileCanvas ? 10 : 38) * dpr, (canvas.height - (btnH + btnGap + estTotalH)) * 0.42);
     placeRecCentered(pad + availW * 0.5, estTop);
     ctx.restore();
     return;
@@ -7018,7 +7032,7 @@ function drawPitchAdvice(ctx, canvas, mapY) {
   const titleH = titlePx * 1.35;
   const totalH = boxPad * 2 + titleLines.length * titleH + (bodyLines.length ? Math.round(10 * dpr) + bodyLines.length * lineH : 0);
   const blockH = btnH + btnGap + totalH;
-  const blockTop = Math.max(38 * dpr, (canvas.height - blockH) * 0.42);
+  const blockTop = Math.max((mobileCanvas ? 10 : 38) * dpr, (canvas.height - blockH) * 0.42);
   const boxTop = blockTop + btnH + btnGap;
   const boxW = availW;
   placeRecCentered(pad + boxW * 0.5, blockTop);
