@@ -83,6 +83,9 @@ let ENT = -35;
 let SRATE = 48000;
 
 let context;
+let playbackCtx = null;
+let micUsedSincePlayback = false;
+let playActiveCtx = null;
 let recording = false;
 let recAutoStopTimer = null;
 let userRecordingReady = false;
@@ -3194,11 +3197,13 @@ function startPlayback(at = 0) {
     return;
   }
   stopPlayback();
-  playNode = context.createBufferSource();
+  const outCtx = preparePlaybackAudioFromGesture() || context;
+  playActiveCtx = outCtx;
+  playNode = outCtx.createBufferSource();
   playNode.buffer = audioBuf;
-  playNode.connect(context.destination);
+  playNode.connect(outCtx.destination);
   playAt = Math.max(0, Math.min(at, audioBuf.duration));
-  playStart = context.currentTime;
+  playStart = outCtx.currentTime;
   playing = true;
   playNode.start(0, playAt);
   if (el.play) {
@@ -3208,6 +3213,7 @@ function startPlayback(at = 0) {
   updatePlaybackMarker();
   playNode.onended = () => {
     playing = false;
+    playActiveCtx = null;
     playMarkerTime = null;
     if (playMarkerRAF) {
       cancelAnimationFrame(playMarkerRAF);
@@ -3911,8 +3917,47 @@ function placeCaptionPlayButton(id, item, pad, dpr, mobileAlignLeft) {
   btn.style.top = `${item.y / dpr}px`;
 }
 
+function getPlaybackAudioContext(options) {
+  const forceFresh = Boolean(options && options.forceFresh);
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) {
+    return null;
+  }
+  if ((forceFresh || micUsedSincePlayback) && playbackCtx) {
+    try {
+      playbackCtx.close();
+    } catch (err) {
+      /* noop */
+    }
+    playbackCtx = null;
+    micUsedSincePlayback = false;
+  }
+  if (!playbackCtx || playbackCtx.state === "closed") {
+    playbackCtx = new Ctx();
+    micUsedSincePlayback = false;
+  }
+  return playbackCtx;
+}
+
+function preparePlaybackAudioFromGesture() {
+  forcePlaybackAudioSession();
+  const pCtx = getPlaybackAudioContext();
+  if (pCtx && pCtx.state !== "running" && typeof pCtx.resume === "function") {
+    try {
+      const res = pCtx.resume();
+      if (res && typeof res.catch === "function") {
+        res.catch(() => {});
+      }
+    } catch (err) {
+      /* noop */
+    }
+  }
+  return pCtx;
+}
+
 function playMyPronunciation() {
   stopPracticeAudio();
+  preparePlaybackAudioFromGesture();
   startPlayback(0);
 }
 
@@ -3944,6 +3989,10 @@ function decodeWithAudioContext(audioCtx, bytes) {
 
 // 単語カード再生用（判定音とは無関係）
 function decodeAudioBufferData(bytes) {
+  const pCtx = getPlaybackAudioContext();
+  if (pCtx) {
+    return decodeWithAudioContext(pCtx, bytes);
+  }
   createContext();
   return decodeWithAudioContext(context, bytes);
 }
@@ -4245,6 +4294,7 @@ function playQuizVerdictSfx(verdict) {
 
 function playReferencePronunciation() {
   stopPlayback();
+  preparePlaybackAudioFromGesture();
   const word = currentPracticeWord;
   const playBlob = (blob) => {
     if (!blob) {
@@ -8053,6 +8103,7 @@ async function startRecording(preopenedMicPromise, resumePromise) {
     // #endregion
     log("マイクへのアクセスが許可されました: " + micLabel);
 
+    micUsedSincePlayback = true;
     cstream = stream;
     mic = context.createMediaStreamSource(stream);
     // 2048サンプル(約42ms)で音の始まり・終わりを素早く自動検知する
@@ -8541,7 +8592,8 @@ function updatePlaybackMarker() {
   if (!playing || !audioBuf) {
     return;
   }
-  const elapsed = context.currentTime - playStart;
+  const activeOut = playActiveCtx || context;
+  const elapsed = activeOut.currentTime - playStart;
   playMarkerTime = playAt + elapsed;
   if (playMarkerTime > audioBuf.duration) {
     playMarkerTime = null;
@@ -9240,11 +9292,11 @@ function renderPracticeWords() {
       currentPracticeWord = word;
       yellowSlangSeq += 1;
       stopPracticeAudio();
-      // 他のawaitより先に AudioContext を起こす（後続の再生拒否を防ぐ）
-      createContext();
-      if (context && context.state === "suspended" && context.resume) {
+      // 他のawaitより先に AudioSession="playback" と再生用 AudioContext を起こす
+      const pCtx = preparePlaybackAudioFromGesture();
+      if (pCtx && pCtx.state !== "running" && pCtx.resume) {
         try {
-          await context.resume();
+          await pCtx.resume();
         } catch (err) {
           /* noop */
         }
@@ -9629,32 +9681,43 @@ function stopPracticeAudio() {
 }
 
 async function playBlobViaWebAudio(blob, label) {
-  createContext();
-  if (!context) {
+  forcePlaybackAudioSession();
+  const pCtx = getPlaybackAudioContext();
+  if (!pCtx) {
     return false;
   }
-  if (context.state === "suspended" && context.resume) {
-    await context.resume();
+  if (pCtx.state !== "running" && pCtx.resume) {
+    try {
+      await pCtx.resume();
+    } catch (err) {
+      /* noop */
+    }
   }
   const bytes = await blob.slice().arrayBuffer();
   let buffer = null;
   try {
-    buffer = await decodeAudioBufferData(bytes.slice(0));
+    buffer = await decodeWithAudioContext(pCtx, bytes.slice(0));
   } catch (err) {
     buffer = null;
   }
   stopPracticeAudio();
-  forcePlaybackAudioSession();
+  if (pCtx.state !== "running" && pCtx.resume) {
+    try {
+      await pCtx.resume();
+    } catch (err) {
+      /* noop */
+    }
+  }
   el.status.textContent = `${label}を再生中...`;
 
   let waStarted = false;
-  if (buffer && context.state === "running") {
-    const gain = context.createGain();
+  if (buffer && pCtx.state === "running") {
+    const gain = pCtx.createGain();
     gain.gain.value = 1;
-    const src = context.createBufferSource();
+    const src = pCtx.createBufferSource();
     src.buffer = buffer;
     src.connect(gain);
-    gain.connect(context.destination);
+    gain.connect(pCtx.destination);
     practiceAudioNode = src;
     try {
       const waDone = new Promise((resolve) => {
