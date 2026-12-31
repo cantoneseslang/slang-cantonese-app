@@ -64,9 +64,19 @@ function switchToMicMode() {
   cameraEl.btnMicMode.classList.add('active');
   cameraEl.btnCameraMode.classList.remove('active');
   cameraEl.cameraPanel.style.display = 'none';
-  cameraEl.wgraph.style.display = 'block';
-  cameraEl.pgraph.style.display = 'block';
-  
+  if (cameraEl.wgraph) {
+    cameraEl.wgraph.style.display = '';
+  }
+  if (cameraEl.pgraph) {
+    cameraEl.pgraph.style.display = '';
+  }
+  if (typeof syncWaveformPanel === 'function') {
+    syncWaveformPanel();
+  }
+  if (typeof dographs === 'function') {
+    requestAnimationFrame(() => dographs());
+  }
+
   // カメラを停止
   stopCamera();
 }
