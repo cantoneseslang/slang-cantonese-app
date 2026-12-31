@@ -36,10 +36,12 @@
             <button id="btnCantonese" class="button button-language active" title="広東語"><span class="lang-flag" aria-hidden="true">🇭🇰</span><span class="lang-label">広東語-九声六調</span></button>
             <button id="btnMandarin" class="button button-language" title="北京語"><span class="lang-flag" aria-hidden="true">🇨🇳</span><span class="lang-label">中国語-四声</span></button>
           </div>
+          <!-- 公開版ではカメラモードを一時非公開（ローカル編集フォルダ側で継続調整）
           <div class="mode-toggle" hidden aria-hidden="true">
             <button id="btnMicMode" class="button button-mode active" title="マイクモード">🎤</button>
             <button id="btnCameraMode" class="button button-mode" title="カメラモード" disabled>📹</button>
           </div>
+          -->
           <div class="gender-tabs" style="display: none;">
             <button id="btnVoiceMale" class="gender-tab" type="button">男</button>
             <button id="btnVoiceFemale" class="gender-tab" type="button">女</button>
@@ -165,17 +167,19 @@
       </div>
     </div>
 
+    <!-- 公開版ではカメラモード（MediaPipe / camera-mode.js）を一時非公開
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/control_utils/control_utils.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/drawing_utils/drawing_utils.js" crossorigin="anonymous"></script>
     <script src="https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh/face_mesh.js" crossorigin="anonymous"></script>
+    -->
     
     <script src="lib/filter.js"></script>
     <script src="practiceData.js?v=sak1-fix-01"></script>
     <script src="lib/katakana.js"></script>
     <script src="frozen/tone-heights.js"></script>
     <script src="app.js?v=mobile-mic-03"></script>
-    <script src="camera-mode.js?v=mobile-ui-04"></script>
+    <!-- <script src="camera-mode.js?v=mobile-ui-04"></script> -->
     <script src="frozen/red-contour.js"></script>
     <script src="frozen/guard.js"></script>
     <script src="frozen/tone-heights-guard.js"></script>

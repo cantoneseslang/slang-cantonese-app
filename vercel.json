@@ -1,7 +1,7 @@
 {
   "headers": [
     {
-      "source": "/pronunciation-tool/index.html",
+      "source": "/pronunciation-tool/(.*)",
       "headers": [
         {
           "key": "Cache-Control",

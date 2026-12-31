@@ -98,6 +98,9 @@ function switchToCameraMode() {
 
 // カメラ開始
 async function startCamera() {
+  if (!CAMERA_MODE_PUBLIC_ENABLED) {
+    return;
+  }
   try {
     videoElement = cameraEl.cameraVideo;
     canvasElement = cameraEl.cameraCanvas;
@@ -152,6 +155,9 @@ function stopCamera() {
 
 // MediaPipe Face Meshの初期化
 function initializeMediaPipe() {
+  if (!CAMERA_MODE_PUBLIC_ENABLED) {
+    return;
+  }
   try {
     faceMesh = new FaceMesh({
       locateFile: (file) => {

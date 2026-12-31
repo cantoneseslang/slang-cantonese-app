@@ -76,7 +76,7 @@ export default function PronunciationStartPage() {
 
             <div className="pronunciation-cta-row">
               <a
-                href="/pronunciation-tool/index.html"
+                href="/pronunciation-tool/index.html?v=20261231b"
                 style={{
                   display: "inline-flex",
                   alignItems: "center",
