@@ -779,10 +779,10 @@ function findSignalEnergyRange(signal, options) {
   const sorted = levels.slice().sort((a, b) => a - b);
   const noise = sorted[Math.floor(sorted.length * 0.3)] || 0;
   peak = sorted[Math.min(sorted.length - 1, Math.floor(sorted.length * 0.98))] || peak;
-  const startThresh = Math.max(noise * 1.8, peak * 0.15);
-  const stopThresh = Math.max(noise * 1.4, peak * 0.08);
+  const startThresh = Math.max(noise * (multiSyllable ? 2.0 : 1.8), peak * (multiSyllable ? 0.18 : 0.15));
+  const stopThresh = Math.max(noise * (multiSyllable ? 1.5 : 1.4), peak * (multiSyllable ? 0.12 : 0.08));
 
-  const islands = [];
+  const rawIslands = [];
   let i = 0;
   while (i < levels.length) {
     if (levels[i] < startThresh) {
@@ -794,13 +794,18 @@ function findSignalEnergyRange(signal, options) {
     while (i < levels.length && levels[i] >= stopThresh) {
       i += 1;
     }
-    islands.push({ from, to: i - 1 });
+    rawIslands.push({ from, to: i - 1 });
   }
-  if (!islands.length) {
+  if (!rawIslands.length) {
     return null;
   }
+  const minIslandBins = multiSyllable ? 3 : 1;
+  let islands = rawIslands.filter((seg) => (seg.to - seg.from + 1) >= minIslandBins);
+  if (!islands.length) {
+    islands = rawIslands;
+  }
 
-  const mergeGapBins = multiSyllable ? 35 : 15;
+  const mergeGapBins = multiSyllable ? 32 : 15;
   const merged = [{ from: islands[0].from, to: islands[0].to }];
   for (let k = 1; k < islands.length; k += 1) {
     const prev = merged[merged.length - 1];
@@ -828,8 +833,8 @@ function findSignalEnergyRange(signal, options) {
   let spanFrom = best.from;
   let spanTo = best.to;
   if (multiSyllable && merged.length > 1) {
-    const neighborGap = 50;
-    const minNeighborEnergy = best.energy * 0.22;
+    const neighborGap = 35;
+    const minNeighborEnergy = best.energy * 0.35;
     for (let k = bestIdx - 1; k >= 0; k -= 1) {
       if (spanFrom - merged[k].to <= neighborGap && merged[k].energy >= minNeighborEnergy) {
         spanFrom = merged[k].from;
@@ -5582,7 +5587,7 @@ function smoothPitchPoints(points, options) {
   });
 }
 
-function trimDetachedClusterBursts(cluster) {
+function trimDetachedClusterBursts(cluster, signal) {
   if (!cluster || cluster.length < 6) {
     return cluster;
   }
@@ -5601,6 +5606,20 @@ function trimDetachedClusterBursts(cluster) {
   if (runs.length < 2) {
     return cluster;
   }
+  const runRms = (r) => {
+    if (!signal || !signal.length || !r || !r.length) return null;
+    let sumSq = 0;
+    let cnt = 0;
+    r.forEach((p) => {
+      const s = Math.max(0, Math.floor((timeOf(p) - 0.015) * SRATE));
+      const e = Math.min(signal.length, Math.ceil((timeOf(p) + 0.015) * SRATE));
+      for (let k = s; k < e; k += 1) {
+        sumSq += signal[k] * signal[k];
+        cnt += 1;
+      }
+    });
+    return cnt > 0 ? Math.sqrt(sumSq / cnt) : null;
+  };
   const isNoisyEdgeBurst = (burst, neighbor) => {
     if (!burst || burst.length > 5 || !neighbor || neighbor.length < 4) {
       return false;
@@ -5610,6 +5629,11 @@ function trimDetachedClusterBursts(cluster) {
       : timeOf(neighbor[0]) - timeOf(burst[burst.length - 1]);
     if (gap < 0.06) {
       return false;
+    }
+    const bRms = runRms(burst);
+    const nRms = runRms(neighbor);
+    if (bRms != null && nRms != null && nRms > 0 && bRms < nRms * 0.25) {
+      return true;
     }
     const bFreqs = burst.map((p) => p.freq).sort((a, b) => a - b);
     const bMed = bFreqs[Math.floor(bFreqs.length / 2)];
@@ -5650,7 +5674,7 @@ function pickBestMultiSyllableCluster(points, signal) {
   }
   clusters.push(cur);
   if (clusters.length === 1) {
-    return trimDetachedClusterBursts(clusters[0]);
+    return trimDetachedClusterBursts(clusters[0], signal);
   }
   const scoreCluster = (cl) => {
     const ptsCount = cl.length;
@@ -5682,7 +5706,28 @@ function pickBestMultiSyllableCluster(points, signal) {
       best = clusters[i];
     }
   }
-  return trimDetachedClusterBursts(best);
+  return trimDetachedClusterBursts(best, signal);
+}
+
+function foldTwoSyllableOctaveOutliers(points) {
+  const freqs = (points || []).map((p) => p.freq).filter((f) => f > 0).sort((a, b) => a - b);
+  if (freqs.length < 4) {
+    return points;
+  }
+  const med = freqs[Math.floor(freqs.length / 2)];
+  if (!(med > 0)) {
+    return points;
+  }
+  return points.map((point) => {
+    let freq = point.freq;
+    while (freq > med * 2.25) {
+      freq /= 2;
+    }
+    while (freq > 0 && freq < med / 2.25) {
+      freq *= 2;
+    }
+    return freq === point.freq ? point : Object.assign({}, point, { freq });
+  });
 }
 
 function collectRecordedPitchPoints() {
@@ -5711,9 +5756,25 @@ function collectRecordedPitchPoints() {
   };
   if (isActiveMultiSyllableContext()) {
     const energySpan = findSignalEnergyRange(fsignal, { multiSyllable: true });
-    const clustered = pickBestMultiSyllableCluster(collect(energySpan || null), fsignal);
+    let clustered = pickBestMultiSyllableCluster(collect(energySpan || null), fsignal);
+    if (fsignal && fsignal.length && clustered.length >= 6) {
+      const pointRms = (p) => {
+        const t = p.originalTime != null ? p.originalTime : p.time;
+        const s = Math.max(0, Math.floor((t - 0.015) * SRATE));
+        const e = Math.min(fsignal.length, Math.ceil((t + 0.015) * SRATE));
+        let sumSq = 0;
+        for (let k = s; k < e; k += 1) sumSq += fsignal[k] * fsignal[k];
+        return e > s ? Math.sqrt(sumSq / (e - s)) : 0;
+      };
+      const rmsVals = clustered.map(pointRms);
+      const peakRms = Math.max.apply(null, rmsVals);
+      const strong = clustered.filter((_, idx) => rmsVals[idx] >= peakRms * 0.16);
+      if (strong.length >= 4) {
+        clustered = pickBestMultiSyllableCluster(strong, fsignal);
+      }
+    }
     const raw = smoothPitchPoints(
-      trimYellowPitchContour(clustered),
+      trimYellowPitchContour(foldTwoSyllableOctaveOutliers(clustered)),
       { keepEdges: true }
     );
     if (raw.length < 2) {
@@ -6109,13 +6170,17 @@ function describeContour(freqs) {
   const midSt = freqSemitone(thirds.mid);
   const endSt = freqSemitone(thirds.end);
   const endDelta = endSt - startSt;
-  const sortedFreqs = (freqs || []).filter((freq) => freq > 0).sort((a, b) => a - b);
-  const lowSt = sortedFreqs.length ? freqSemitone(sortedFreqs[Math.floor(sortedFreqs.length * 0.1)]) : midSt;
+  const cleanFreqs = (freqs || []).filter((freq) => freq > 0);
+  const interior = cleanFreqs.length >= 4 ? cleanFreqs.slice(1, -1) : cleanFreqs;
+  const sortedInterior = interior.slice().sort((a, b) => a - b);
+  const lowSt = sortedInterior.length ? freqSemitone(sortedInterior[Math.floor(sortedInterior.length * 0.1)]) : midSt;
+  const tailSt = cleanFreqs.length ? freqSemitone(cleanFreqs[cleanFreqs.length - 1]) : endSt;
   const dip = Math.min(startSt - lowSt, endSt - lowSt);
+  const recoveredDip = dip >= 0.8 && tailSt >= lowSt + 0.35 && endDelta > -2.2;
   const earlyFlat = Math.abs(midSt - startSt) <= 0.85;
   const endDrop = (midSt - endSt) >= Math.max(1.2, Math.abs(midSt - startSt) * 1.8);
   let kind = "level-weak";
-  if (dip >= 0.8) {
+  if (recoveredDip) {
     kind = "dip-rise";
   } else if (endDelta > 1.2) {
     kind = "rising";
