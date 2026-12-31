@@ -1,4 +1,15 @@
 {
+  "headers": [
+    {
+      "source": "/pronunciation-tool/index.html",
+      "headers": [
+        {
+          "key": "Cache-Control",
+          "value": "no-store, no-cache, must-revalidate, max-age=0"
+        }
+      ]
+    }
+  ],
   "crons": [
     {
       "path": "/api/cron/check-subscription-expiration",

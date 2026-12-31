@@ -89,6 +89,10 @@ let userRecordingReady = false;
 let recSession = 0;
 let micErrorTitle = "";
 let micErrorMessage = "";
+let recVoiceStarted = false;
+let recLiveLevel = 0;
+let recLiveRedrawAt = 0;
+let analyzingRecording = false;
 let recCaptured = [];
 let recTotalSamples = 0;
 let recMaxAmplitude = 0;
@@ -365,19 +369,24 @@ function syncRecButtonDisplay() {
   if (!el || !el.rec) {
     return;
   }
-  const showPromptArrow = !recording && !userRecordingReady && !(testMode.active && testMode.running);
+  const busy = Boolean(recording || analyzingRecording);
+  const showPromptArrow = !busy && !userRecordingReady && !(testMode.active && testMode.running);
   el.rec.classList.toggle("is-prompting", showPromptArrow);
   el.rec.classList.toggle("is-test-mode", Boolean(testMode.active));
-  el.rec.classList.toggle("is-recording", Boolean(recording));
+  el.rec.classList.toggle("is-recording", busy);
   if (!testMode.active) {
-    el.rec.textContent = recording ? "録音中" : "録音";
+    if (analyzingRecording) {
+      el.rec.textContent = "判定中";
+      return;
+    }
+    el.rec.textContent = recording ? (recVoiceStarted ? "録音中" : "どうぞ") : "録音";
     return;
   }
   if (!testMode.running) {
     el.rec.textContent = "テスト";
     return;
   }
-  el.rec.textContent = recording ? "録音中" : "テスト";
+  el.rec.textContent = analyzingRecording ? "判定中" : (recording ? "録音中" : "テスト");
 }
 
 function resetAudioFramesForQuestion() {
@@ -7072,7 +7081,7 @@ function drawPitchAdvice(ctx, canvas, mapY) {
   const btnGap = Math.round((mobileCanvas ? 8 : 14) * dpr);
   const word = referenceDrawWord || currentPracticeWord;
   const result = currentPitchAdviceResult();
-  if (!result && !(word && (!ffx || !ffx.length)) && !(testMode.active && testMode.finished) && !micErrorMessage) {
+  if (!result && !(word && (!ffx || !ffx.length)) && !(testMode.active && testMode.finished) && !micErrorMessage && !recording && !analyzingRecording) {
     const estTotalH = boxPad * 2 + titlePx * 1.35 + Math.round(10 * dpr) + lineH * 2;
     const estTop = Math.max((mobileCanvas ? 10 : 38) * dpr, (canvas.height - (btnH + btnGap + estTotalH)) * 0.42);
     placeRecCentered(pad + availW * 0.5, estTop);
@@ -7106,7 +7115,19 @@ function drawPitchAdvice(ctx, canvas, mapY) {
   let tint = "rgba(248, 250, 252, 0.96)";
   let title = word ? `${word.chinese}（${toneLabelText(getWordTones(word), word)}）` : "";
   let bodyText = "「録音」を押して\n声を出してみよう！";
-  if (micErrorMessage && !recording) {
+  if (recording) {
+    accent = recVoiceStarted ? "#16A34A" : "#2563EB";
+    tint = recVoiceStarted ? "rgba(240, 253, 244, 0.96)" : "rgba(239, 246, 255, 0.96)";
+    title = recVoiceStarted ? "🎤 声を検出中" : "🎤 聞いています…";
+    bodyText = recVoiceStarted
+      ? "そのまま発音してください\n話し終わると自動判定します"
+      : ((word ? `「${word.chinese}」を発音してね` : "声を出してね") + (testMode.active ? "" : "\n話し終わると自動停止"));
+  } else if (analyzingRecording) {
+    accent = "#D97706";
+    tint = "rgba(255, 251, 235, 0.96)";
+    title = "判定中...";
+    bodyText = "声の高さとカーブを解析しています";
+  } else if (micErrorMessage && !recording) {
     accent = "#D94848";
     tint = "rgba(254, 242, 242, 0.96)";
     title = micErrorTitle || "マイクエラー";
@@ -7144,7 +7165,8 @@ function drawPitchAdvice(ctx, canvas, mapY) {
   const titleLines = wrapAdvice(title, titlePx, 800);
   const bodyLines = wrapAdvice(bodyText, fontPx, 500);
   const titleH = titlePx * 1.35;
-  const totalH = boxPad * 2 + titleLines.length * titleH + (bodyLines.length ? Math.round(10 * dpr) + bodyLines.length * lineH : 0);
+  const meterReserve = recording ? Math.round((mobileCanvas ? 14 : 18) * dpr) : 0;
+  const totalH = boxPad * 2 + titleLines.length * titleH + (bodyLines.length ? Math.round(10 * dpr) + bodyLines.length * lineH : 0) + meterReserve;
   const blockH = btnH + btnGap + totalH;
   const blockTop = Math.max((mobileCanvas ? 24 : 38) * dpr, (canvas.height - blockH) * 0.44);
   const boxTop = blockTop + btnH + btnGap;
@@ -7186,6 +7208,27 @@ function drawPitchAdvice(ctx, canvas, mapY) {
       ctx.fillText(line, pad + boxPad, cursorY);
       cursorY += lineH;
     });
+  }
+  if (recording) {
+    const meterH = Math.max(4, Math.round((mobileCanvas ? 6 : 8) * dpr));
+    const meterY = boxTop + totalH - boxPad - meterH;
+    const meterX = pad + boxPad;
+    const meterW = Math.max(20, boxW - boxPad * 2);
+    const fillW = Math.max(Math.round(meterH * 1.2), Math.round(meterW * Math.min(1, Math.max(0.06, recLiveLevel))));
+    ctx.fillStyle = "rgba(148, 163, 184, 0.28)";
+    if (typeof ctx.roundRect === "function") {
+      ctx.beginPath();
+      ctx.roundRect(meterX, meterY, meterW, meterH, meterH * 0.5);
+      ctx.fill();
+      ctx.fillStyle = accent;
+      ctx.beginPath();
+      ctx.roundRect(meterX, meterY, fillW, meterH, meterH * 0.5);
+      ctx.fill();
+    } else {
+      ctx.fillRect(meterX, meterY, meterW, meterH);
+      ctx.fillStyle = accent;
+      ctx.fillRect(meterX, meterY, fillW, meterH);
+    }
   }
   ctx.restore();
 }
@@ -7949,10 +7992,13 @@ async function startRecording(preopenedMicPromise, resumePromise) {
     const resumeTask = resumePromise
       || (context && context.state === "suspended" && context.resume ? context.resume() : Promise.resolve());
     recording = true;
+    recVoiceStarted = false;
+    recLiveLevel = 0;
+    recLiveRedrawAt = 0;
+    analyzingRecording = false;
     userRecordingReady = false;
     if (el.rec) {
       syncRecButtonDisplay();
-      el.rec.textContent = testMode.active ? "録音中" : "どうぞ";
     }
     el.status.textContent = testMode.active
       ? `テスト中 (${testMode.index + 1}/${testMode.words.length})：発音してください...`
@@ -7977,6 +8023,13 @@ async function startRecording(preopenedMicPromise, resumePromise) {
       await resumeTask;
     } catch (err) {
       /* noop */
+    }
+    if (context && context.state !== "running" && context.resume) {
+      try {
+        await context.resume();
+      } catch (err) {
+        /* noop */
+      }
     }
     if (context && context.sampleRate) {
       SRATE = context.sampleRate;
@@ -8003,20 +8056,27 @@ async function startRecording(preopenedMicPromise, resumePromise) {
         return;
       }
       const buffer = event.inputBuffer.getChannelData(0);
+      let chunkSumSq = 0;
       for (let i = 0; i < buffer.length; i += 1) {
         const value = buffer[i];
+        chunkSumSq += value * value;
         if (Math.abs(value) > recMaxAmplitude) {
           recMaxAmplitude = Math.abs(value);
         }
         recCaptured.push(value);
         recTotalSamples += 1;
       }
+      const chunkRms = buffer.length ? Math.sqrt(chunkSumSq / buffer.length) : 0;
+      recLiveLevel = Math.min(1, Math.max(recLiveLevel * 0.55, chunkRms / 0.10));
       const state = vad.push(buffer);
       if (state === "started") {
+        recVoiceStarted = true;
         if (el.rec) {
-          el.rec.textContent = "録音中";
+          syncRecButtonDisplay();
         }
         el.status.textContent = "聞き取り中（話し終わると自動で停止します）";
+        recLiveRedrawAt = Date.now();
+        dographs();
       } else if (state === "stop-silence" || state === "stop-timeout" || state === "stop-max") {
         log(state === "stop-silence" ? "発話終了を自動検知" : "録音タイムアウトで自動停止");
         setTimeout(() => {
@@ -8024,6 +8084,12 @@ async function startRecording(preopenedMicPromise, resumePromise) {
             stopRecording();
           }
         }, 0);
+      } else {
+        const now = Date.now();
+        if (now - recLiveRedrawAt >= 180) {
+          recLiveRedrawAt = now;
+          dographs();
+        }
       }
     };
 
@@ -8099,6 +8165,8 @@ function stopRecording() {
   }
   clearTimeout(recAutoStopTimer);
   recording = false;
+  recVoiceStarted = false;
+  recLiveLevel = 0;
   recSession += 1;
   if (el.rec) {
     syncRecButtonDisplay();
@@ -8116,8 +8184,14 @@ function stopRecording() {
 
   if (totalSamples === 0) {
     fsignal = new Float32Array(0);
-    el.status.textContent = "解析失敗";
+    micErrorTitle = "声が聞こえませんでした";
+    micErrorMessage = "マイクから音声が届きませんでした。もう一度「録音」を押してください。";
+    el.status.textContent = micErrorMessage;
     log("録音データが空です");
+    dographs();
+    if (testMode.active && testMode.running) {
+      handleTestRecordingOutcome({ verdict: "miss", title: "声が聞こえませんでした" });
+    }
     return;
   }
 
@@ -8133,10 +8207,16 @@ function stopRecording() {
     log("フォールバック閾値で解析を継続");
   }
 
-  if (trimmed.length === 0) {
+  if (trimmed.length === 0 || maxAmplitude < 0.0008) {
     fsignal = new Float32Array(0);
-    el.status.textContent = "解析失敗";
+    micErrorTitle = "声が聞こえませんでした";
+    micErrorMessage = "もう少し大きく、はっきり発音してからもう一度お試しください。";
+    el.status.textContent = micErrorMessage;
     log("有効な音声がありません");
+    dographs();
+    if (testMode.active && testMode.running) {
+      handleTestRecordingOutcome({ verdict: "miss", title: "声が聞こえませんでした" });
+    }
     return;
   }
 
@@ -8159,14 +8239,23 @@ function stopRecording() {
   if (el.reset) {
     el.reset.disabled = false;
   }
+  analyzingRecording = true;
+  if (el.rec) {
+    syncRecButtonDisplay();
+  }
   dographs();
 
   el.status.textContent = "解析中...";
   log(`解析開始 len=${fsignal.length}`);
 
   applyRecordingPitch(fsignal, raw, { playSfx: true }).catch((error) => {
+    analyzingRecording = false;
+    if (el.rec) {
+      syncRecButtonDisplay();
+    }
     el.status.textContent = "完了";
     log(`録音解析失敗: ${error && error.message ? error.message : error}`);
+    dographs();
   });
 }
 
@@ -8391,6 +8480,10 @@ async function applyRecordingPitch(primary, fallback, options) {
     if (autoCal && autoCal.midHz > 0 && !testMode.active) {
       autoSyncPracticeGender(autoCal.midHz);
     }
+    analyzingRecording = false;
+    if (el.rec) {
+      syncRecButtonDisplay();
+    }
     dographs();
     ensureAudioBufferImmediate();
     const evaluatedResult = currentPitchAdviceResult();
@@ -8419,6 +8512,10 @@ async function applyRecordingPitch(primary, fallback, options) {
       });
     }
   } catch (error) {
+    analyzingRecording = false;
+    if (el.rec) {
+      syncRecButtonDisplay();
+    }
     el.status.textContent = "完了";
     log(`録音解析失敗: ${error && error.message ? error.message : error}`);
     dographs();
