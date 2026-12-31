@@ -9365,12 +9365,7 @@ async function playBlobViaWebAudio(blob, label) {
   }
   stopPracticeAudio();
   el.status.textContent = `${label}を再生中...`;
-  // HTMLAudio も同時に鳴らす（環境によって WebAudio だけ聞こえない場合がある）
-  const audioUrl = URL.createObjectURL(blob);
-  const audio = new Audio(audioUrl);
-  audio.volume = 1;
-  practiceAudioEl = audio;
-  const htmlPlay = audio.play().then(() => true).catch(() => false);
+
   let waStarted = false;
   if (buffer && context.state === "running") {
     const gain = context.createGain();
@@ -9381,19 +9376,35 @@ async function playBlobViaWebAudio(blob, label) {
     gain.connect(context.destination);
     practiceAudioNode = src;
     try {
+      const waDone = new Promise((resolve) => {
+        src.onended = () => {
+          if (practiceAudioNode === src) practiceAudioNode = null;
+          resolve(true);
+        };
+      });
       src.start(0);
       waStarted = true;
+      log(`${label}を再生中（wa）`);
+      await waDone;
+      return true;
     } catch (err) {
       practiceAudioNode = null;
+      waStarted = false;
     }
   }
-  log(`${label}を再生中（html/wa）`);
-  const htmlOk = await htmlPlay;
-  if (!waStarted && !htmlOk) {
+
+  // WebAudio が使えない環境のみ HTMLAudio で1系統だけ再生する
+  const audioUrl = URL.createObjectURL(blob);
+  const audio = new Audio(audioUrl);
+  audio.volume = 1;
+  practiceAudioEl = audio;
+  const htmlOk = await audio.play().then(() => true).catch(() => false);
+  if (!htmlOk) {
     URL.revokeObjectURL(audioUrl);
     practiceAudioEl = null;
     return false;
   }
+  log(`${label}を再生中（html）`);
   await new Promise((resolve) => {
     let done = false;
     const finish = () => {
@@ -9405,17 +9416,6 @@ async function playBlobViaWebAudio(blob, label) {
     };
     audio.onended = finish;
     audio.onerror = finish;
-    if (practiceAudioNode) {
-      const node = practiceAudioNode;
-      node.onended = () => {
-        if (practiceAudioNode === node) practiceAudioNode = null;
-        finish();
-      };
-    } else if (htmlOk) {
-      /* wait for HTMLAudio onended */
-    } else {
-      finish();
-    }
   });
   return true;
 }
