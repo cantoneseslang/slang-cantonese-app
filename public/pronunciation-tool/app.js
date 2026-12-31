@@ -2230,11 +2230,11 @@ function cacheToneContour(jyutping, fxArr, vsArr, enArr) {
   storeContourPoints(toneContourCache, jyutping, fxArr, vsArr, enArr);
 }
 
-function buildPitchFramesFromTxlist(signal, txlist, txrate) {
+function buildPitchFramesFromTxlist(signal, txlist, txrate, offsetSec = 0) {
   const lengthSeconds = signal.length / SRATE;
   const frameCount = Math.floor(FXRATE_CONST * lengthSeconds);
   const frameTable = Array.from({ length: frameCount }, () => []);
-  let time = 0;
+  let time = offsetSec || 0;
   for (let i = 0; i < txlist.length; i += 1) {
     const period = txlist[i] / txrate;
     const freq = 1 / period;
@@ -2282,22 +2282,79 @@ function buildPitchFramesFromTxlist(signal, txlist, txrate) {
   return { ffx: ffxOut, fvs: fvsOut, fen: fenOut };
 }
 
+let sharedTxReaperWorker = null;
+let txReaperQueue = Promise.resolve();
+
+function getTxReaperWorker() {
+  if (typeof Worker === "undefined") {
+    return null;
+  }
+  if (!sharedTxReaperWorker) {
+    sharedTxReaperWorker = new Worker("workers/txreaper.js");
+  }
+  return sharedTxReaperWorker;
+}
+
+function warmupTxReaperWorker() {
+  try {
+    getTxReaperWorker();
+  } catch (err) {
+    /* noop */
+  }
+}
+
 function analyzeAudioToFrames(audioData, options) {
   const fxmin = (options && options.fxmin) || 50;
   const fxmax = (options && options.fxmax) || 500;
-  return new Promise((resolve) => {
-    const worker = new Worker("workers/txreaper.js");
-    worker.onmessage = (event) => {
-      try {
-        worker.terminate();
-      } catch (err) {
-        /* noop */
+  const decimation = 3;
+  let cropEnd = audioData.length;
+  if (audioData.length > SRATE * 1.4) {
+    const span = findSignalEnergyRange(audioData, { multiSyllable: isActiveMultiSyllableContext() });
+    if (span && span.end > span.start) {
+      const rawEnd = Math.min(audioData.length, Math.ceil((span.end + 0.40) * SRATE));
+      if (rawEnd >= Math.floor(SRATE * 0.4) && rawEnd < audioData.length * 0.85) {
+        cropEnd = rawEnd;
       }
+    }
+  }
+  const srcView = cropEnd < audioData.length
+    ? audioData.subarray(0, cropEnd)
+    : audioData;
+  const offsetSec = 0;
+  const reducedLength = Math.floor(srcView.length / decimation);
+  const reducedSignal = new Float32Array(reducedLength);
+  const filter = new Filter();
+  filter.design(filter.LOW_PASS, 4, SRATE / decimation, SRATE / decimation, SRATE);
+  for (let i = 0; i < reducedLength; i += 1) {
+    filter.sample(srcView[decimation * i]);
+    filter.sample(srcView[decimation * i + 1]);
+    reducedSignal[i] = filter.sample(srcView[decimation * i + 2]);
+  }
+  const payloadLength = Math.min(reducedSignal.length, MAX_DOTX_SAMPLES);
+  const payload = payloadLength === reducedSignal.length
+    ? reducedSignal
+    : reducedSignal.slice(0, payloadLength);
+
+  const runTask = () => new Promise((resolve) => {
+    const worker = getTxReaperWorker();
+    if (!worker) {
+      resolve(null);
+      return;
+    }
+    let settled = false;
+    const finish = (val) => {
+      if (settled) return;
+      settled = true;
+      worker.onmessage = null;
+      worker.onerror = null;
+      resolve(val);
+    };
+    worker.onmessage = (event) => {
       if (!event.data || event.data.error) {
-        resolve(null);
+        finish(null);
         return;
       }
-      resolve(buildPitchFramesFromTxlist(audioData, event.data.txlist, event.data.srate));
+      finish(buildPitchFramesFromTxlist(audioData, event.data.txlist, event.data.srate, offsetSec));
     };
     worker.onerror = () => {
       try {
@@ -2305,29 +2362,28 @@ function analyzeAudioToFrames(audioData, options) {
       } catch (err) {
         /* noop */
       }
-      resolve(null);
+      if (sharedTxReaperWorker === worker) {
+        sharedTxReaperWorker = null;
+      }
+      finish(null);
     };
-
-    const decimation = 3;
-    const reducedLength = Math.floor(audioData.length / decimation);
-    const reducedSignal = new Float32Array(reducedLength);
-    const filter = new Filter();
-    filter.design(filter.LOW_PASS, 4, SRATE / decimation, SRATE / decimation, SRATE);
-    for (let i = 0; i < reducedLength; i += 1) {
-      filter.sample(audioData[decimation * i]);
-      filter.sample(audioData[decimation * i + 1]);
-      reducedSignal[i] = filter.sample(audioData[decimation * i + 2]);
+    try {
+      worker.postMessage({
+        signal: payload,
+        srate: SRATE / decimation,
+        fxmin,
+        fxmax,
+        fxthresh: -35,
+        dblfilt: true
+      }, [payload.buffer]);
+    } catch (err) {
+      finish(null);
     }
-    const payloadLength = Math.min(reducedSignal.length, MAX_DOTX_SAMPLES);
-    worker.postMessage({
-      signal: reducedSignal.subarray(0, payloadLength),
-      srate: SRATE / decimation,
-      fxmin,
-      fxmax,
-      fxthresh: -35,
-      dblfilt: true
-    });
   });
+
+  const next = txReaperQueue.then(runTask, runTask);
+  txReaperQueue = next.catch(() => null);
+  return next;
 }
 
 function practiceSpeakText(word) {
@@ -4357,8 +4413,8 @@ async function playQuizSfxOnFreshOutput(url, key) {
 function playQuizVerdictSfx(verdict) {
   const key = verdict === "match" ? "match" : "miss";
   const url = QUIZ_SFX_URL[key];
-  // 合格は 0.1s、不合格は 0.5s 後に再生
-  const delayMs = key === "match" ? 100 : 500;
+  // 録音完了直後に素早くフィードバックするため待ち時間を最小化
+  const delayMs = key === "match" ? 30 : 120;
   const entryAt = performance.now();
   // #region agent log
   logQuizSfx("play-entry", {
@@ -8281,7 +8337,8 @@ function createRecordingVad(sampleRate) {
       }
       const speechDur = lastSpeechSec - speechStartSec;
       const silenceDur = elapsedSec - lastSpeechSec;
-      if (speechDur >= 0.1 && silenceDur >= 0.42) {
+      const silenceLimitSec = isActiveMultiSyllableContext() ? 0.38 : 0.30;
+      if (speechDur >= 0.1 && silenceDur >= silenceLimitSec) {
         stopped = true;
         return "stop-silence";
       }
@@ -8363,16 +8420,12 @@ async function startRecording(preopenedMicPromise, resumePromise) {
     }
     const micTrack = stream.getAudioTracks()[0];
     const micLabel = (micTrack && (micTrack.label || (micTrack.getSettings && micTrack.getSettings().deviceId))) || "";
-    // #region agent log
-    fetch('http://127.0.0.1:7738/ingest/8b994ce8-6f46-4071-9270-ccf743c1f0a4',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'18b45b'},body:JSON.stringify({sessionId:'18b45b',runId:'bt-mic-1',hypothesisId:'H8',location:'app.js:startRecording',message:'mic-opened',data:{label:String(micLabel),voiceConfirmMode:!!voiceConfirmMode,practiceGender:practiceGender||null},timestamp:Date.now()})}).catch(()=>{});
-    // #endregion
-    log("マイクへのアクセスが許可されました: " + micLabel);
-
     micUsedSincePlayback = true;
+    warmupTxReaperWorker();
     cstream = stream;
     mic = context.createMediaStreamSource(stream);
-    // 2048サンプル(約42ms)で音の始まり・終わりを素早く自動検知する
-    proc = context.createScriptProcessor(2048, 1, 1);
+    // 1024サンプル(約21ms)で音の始まり・終わりを素早く自動検知する
+    proc = context.createScriptProcessor(1024, 1, 1);
     const vad = createRecordingVad(SRATE);
 
     proc.onaudioprocess = (event) => {
@@ -8583,6 +8636,32 @@ function stopRecording() {
   });
 }
 
+const fftTwiddleCache = new Map();
+
+function getFftTwiddles(n, invert) {
+  const key = (invert ? -1 : 1) * n;
+  let entry = fftTwiddleCache.get(key);
+  if (entry) {
+    return entry;
+  }
+  const stages = [];
+  for (let len = 2; len <= n; len <<= 1) {
+    const half = len >> 1;
+    const cos = new Float32Array(half);
+    const sin = new Float32Array(half);
+    const angStep = ((invert ? 2 : -2) * Math.PI) / len;
+    for (let j = 0; j < half; j += 1) {
+      const a = angStep * j;
+      cos[j] = Math.cos(a);
+      sin[j] = Math.sin(a);
+    }
+    stages.push({ len, half, cos, sin });
+  }
+  entry = stages;
+  fftTwiddleCache.set(key, entry);
+  return entry;
+}
+
 function fftInPlace(re, im, invert) {
   const n = re.length;
   for (let i = 1, j = 0; i < n; i += 1) {
@@ -8596,25 +8675,22 @@ function fftInPlace(re, im, invert) {
       const ti = im[i]; im[i] = im[j]; im[j] = ti;
     }
   }
-  for (let len = 2; len <= n; len <<= 1) {
-    const ang = ((invert ? 2 : -2) * Math.PI) / len;
-    const wr = Math.cos(ang);
-    const wi = Math.sin(ang);
+  const stages = getFftTwiddles(n, invert);
+  for (let s = 0; s < stages.length; s += 1) {
+    const { len, half, cos, sin } = stages[s];
     for (let i = 0; i < n; i += len) {
-      let cwr = 1;
-      let cwi = 0;
-      for (let j = 0; j < len / 2; j += 1) {
+      for (let j = 0; j < half; j += 1) {
+        const cwr = cos[j];
+        const cwi = sin[j];
         const ur = re[i + j];
         const ui = im[i + j];
-        const vr = re[i + j + len / 2] * cwr - im[i + j + len / 2] * cwi;
-        const vi = re[i + j + len / 2] * cwi + im[i + j + len / 2] * cwr;
+        const idx2 = i + j + half;
+        const vr = re[idx2] * cwr - im[idx2] * cwi;
+        const vi = re[idx2] * cwi + im[idx2] * cwr;
         re[i + j] = ur + vr;
         im[i + j] = ui + vi;
-        re[i + j + len / 2] = ur - vr;
-        im[i + j + len / 2] = ui - vi;
-        const nwr = cwr * wr - cwi * wi;
-        cwi = cwr * wi + cwi * wr;
-        cwr = nwr;
+        re[idx2] = ur - vr;
+        im[idx2] = ui - vi;
       }
     }
   }
@@ -8660,19 +8736,22 @@ function denoiseSignal(signal) {
   const order = energies.map((energy, index) => [energy, index]).sort((a, b) => a[0] - b[0]);
   const noiseCount = Math.max(1, Math.floor(frameStarts.length / 3));
   const noiseMag = new Float32Array(half);
+  const magScratch = new Float32Array(noiseCount);
+  const midIdx = Math.floor(noiseCount / 2);
   for (let k = 0; k < half; k += 1) {
-    const values = order.slice(0, noiseCount).map(([, index]) => {
-      const { re, im } = spectra[index];
-      return Math.hypot(re[k], im[k]);
-    }).sort((a, b) => a - b);
-    noiseMag[k] = values[Math.floor(values.length / 2)];
+    for (let m = 0; m < noiseCount; m += 1) {
+      const { re, im } = spectra[order[m][1]];
+      magScratch[m] = Math.sqrt(re[k] * re[k] + im[k] * im[k]);
+    }
+    magScratch.sort();
+    noiseMag[k] = magScratch[midIdx];
   }
   const out = new Float32Array(signal.length);
   const norm = new Float32Array(signal.length);
   spectra.forEach(({ re, im }, frameIndex) => {
     for (let k = 0; k < N; k += 1) {
       const kk = k < half ? k : N - k;
-      const mag = Math.hypot(re[k], im[k]);
+      const mag = Math.sqrt(re[k] * re[k] + im[k] * im[k]);
       if (mag > 0) {
         const clean = Math.max(mag - 1.2 * noiseMag[kk], 0.08 * mag);
         const scale = clean / mag;
@@ -8706,14 +8785,15 @@ async function applyRecordingPitch(primary, fallback, options) {
         return null;
       }
       const signal = denoiseSignal(rawSignal);
-      let frames = await analyzeAudioToFrames(signal);
-      if (frames && countPositivePitch(frames.ffx) >= 2) {
-        frames = cleanPitchFrames(frames, signal);
-      }
+      const txPromise = analyzeAudioToFrames(signal);
       const minHz = (voiceConfirmMode && practiceGender === "female") ? 105 : 65;
       const yinHp = (voiceConfirmMode && practiceGender === "female") ? 95 : 70;
       const yinInput = scaleForPitch(highpassSpeechSignal(signal, SRATE, yinHp));
       const yinFrames = cleanPitchFrames(estimatePitchFrames(yinInput, SRATE, minHz, 420), signal);
+      let frames = await txPromise;
+      if (frames && countPositivePitch(frames.ffx) >= 2) {
+        frames = cleanPitchFrames(frames, signal);
+      }
       const txCount = frames ? countPositivePitch(frames.ffx) : 0;
       const yinCount = yinFrames ? countPositivePitch(yinFrames.ffx) : 0;
       if (typeof log === "function") {
@@ -8748,7 +8828,7 @@ async function applyRecordingPitch(primary, fallback, options) {
     };
 
     let frames = await tryAnalyze(primary);
-    if (!frames && fallback && fallback !== primary) {
+    if (!frames && fallback && fallback !== primary && primary.length < fallback.length * 0.9) {
       frames = await tryAnalyze(fallback);
       if (frames) {
         fsignal = fallback;
