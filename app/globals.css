@@ -3291,3 +3291,66 @@ html[data-theme="light"] .admin-page {
   .break-row { grid-template-columns: 12px 88px minmax(24px, 1fr) auto; gap: 8px; }
 }
 
+/* 発音チェック案内ページ：ボタン周囲の余白確保とフッター下部の白帯防止 */
+html:has(.pronunciation-page),
+body:has(.pronunciation-page) {
+  min-height: 100dvh;
+  background: #0f1210;
+}
+
+html[data-theme="light"]:has(.pronunciation-page),
+html[data-theme="light"] body:has(.pronunciation-page) {
+  background: #f4efe6;
+}
+
+body:has(.pronunciation-page) {
+  display: flex;
+  flex-direction: column;
+}
+
+.pronunciation-page {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.pronunciation-page .home-shell {
+  flex: 1 0 auto;
+  display: flex;
+  flex-direction: column;
+}
+
+.pronunciation-page .home-flow {
+  flex: 1 0 auto;
+  padding-bottom: 56px;
+}
+
+.pronunciation-cta-row {
+  margin-top: 28px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+}
+
+.pronunciation-cta-note {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--hn-paper-dim);
+}
+
+html[data-theme="light"] .pronunciation-cta-note {
+  color: var(--hn-light-dim);
+}
+
+@media (min-width: 960px) {
+  .pronunciation-page .home-flow {
+    padding-top: 8px;
+    padding-bottom: 80px;
+    align-content: start;
+  }
+  .pronunciation-page .slot-hero {
+    padding-bottom: 16px;
+  }
+}
+

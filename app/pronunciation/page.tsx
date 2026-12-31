@@ -2,14 +2,14 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 export const metadata: Metadata = {
-  title: "発音チェック｜スラング式カントン語音れん",
+  title: "発音チェック",
   description:
     "押すだけ。すぐ発音できる廣東話。マイクで録音するだけで声の高さをリアルタイム解析し、広東語（九声六調）・中国語（四声）の正しい声調カーブと比較してフィードバックします。",
 };
 
 export default function PronunciationStartPage() {
   return (
-    <div className="home-neon">
+    <div className="home-neon pronunciation-page">
       <div className="home-shell" style={{ width: "100%", maxWidth: "none", margin: "0 auto", position: "relative", zIndex: 1 }}>
         <div className="home-flow">
           <header className="home-header">
@@ -72,15 +72,7 @@ export default function PronunciationStartPage() {
               </p>
             </div>
 
-            <div
-              style={{
-                marginTop: "26px",
-                display: "flex",
-                flexWrap: "wrap",
-                alignItems: "center",
-                gap: "14px",
-              }}
-            >
+            <div className="pronunciation-cta-row">
               <a
                 href="/pronunciation-tool/index.html"
                 style={{
@@ -102,7 +94,7 @@ export default function PronunciationStartPage() {
                 <span>発音チェックを始める</span>
                 <span aria-hidden="true">→</span>
               </a>
-              <span style={{ fontSize: "13px", color: "var(--hn-light-dim)", fontWeight: 600 }}>
+              <span className="pronunciation-cta-note">
                 広東語 九声六調・中国語 四声 対応（無料・登録不要）
               </span>
             </div>
