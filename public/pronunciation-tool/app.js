@@ -87,6 +87,8 @@ let recording = false;
 let recAutoStopTimer = null;
 let userRecordingReady = false;
 let recSession = 0;
+let micErrorTitle = "";
+let micErrorMessage = "";
 let recCaptured = [];
 let recTotalSamples = 0;
 let recMaxAmplitude = 0;
@@ -476,6 +478,7 @@ function enterTestMode(rowKind) {
     return;
   }
   exitTestMode({ silent: true });
+  clearMicError();
   currentGroupIndex = targetIdx;
   if (currentLanguage === "mandarin" && practiceGender) {
     rebuildMandarinToneBands(practiceGender, targetIdx);
@@ -502,7 +505,7 @@ function enterTestMode(rowKind) {
   log(`テストモード準備（${groups[targetIdx].name}・全${testMode.words.length}問）`);
 }
 
-function startTestRun() {
+function startTestRun(preopenedMicPromise, resumePromise) {
   if (!testMode.active) {
     return;
   }
@@ -521,7 +524,7 @@ function startTestRun() {
   syncRecButtonDisplay();
   syncTestTimerDom();
   log(`テスト開始（全${testMode.words.length}問）`);
-  startRecording();
+  startRecording(preopenedMicPromise, resumePromise);
 }
 
 function computeTestSummary() {
@@ -546,6 +549,7 @@ function computeTestSummary() {
 }
 
 function finishTestMode() {
+  clearMicError();
   if (testMode.timerId) {
     clearInterval(testMode.timerId);
     testMode.timerId = null;
@@ -584,6 +588,7 @@ function handleTestRecordingOutcome(resultObj) {
   if (!testMode.active || !testMode.running) {
     return;
   }
+  clearMicError();
   const word = testMode.words[testMode.index];
   const verdict = (resultObj && resultObj.verdict) || "miss";
   testMode.results[testMode.index] = {
@@ -3908,6 +3913,28 @@ function stopQuizVerdictSfx() {
   }
 }
 
+function clearMicError() {
+  micErrorTitle = "";
+  micErrorMessage = "";
+}
+
+function forceRecordAudioSession() {
+  let type = null;
+  try {
+    if (typeof navigator !== "undefined" && navigator.audioSession) {
+      try {
+        navigator.audioSession.type = "play-and-record";
+      } catch (err) {
+        navigator.audioSession.type = "auto";
+      }
+      type = navigator.audioSession.type;
+    }
+  } catch (err) {
+    type = "err:" + String((err && err.message) || err);
+  }
+  return type;
+}
+
 function forcePlaybackAudioSession() {
   let type = null;
   try {
@@ -3921,16 +3948,7 @@ function forcePlaybackAudioSession() {
   return type;
 }
 
-async function armQuizVerdictSfx() {
-  createContext();
-  if (context && context.state === "suspended" && context.resume) {
-    try {
-      await context.resume();
-    } catch (err) {
-      /* noop */
-    }
-  }
-  forcePlaybackAudioSession();
+async function preloadQuizSfxBytes() {
   const keys = ["match", "miss"];
   for (let i = 0; i < keys.length; i += 1) {
     const key = keys[i];
@@ -3944,6 +3962,23 @@ async function armQuizVerdictSfx() {
         /* noop */
       }
     }
+  }
+}
+
+async function armQuizVerdictSfx() {
+  createContext();
+  if (context && context.state === "suspended" && context.resume) {
+    try {
+      await context.resume();
+    } catch (err) {
+      /* noop */
+    }
+  }
+  forcePlaybackAudioSession();
+  await preloadQuizSfxBytes();
+  const keys = ["match", "miss"];
+  for (let i = 0; i < keys.length; i += 1) {
+    const key = keys[i];
     if (!quizSfxEls[key]) {
       const audio = new Audio(QUIZ_SFX_URL[key]);
       audio.preload = "auto";
@@ -6963,7 +6998,7 @@ function drawPitchAdvice(ctx, canvas, mapY) {
   const btnGap = Math.round((mobileCanvas ? 8 : 14) * dpr);
   const word = referenceDrawWord || currentPracticeWord;
   const result = currentPitchAdviceResult();
-  if (!result && !(word && (!ffx || !ffx.length)) && !(testMode.active && testMode.finished)) {
+  if (!result && !(word && (!ffx || !ffx.length)) && !(testMode.active && testMode.finished) && !micErrorMessage) {
     const estTotalH = boxPad * 2 + titlePx * 1.35 + Math.round(10 * dpr) + lineH * 2;
     const estTop = Math.max((mobileCanvas ? 10 : 38) * dpr, (canvas.height - (btnH + btnGap + estTotalH)) * 0.42);
     placeRecCentered(pad + availW * 0.5, estTop);
@@ -6997,7 +7032,12 @@ function drawPitchAdvice(ctx, canvas, mapY) {
   let tint = "rgba(248, 250, 252, 0.96)";
   let title = word ? `${word.chinese}（${toneLabelText(getWordTones(word), word)}）` : "";
   let bodyText = "「録音」を押して\n声を出してみよう！";
-  if (testMode.active && testMode.finished) {
+  if (micErrorMessage && !recording) {
+    accent = "#D94848";
+    tint = "rgba(254, 242, 242, 0.96)";
+    title = micErrorTitle || "マイクエラー";
+    bodyText = micErrorMessage;
+  } else if (testMode.active && testMode.finished) {
     const summary = computeTestSummary();
     accent = summary.score >= 80 ? "#1F9D6A" : (summary.score >= 50 ? "#C98912" : "#D94848");
     tint = summary.score >= 80 ? "rgba(240, 253, 244, 0.96)" : (summary.score >= 50 ? "rgba(255, 251, 235, 0.96)" : "rgba(254, 242, 242, 0.96)");
@@ -7677,9 +7717,26 @@ function baseRecordAudioConstraints(deviceId) {
   return { audio };
 }
 
+async function getUserAudioWithFallback(constraints) {
+  try {
+    return await navigator.mediaDevices.getUserMedia(constraints);
+  } catch (err) {
+    if (err && (err.name === "OverconstrainedError" || err.name === "TypeError")) {
+      return await navigator.mediaDevices.getUserMedia({ audio: true });
+    }
+    throw err;
+  }
+}
+
 async function openRecordMicStream() {
+  if (typeof navigator === "undefined" || !navigator.mediaDevices || typeof navigator.mediaDevices.getUserMedia !== "function") {
+    const unavailable = new Error("Microphone API is unavailable in this browser context");
+    unavailable.code = "MIC_UNAVAILABLE";
+    throw unavailable;
+  }
+  forceRecordAudioSession();
   // まず許可を取り、ラベルが見えるようにしてから BT 以外を選ぶ
-  let stream = await navigator.mediaDevices.getUserMedia(baseRecordAudioConstraints());
+  let stream = await getUserAudioWithFallback(baseRecordAudioConstraints());
   let devices = [];
   try {
     devices = await navigator.mediaDevices.enumerateDevices();
@@ -7704,7 +7761,7 @@ async function openRecordMicStream() {
   }
   try {
     stream.getTracks().forEach((track) => track.stop());
-    stream = await navigator.mediaDevices.getUserMedia(baseRecordAudioConstraints(preferred.deviceId));
+    stream = await getUserAudioWithFallback(baseRecordAudioConstraints(preferred.deviceId));
     // #region agent log
     fetch('http://127.0.0.1:7738/ingest/8b994ce8-6f46-4071-9270-ccf743c1f0a4',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'18b45b'},body:JSON.stringify({sessionId:'18b45b',runId:'bt-mic-1',hypothesisId:'H8',location:'app.js:openRecordMicStream',message:'switched-off-bt-mic',data:{from:currentLabel,to:preferred.label,deviceId:preferred.deviceId},timestamp:Date.now()})}).catch(()=>{});
     // #endregion
@@ -7712,7 +7769,7 @@ async function openRecordMicStream() {
     // #region agent log
     fetch('http://127.0.0.1:7738/ingest/8b994ce8-6f46-4071-9270-ccf743c1f0a4',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'18b45b'},body:JSON.stringify({sessionId:'18b45b',runId:'bt-mic-1',hypothesisId:'H8',location:'app.js:openRecordMicStream',message:'switch-failed',data:{from:currentLabel,err:String(err&&err.message||err)},timestamp:Date.now()})}).catch(()=>{});
     // #endregion
-    stream = await navigator.mediaDevices.getUserMedia(baseRecordAudioConstraints());
+    stream = await getUserAudioWithFallback(baseRecordAudioConstraints());
   }
   return stream;
 }
@@ -7797,24 +7854,26 @@ function createRecordingVad(sampleRate) {
   };
 }
 
-async function startRecording() {
+async function startRecording(preopenedMicPromise, resumePromise) {
   if (recording) {
+    if (preopenedMicPromise) {
+      Promise.resolve(preopenedMicPromise).then((s) => s && s.getTracks().forEach((t) => t.stop())).catch(() => {});
+    }
     return;
   }
+  clearMicError();
   const session = recSession + 1;
   recSession = session;
   recCaptured = [];
   recTotalSamples = 0;
   recMaxAmplitude = 0;
 
+  let micAcquireAttempted = false;
   try {
+    forceRecordAudioSession();
     createContext();
-    if (context.state === "suspended" && context.resume) {
-      await context.resume();
-    }
-    if (session !== recSession) {
-      return;
-    }
+    const resumeTask = resumePromise
+      || (context && context.state === "suspended" && context.resume ? context.resume() : Promise.resolve());
     recording = true;
     userRecordingReady = false;
     if (el.rec) {
@@ -7838,7 +7897,16 @@ async function startRecording() {
     log("マイクへのアクセスをリクエスト中...");
     // BTイヤホンマイクを掴むと OS が HFP（モノラル通話）に切り替わり、
     // 直後の判定音がイヤホンで聞こえなくなる。内蔵マイクを優先する。
-    const stream = await openRecordMicStream();
+    micAcquireAttempted = true;
+    const stream = await (preopenedMicPromise || openRecordMicStream());
+    try {
+      await resumeTask;
+    } catch (err) {
+      /* noop */
+    }
+    if (context && context.sampleRate) {
+      SRATE = context.sampleRate;
+    }
     if (session !== recSession || !recording) {
       stream.getTracks().forEach((track) => track.stop());
       return;
@@ -7904,25 +7972,50 @@ async function startRecording() {
     }
     recording = false;
     clearTimeout(recAutoStopTimer);
+    if (micAcquireAttempted && testMode.active && testMode.running) {
+      if (testMode.timerId) {
+        clearInterval(testMode.timerId);
+        testMode.timerId = null;
+      }
+      testMode.running = false;
+      syncTestTimerDom();
+    }
     if (el.rec) {
       syncRecButtonDisplay();
     }
     releaseMic();
     bindRecordStart();
 
-    if (error.name === 'NotAllowedError' || error.name === 'PermissionDeniedError') {
-      el.status.textContent = "マイクの許可が必要です。ブラウザの設定を確認してください。";
+    const errName = (error && error.name) || "";
+    const errCode = (error && error.code) || "";
+    const errMsg = (error && error.message) || String(error || "");
+    if (errCode === "MIC_UNAVAILABLE") {
+      micErrorTitle = "マイクが使えません";
+      micErrorMessage = "Safari または Chrome で開いて、マイクの使用を許可してください。";
+      el.status.textContent = micErrorMessage;
+      log("エラー: マイクAPIが利用できません（ブラウザ環境を確認）");
+    } else if (errName === 'NotAllowedError' || errName === 'PermissionDeniedError' || errName === 'SecurityError') {
+      micErrorTitle = "マイクの許可が必要です";
+      micErrorMessage = "ブラウザの設定でマイクを「許可」にして、もう一度「録音」を押してください。";
+      el.status.textContent = micErrorMessage;
       log("エラー: マイクへのアクセスが拒否されました。ブラウザの設定でマイクの許可を確認してください。");
-    } else if (error.name === 'NotFoundError' || error.name === 'DevicesNotFoundError') {
-      el.status.textContent = "マイクが見つかりません。";
+    } else if (errName === 'NotFoundError' || errName === 'DevicesNotFoundError') {
+      micErrorTitle = "マイクが見つかりません";
+      micErrorMessage = "マイクの接続を確認して、もう一度「録音」を押してください。";
+      el.status.textContent = micErrorMessage;
       log("エラー: マイクデバイスが見つかりません。");
-    } else if (error.name === 'NotReadableError' || error.name === 'TrackStartError') {
-      el.status.textContent = "マイクが使用中です。他のアプリケーションを閉じてください。";
-      log(`エラー: マイクが使用中です。${error.message}`);
+    } else if (errName === 'NotReadableError' || errName === 'TrackStartError') {
+      micErrorTitle = "マイクが使用中です";
+      micErrorMessage = "通話や他の録音アプリを閉じてから、もう一度「録音」を押してください。";
+      el.status.textContent = micErrorMessage;
+      log(`エラー: マイクが使用中です。${errMsg}`);
     } else {
-      el.status.textContent = `録音エラー: ${error.message}`;
-      log(`エラー: 録音開始に失敗しました。${error.name}: ${error.message}`);
+      micErrorTitle = "録音を開始できません";
+      micErrorMessage = "もう一度「録音」を押してマイクの許可をオンにしてください。";
+      el.status.textContent = `録音エラー: ${errMsg}`;
+      log(`エラー: 録音開始に失敗しました。${errName}: ${errMsg}`);
     }
+    dographs();
   }
 }
 
@@ -8277,7 +8370,7 @@ function updatePlaybackMarker() {
   }
 }
 
-async function startBtn() {
+function startBtn() {
   if (recording) {
     stopRecording();
     return;
@@ -8285,30 +8378,33 @@ async function startBtn() {
   if (testMode.active && testMode.running) {
     return;
   }
-  yellowSlangSeq += 1;
-  stopPracticeAudio();
-  createContext();
-  if (context && context.state === "suspended" && context.resume) {
-    try {
-      await context.resume();
-    } catch (err) {
-      /* noop */
-    }
-  }
-  await armQuizVerdictSfx();
   if (testMode.active) {
     if (pronunciationQuota.enabled && !pronunciationQuota.testAllowed) {
       openUpgradeModal("test_paid_only");
       return;
     }
-    startTestRun();
-    return;
-  }
-  if (pronunciationQuota.enabled && !pronunciationQuota.allowed) {
+  } else if (pronunciationQuota.enabled && !pronunciationQuota.allowed) {
     openUpgradeModal("daily_limit");
     return;
   }
-  startRecording();
+  clearMicError();
+  yellowSlangSeq += 1;
+  stopPracticeAudio();
+  stopQuizVerdictSfx();
+  // モバイルSafariはユーザータップ直後に getUserMedia を呼ばないと許可ダイアログが出ないため、
+  // await を挟まず同期呼び出し内でマイク取得と AudioContext.resume を同時開始する。
+  forceRecordAudioSession();
+  createContext();
+  const resumePromise = (context && context.state === "suspended" && context.resume)
+    ? context.resume().catch(() => {})
+    : Promise.resolve();
+  void preloadQuizSfxBytes();
+  const micPromise = openRecordMicStream();
+  if (testMode.active) {
+    startTestRun(micPromise, resumePromise);
+    return;
+  }
+  startRecording(micPromise, resumePromise);
 }
 
 if (el.rec) {
@@ -8955,6 +9051,7 @@ function renderPracticeWords() {
         return;
       }
       console.log('[DEBUG] カードクリック:', word.chinese);
+      clearMicError();
       document.querySelectorAll('.practice-card').forEach(c => c.classList.remove('active'));
       card.classList.add('active');
       currentPracticeWord = word;
@@ -9364,6 +9461,7 @@ async function playBlobViaWebAudio(blob, label) {
     buffer = null;
   }
   stopPracticeAudio();
+  forcePlaybackAudioSession();
   el.status.textContent = `${label}を再生中...`;
 
   let waStarted = false;
