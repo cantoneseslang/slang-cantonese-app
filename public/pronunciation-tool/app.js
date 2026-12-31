@@ -122,6 +122,8 @@ let playStart = 0;
 let playAt = 0;
 let playing = false;
 let quizSfxEls = { match: null, miss: null };
+let quizSfxUnlocked = { match: false, miss: false };
+let quizSfxArming = { match: false, miss: false };
 let quizSfxBytes = { match: null, miss: null };
 let quizSfxTimer = null;
 let quizSfxOutCtx = null;
@@ -4013,10 +4015,7 @@ function decodeAudioBufferData(bytes) {
   return decodeWithAudioContext(context, bytes);
 }
 
-function logQuizSfx(message, data, hypothesisId) {
-  // #region agent log
-  fetch('http://127.0.0.1:7738/ingest/8b994ce8-6f46-4071-9270-ccf743c1f0a4',{method:'POST',headers:{'Content-Type':'application/json','X-Debug-Session-Id':'18b45b'},body:JSON.stringify({sessionId:'18b45b',runId:'match-delay-01b',hypothesisId:hypothesisId||'DELAY',location:'app.js:quizSfx',message,data:Object.assign({voiceConfirmMode:!!voiceConfirmMode,practiceGender:practiceGender||null},data||{}),timestamp:Date.now()})}).catch(()=>{});
-  // #endregion
+function logQuizSfx(message, data) {
   log(`判定音: ${message} ${data ? JSON.stringify(data) : ""}`);
 }
 
@@ -4100,20 +4099,9 @@ async function preloadQuizSfxBytes() {
   }
 }
 
-async function armQuizVerdictSfx() {
-  createContext();
-  if (context && context.state === "suspended" && context.resume) {
-    try {
-      await context.resume();
-    } catch (err) {
-      /* noop */
-    }
-  }
-  forcePlaybackAudioSession();
-  await preloadQuizSfxBytes();
-  const keys = ["match", "miss"];
-  for (let i = 0; i < keys.length; i += 1) {
-    const key = keys[i];
+function armQuizSfxFromGesture() {
+  void preloadQuizSfxBytes();
+  ["match", "miss"].forEach((key) => {
     if (!quizSfxEls[key]) {
       const audio = new Audio(QUIZ_SFX_URL[key]);
       audio.preload = "auto";
@@ -4121,35 +4109,122 @@ async function armQuizVerdictSfx() {
       audio.volume = 1;
       quizSfxEls[key] = audio;
     }
+    if (quizSfxUnlocked[key] || quizSfxArming[key]) {
+      return;
+    }
     const audio = quizSfxEls[key];
+    quizSfxArming[key] = true;
     try {
       audio.muted = true;
-      await audio.play();
-      audio.pause();
-      audio.currentTime = 0;
-    } catch (err) {
-      // #region agent log
-      logQuizSfx("unlock-fail", { key, err: String(err && err.message || err) }, "DELAY");
-      // #endregion
-    } finally {
+      const p = audio.play();
+      if (p && typeof p.then === "function") {
+        p.then(() => {
+          quizSfxUnlocked[key] = true;
+          try {
+            audio.pause();
+            audio.currentTime = 0;
+          } catch (_) {}
+          audio.muted = false;
+          audio.volume = 1;
+          quizSfxArming[key] = false;
+        }).catch(() => {
+          audio.muted = false;
+          audio.volume = 1;
+          quizSfxArming[key] = false;
+        });
+      } else {
+        quizSfxUnlocked[key] = true;
+        try {
+          audio.pause();
+          audio.currentTime = 0;
+        } catch (_) {}
+        audio.muted = false;
+        audio.volume = 1;
+        quizSfxArming[key] = false;
+      }
+    } catch (_) {
       audio.muted = false;
       audio.volume = 1;
+      quizSfxArming[key] = false;
+    }
+  });
+}
+
+async function armQuizVerdictSfx() {
+  createContext();
+  if (context && context.state === "suspended" && context.resume) {
+    try {
+      await Promise.race([context.resume(), new Promise((r) => setTimeout(r, 250))]);
+    } catch (err) {
+      /* noop */
     }
   }
-  // #region agent log
+  forcePlaybackAudioSession();
+  armQuizSfxFromGesture();
+  await preloadQuizSfxBytes();
   logQuizSfx("armed", {
     mainCtx: context && context.state,
+    unlocked: quizSfxUnlocked,
     hasMatchBytes: !!(quizSfxBytes && quizSfxBytes.match),
     hasMissBytes: !!(quizSfxBytes && quizSfxBytes.miss),
     audioSession: forcePlaybackAudioSession()
-  }, "DELAY");
-  // #endregion
+  });
+}
+
+async function playQuizSfxViaAudioEl(url, key) {
+  let audio = quizSfxEls[key];
+  if (!audio) {
+    audio = new Audio(url);
+    audio.preload = "auto";
+    audio.playsInline = true;
+    quizSfxEls[key] = audio;
+  }
+  try {
+    audio.onended = null;
+    audio.pause();
+    audio.currentTime = 0;
+  } catch (err) {
+    /* noop */
+  }
+  audio.muted = false;
+  audio.volume = 1;
+  try {
+    await audio.play();
+  } catch (err) {
+    logQuizSfx("el-play-fail", { key, err: String((err && err.message) || err) });
+    return false;
+  }
+  await new Promise((resolve) => {
+    let done = false;
+    let tid = null;
+    const finish = () => {
+      if (done) return;
+      done = true;
+      if (tid != null) clearTimeout(tid);
+      audio.onended = null;
+      resolve();
+    };
+    audio.onended = finish;
+    const waitMs = Number.isFinite(audio.duration) && audio.duration > 0
+      ? Math.min(4000, Math.round(audio.duration * 1000) + 120)
+      : 1800;
+    tid = setTimeout(finish, waitMs);
+  });
+  return true;
 }
 
 async function playQuizSfxOnFreshOutput(url, key) {
-  // マイク後は新規 AudioContext。バイトは arm 時プリロード済みを使う（0.1s 反応を殺さない）
+  // マイク後は AudioSession="playback" に戻し、モバイルはロック解除済み HTMLAudio を優先する
   const sessionType = forcePlaybackAudioSession();
   releaseMic();
+
+  if (isMobileAudioDevice()) {
+    const elOk = await playQuizSfxViaAudioEl(url, key);
+    if (elOk) {
+      logQuizSfx("el-played", { key, sessionType, unlocked: !!quizSfxUnlocked[key] });
+      return true;
+    }
+  }
 
   if (quizSfxOutCtx) {
     try {
@@ -4161,18 +4236,36 @@ async function playQuizSfxOnFreshOutput(url, key) {
   }
 
   const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) {
+    return playQuizSfxViaAudioEl(url, key);
+  }
   const actx = new Ctx();
   quizSfxOutCtx = actx;
   if (actx.state === "suspended" && actx.resume) {
-    await actx.resume();
+    try {
+      await Promise.race([actx.resume(), new Promise((r) => setTimeout(r, 250))]);
+    } catch (err) {
+      /* noop */
+    }
+  }
+  if (actx.state !== "running") {
+    try {
+      await actx.close();
+    } catch (err) {
+      /* noop */
+    }
+    if (quizSfxOutCtx === actx) {
+      quizSfxOutCtx = null;
+    }
+    return playQuizSfxViaAudioEl(url, key);
   }
 
   let bytes = quizSfxBytes[key];
   if (!bytes) {
     const res = await fetch(url, { cache: "force-cache" });
     if (!res.ok) {
-      logQuizSfx("fetch-fail", { key, status: res.status }, "DELAY");
-      return false;
+      logQuizSfx("fetch-fail", { key, status: res.status });
+      return playQuizSfxViaAudioEl(url, key);
     }
     bytes = await res.arrayBuffer();
     quizSfxBytes[key] = bytes;
@@ -4202,7 +4295,6 @@ async function playQuizSfxOnFreshOutput(url, key) {
   gain.connect(actx.destination);
   src.start(0);
 
-  // #region agent log
   logQuizSfx("fresh-wa-started", {
     key,
     sessionType,
@@ -4211,8 +4303,7 @@ async function playQuizSfxOnFreshOutput(url, key) {
     bufPeak,
     dur: buffer.duration,
     mainCtx: context && context.state
-  }, "H7");
-  // #endregion
+  });
 
   const data = new Float32Array(analyser.fftSize);
   let measuredPeak = 0;
@@ -4240,7 +4331,6 @@ async function playQuizSfxOnFreshOutput(url, key) {
     src.onended = finish;
   });
 
-  // #region agent log
   logQuizSfx("fresh-wa-measured", {
     key,
     sessionType,
@@ -4248,8 +4338,7 @@ async function playQuizSfxOnFreshOutput(url, key) {
     bufPeak,
     measuredPeak,
     vsFile: bufPeak > 1e-9 ? measuredPeak / bufPeak : 0
-  }, "H7");
-  // #endregion
+  });
 
   try {
     await actx.close();
@@ -4259,7 +4348,10 @@ async function playQuizSfxOnFreshOutput(url, key) {
   if (quizSfxOutCtx === actx) {
     quizSfxOutCtx = null;
   }
-  return measuredPeak > 0.01;
+  if (measuredPeak > 0.01) {
+    return true;
+  }
+  return playQuizSfxViaAudioEl(url, key);
 }
 
 function playQuizVerdictSfx(verdict) {
@@ -8003,6 +8095,14 @@ function cleanPitchFrames(frames, signal, options) {
   return cleaned;
 }
 
+if (typeof document !== "undefined") {
+  document.addEventListener("click", () => {
+    if (!quizSfxUnlocked.match || !quizSfxUnlocked.miss) {
+      armQuizSfxFromGesture();
+    }
+  }, { capture: true, passive: true });
+}
+
 function bindRecordStart() {
   if (el.rec) {
     el.rec.onclick = () => startBtn();
@@ -8798,8 +8898,8 @@ function startBtn() {
   const resumePromise = (context && context.state === "suspended" && context.resume)
     ? context.resume().catch(() => {})
     : Promise.resolve();
-  void preloadQuizSfxBytes();
   const micPromise = openRecordMicStream();
+  armQuizSfxFromGesture();
   if (testMode.active) {
     startTestRun(micPromise, resumePromise);
     return;
@@ -9459,6 +9559,7 @@ function renderPracticeWords() {
       stopPracticeAudio();
       // 他のawaitより先に AudioSession="playback" と再生用 AudioContext を起こす
       const pCtx = preparePlaybackAudioFromGesture();
+      armQuizSfxFromGesture();
       if (pCtx && pCtx.state !== "running" && pCtx.resume) {
         try {
           await pCtx.resume();
