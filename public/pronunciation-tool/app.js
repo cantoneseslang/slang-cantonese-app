@@ -1761,8 +1761,8 @@ function isMobilePitchCanvas(canvasWidth, dpr) {
 function getPitchFrame(canvasWidth) {
   const dpr = window.devicePixelRatio || 1;
   if (isMobilePitchCanvas(canvasWidth, dpr)) {
-    const left = Math.round(canvasWidth * 0.42);
-    const rightNeed = Math.round(74 * dpr);
+    const left = Math.round(canvasWidth * 0.41);
+    const rightNeed = Math.round(88 * dpr);
     const right = Math.max(left + Math.round(80 * dpr), canvasWidth - rightNeed);
     return { left, right, width: Math.max(1, right - left) };
   }
@@ -3836,7 +3836,7 @@ function drawCurveStartCaptions(ctx, canvas, mapY) {
   if (mobileCanvas) {
     const frame = getPitchFrame(canvas.width);
     const anchorX = frame.left + Math.round(4 * dpr);
-    const offset = Math.round(15 * dpr);
+    const offset = Math.round(18 * dpr);
     captions.forEach((item) => {
       item.x = anchorX;
       item.y = item.y < canvas.height * 0.55 ? item.y + offset : item.y - offset;
@@ -4563,7 +4563,7 @@ function drawToneLabelsWithDegree(ctx, labels, fontPx, canvas, dpr, isMandarin) 
   const family = '"M PLUS Rounded 1c", "Chiron GoRound TC", "Hiragino Maru Gothic ProN", "Hiragino Sans", sans-serif';
   const mobileCanvas = isMobilePitchCanvas(canvas.width, dpr);
   const degPx = Math.round((mobileCanvas ? 11 : 22) * dpr);
-  const degX = canvas.width - Math.round((mobileCanvas ? 14 : 34) * dpr);
+  const degX = canvas.width - Math.round((mobileCanvas ? 28 : 34) * dpr);
   ctx.font = `700 ${fontPx}px ${family}`;
   ctx.textBaseline = "middle";
   unstackToneLabels(labels, fontPx, canvas.height, dpr);
@@ -6327,7 +6327,7 @@ function updateAutoVoiceFromRecording(yellowFreqs, tone, recordedPoints) {
     log(`声域の変化を検出して自動調整: 普段の声≈${Math.round(impliedMid)}Hz`);
     return { updated: true, isFirstSeed: true, midHz: impliedMid };
   }
-  profile.samples = profile.samples.concat(impliedMid).slice(-8);
+  profile.samples = profile.samples.concat(impliedMid).slice(-4);
   profile.midHz = median(profile.samples);
   saveAutoVoiceProfile(profile);
   return { updated: true, isFirstSeed: false, midHz: profile.midHz };
