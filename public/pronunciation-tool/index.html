@@ -9,7 +9,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@500;700;800&family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="styles.css?v=mobile-ui-02" />
+    <link rel="stylesheet" href="styles.css?v=mobile-ui-03" />
   </head>
   <body>
     <header class="app-header">
@@ -25,8 +25,8 @@
           <span id="quotaBannerText" class="quota-banner-text"></span>
           <button id="btnQuotaUpgrade" class="quota-upgrade-chip" type="button" hidden>有料プラン</button>
         </div>
-        <a href="/pronunciation" class="button" style="text-decoration:none;">← 説明ページ</a>
-        <a href="/" class="button" style="text-decoration:none;">辞書トップ</a>
+        <a href="/pronunciation" class="button header-nav-btn" style="text-decoration:none;">← 説明ページ</a>
+        <a href="/" class="button header-nav-btn" style="text-decoration:none;">辞書トップ</a>
       </div>
     </header>
     <main class="app-main">
@@ -36,9 +36,9 @@
             <button id="btnCantonese" class="button button-language active" title="広東語"><span class="lang-flag" aria-hidden="true">🇭🇰</span><span class="lang-label">広東語-九声六調</span></button>
             <button id="btnMandarin" class="button button-language" title="北京語"><span class="lang-flag" aria-hidden="true">🇨🇳</span><span class="lang-label">中国語-四声</span></button>
           </div>
-          <div class="mode-toggle">
+          <div class="mode-toggle" hidden aria-hidden="true">
             <button id="btnMicMode" class="button button-mode active" title="マイクモード">🎤</button>
-            <button id="btnCameraMode" class="button button-mode" title="カメラモード">📹</button>
+            <button id="btnCameraMode" class="button button-mode" title="カメラモード" disabled>📹</button>
           </div>
           <div class="gender-tabs" style="display: none;">
             <button id="btnVoiceMale" class="gender-tab" type="button">男</button>
@@ -174,8 +174,8 @@
     <script src="practiceData.js?v=sak1-fix-01"></script>
     <script src="lib/katakana.js"></script>
     <script src="frozen/tone-heights.js"></script>
-    <script src="app.js?v=mobile-ui-02"></script>
-    <script src="camera-mode.js"></script>
+    <script src="app.js?v=mobile-ui-03"></script>
+    <script src="camera-mode.js?v=mobile-ui-03"></script>
     <script src="frozen/red-contour.js"></script>
     <script src="frozen/guard.js"></script>
     <script src="frozen/tone-heights-guard.js"></script>

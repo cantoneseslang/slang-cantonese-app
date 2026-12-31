@@ -26,6 +26,9 @@ const MOUTH_LANDMARKS = {
   corners: [61, 291]
 };
 
+// 公開版ではカメラモードを一時非公開（ローカル編集側で継続調整）
+const CAMERA_MODE_PUBLIC_ENABLED = false;
+
 // モード切り替え（app.jsのelオブジェクトに追加するため、個別に取得）
 const cameraEl = {
   btnMicMode: document.getElementById('btnMicMode'),
@@ -48,10 +51,12 @@ if (cameraEl.btnMicMode && cameraEl.btnCameraMode) {
   cameraEl.btnMicMode.addEventListener('click', () => {
     switchToMicMode();
   });
-  
-  cameraEl.btnCameraMode.addEventListener('click', () => {
-    switchToCameraMode();
-  });
+
+  if (CAMERA_MODE_PUBLIC_ENABLED) {
+    cameraEl.btnCameraMode.addEventListener('click', () => {
+      switchToCameraMode();
+    });
+  }
 }
 
 function switchToMicMode() {
@@ -67,6 +72,9 @@ function switchToMicMode() {
 }
 
 function switchToCameraMode() {
+  if (!CAMERA_MODE_PUBLIC_ENABLED) {
+    return;
+  }
   cameraMode = true;
   cameraEl.btnMicMode.classList.remove('active');
   cameraEl.btnCameraMode.classList.add('active');

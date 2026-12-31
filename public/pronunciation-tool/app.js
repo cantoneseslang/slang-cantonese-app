@@ -1046,14 +1046,14 @@ function getMobilePackedToneRange() {
   const scale = autoCalibrationScale();
   if (currentLanguage === "mandarin" && typeof canonicalMandarinLevels === "function") {
     const lv = canonicalMandarinLevels();
-    const lo = Math.max(60, lv.L1 * scale * 0.93);
-    const hi = Math.min(450, Math.max(lo + 30, lv.L5 * scale * 1.07));
+    const lo = Math.max(60, lv.L1 * scale * 0.96);
+    const hi = Math.min(450, Math.max(lo + 30, lv.L5 * scale * 1.04));
     return { min: lo, max: hi };
   }
   if (currentLanguage !== "mandarin" && typeof canonicalCantoneseLevels === "function") {
     const lv = canonicalCantoneseLevels();
-    const lo = Math.max(60, lv.L1 * scale * 0.93);
-    const hi = Math.min(450, Math.max(lo + 25, lv.L5 * scale * 1.06));
+    const lo = Math.max(60, lv.L1 * scale * 0.96);
+    const hi = Math.min(450, Math.max(lo + 25, lv.L5 * scale * 1.03));
     return { min: lo, max: hi };
   }
   return null;
@@ -1066,8 +1066,8 @@ function mobilePackedToneMapY(canvasHeight, range, fallbackMapY) {
   const lo = range.min;
   const hi = range.max;
   const span = Math.max(1e-6, hi - lo);
-  const topPad = 0.09;
-  const botPad = 0.09;
+  const topPad = 0.075;
+  const botPad = 0.075;
   return (freq) => {
     const t = (freq - lo) / span;
     const yNorm = topPad + (1 - t) * (1 - topPad - botPad);
