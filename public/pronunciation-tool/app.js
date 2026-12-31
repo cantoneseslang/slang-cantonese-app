@@ -6255,9 +6255,9 @@ function updateAutoVoiceFromRecording(yellowFreqs, tone, recordedPoints) {
     const offsetSt = validTone ? toneOffsetFromSi3(singleTone) : 0;
     impliedMid = userCenter / Math.pow(2, offsetSt / 12);
   }
-  const minImplied = practiceGender === "female" ? 135 : 78;
-  const maxImplied = practiceGender === "female" ? 320 : 210;
-  if (impliedMid < minImplied * 0.9 || (yellowFreqs.length < 4 && impliedMid < minImplied)) {
+  const minImplied = 72;
+  const maxImplied = 320;
+  if (impliedMid < minImplied * 0.92 || (yellowFreqs.length < 4 && impliedMid < 130)) {
     return { updated: false, isFirstSeed: false, midHz: loadAutoVoiceProfile().midHz };
   }
   impliedMid = Math.max(minImplied, Math.min(maxImplied, impliedMid));
@@ -7822,11 +7822,19 @@ function isBluetoothAudioLabel(label) {
   return /bluetooth|airpods|headset|hands[- ]?free|\bhfp\b|\bsco\b|wh-?\d|buds/i.test(String(label || ""));
 }
 
+function isMobileAudioDevice() {
+  if (typeof navigator === "undefined") {
+    return false;
+  }
+  return /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
+}
+
 function baseRecordAudioConstraints(deviceId) {
+  const mobileMic = isMobileAudioDevice();
   const audio = {
-    noiseSuppression: false,
+    noiseSuppression: mobileMic,
     echoCancellation: false,
-    autoGainControl: false
+    autoGainControl: mobileMic
   };
   if (deviceId) {
     audio.deviceId = { exact: deviceId };
@@ -8386,8 +8394,9 @@ async function applyRecordingPitch(primary, fallback, options) {
       if (frames && countPositivePitch(frames.ffx) >= 2) {
         frames = cleanPitchFrames(frames, signal);
       }
-      const minHz = practiceGender === "female" ? 105 : 65;
-      const yinInput = scaleForPitch(highpassSpeechSignal(signal, SRATE, practiceGender === "female" ? 95 : 75));
+      const minHz = (voiceConfirmMode && practiceGender === "female") ? 105 : 65;
+      const yinHp = (voiceConfirmMode && practiceGender === "female") ? 95 : 70;
+      const yinInput = scaleForPitch(highpassSpeechSignal(signal, SRATE, yinHp));
       const yinFrames = cleanPitchFrames(estimatePitchFrames(yinInput, SRATE, minHz, 420), signal);
       const txCount = frames ? countPositivePitch(frames.ffx) : 0;
       const yinCount = yinFrames ? countPositivePitch(yinFrames.ffx) : 0;
@@ -8410,11 +8419,12 @@ async function applyRecordingPitch(primary, fallback, options) {
         return maxR;
       };
       const txLooksSubharmonic = txMed > 0 && txMed < 85 && yinMed >= 92 && yinCount >= 4;
+      const txLooksOctaveUp = txMed >= 165 && yinMed >= 70 && yinMed <= 145 && yinCount >= 4 && (txMed / yinMed) >= 1.75;
       const txHasShortSpike = yinCount >= 2 && txCount <= yinCount + 1
         && maxJumpRatio(frames && frames.ffx) > 1.16
         && maxJumpRatio(yinFrames && yinFrames.ffx) <= 1.12;
       const useYinForMandarin = !voiceConfirmMode && currentLanguage === "mandarin" && yinCount >= 4 && (yinCount >= txCount - 2 || txLooksSubharmonic);
-      const best = (yinCount > txCount || txLooksSubharmonic || txHasShortSpike || useYinForMandarin) ? yinFrames : frames;
+      const best = (yinCount > txCount || txLooksSubharmonic || txLooksOctaveUp || txHasShortSpike || useYinForMandarin) ? yinFrames : frames;
       if (!best || countPositivePitch(best.ffx) < 2) {
         return null;
       }
@@ -8478,7 +8488,9 @@ async function applyRecordingPitch(primary, fallback, options) {
       ? updateAutoVoiceFromRecording(recYellow, recToneParam, recPoints)
       : { updated: false, isFirstSeed: false, midHz: loadAutoVoiceProfile().midHz };
     if (autoCal && autoCal.midHz > 0 && !testMode.active) {
-      autoSyncPracticeGender(autoCal.midHz);
+      if (autoSyncPracticeGender(autoCal.midHz) && referenceDrawWord && typeof seedInstantReferencePreview === "function") {
+        seedInstantReferencePreview(referenceDrawWord);
+      }
     }
     analyzingRecording = false;
     if (el.rec) {
